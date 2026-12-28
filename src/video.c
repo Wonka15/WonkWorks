@@ -41,7 +41,7 @@ static uint64_t decoder_started_us;
 static vita2d_texture *cpu_frame;
 static int cpu_w, cpu_h;
 /* A second diagnostic path outside /logs, so copying just the root
- * ux0:data/WonkasInc also captures the exact AvPlayer failure. */
+ * ux0:data/WonkWorks also captures the exact AvPlayer failure. */
 #define VIDEO_TRACE WS_DATA "/video_diagnostic.txt"
 
 static SceAvPlayerHandle player;
@@ -379,7 +379,7 @@ void video_open(const char *url, const char *slug) {
     memset(&pr, 0, sizeof(pr));
     video_trace_new_session();
     fs_mkdir_p(VID_DIR);
-    video_trace("Video request, trace written to ux0:data/WonkasInc/video_diagnostic.txt");
+    video_trace("Video request, trace written to ux0:data/WonkWorks/video_diagnostic.txt");
     snprintf(url_, sizeof(url_), "%s", url ? url : "");
     snprintf(path, sizeof(path), VID_DIR "/%s-%08X.mp4", slug ? slug : "post", url_hash(url_));
     video_trace("source=%s, cache=%s",url_,path);

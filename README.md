@@ -1,4 +1,4 @@
-# WonkasInc
+# WonkWorks
 
 A free, open source store for the PS Vita, for the ports, games and projects of [Wonka15](https://github.com/Wonka15).
 
@@ -7,7 +7,7 @@ A free, open source store for the PS Vita, for the ports, games and projects of 
 
 ## Install it on a Vita
 
-1. Get `WonkasInc.vpk` from [Releases](../../releases/latest). No release yet? Use the newest **Build the Vita app** run
+1. Get `WonkWorks.vpk` from [Releases](../../releases/latest). No release yet? Use the newest **Build the Vita app** run
    under [Actions](../../actions/workflows/vpk.yml) (you need to be signed in to GitHub).
 2. Copy it to the Vita and install it with VitaShell. It asks for extended permissions, because a store installs apps.
 3. Open it. Press **Triangle** to look for new things.
@@ -68,7 +68,7 @@ same number, such as `v1.0.1`.
 ## Credits and license
 
 Built on **[Wolff's Store](https://github.com/WolffsRoom/WolffsStore) by WolffsRoom**, who made the app this is based on.
-Changed for WonkasInc in December 2026: name, art, music, colors, catalog, database, and no connection to WolffsRoom's
+Changed for WonkWorks in December 2026: name, art, music, colors, catalog, database, and no connection to WolffsRoom's
 services.
 
 Free software under the [GPLv3](LICENSE), like the original. Font licenses are in `assets/fonts`.

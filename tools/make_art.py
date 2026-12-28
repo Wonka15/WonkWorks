@@ -66,7 +66,7 @@ def background(w, h):
     for y in range(h):
         t = y / h
         draw.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip((46, 26, 14), DARK)))
-    step = max(8, w // 30)  # A quiet chocolate-bar grid.
+    step = max(8, w // 30)  # A quiet grid of tiles.
     for y in range(0, h, step):
         for x in range(0, w, step):
             draw.rectangle([x + 1, y + 1, x + step - 2, y + step - 2], outline=(56, 33, 18))
@@ -97,11 +97,11 @@ def pictures():
     wrt(logo(4, GOLD), "paw4.wrt")
     # The three start-up layers fall into place on top of each other: shadow, middle, front.
     for number, color, shift in ((3, BROWN, 6), (2, (150, 96, 30), 3), (1, GOLD, 0)):
-        layer, line = Image.new("RGBA", (393, 54)), words("WONKASINC", 5, color)
+        layer, line = Image.new("RGBA", (393, 54)), words("WONKWORKS", 5, color)
         layer.alpha_composite(line, ((393 - line.width) // 2 + shift - 3, 4 + shift))
         wrt(layer, f"startup_layer{number}.wrt")
     save(bubble(128, 128, 6), "assets/livearea/icon0.png", "sce_sys/icon0.png")
-    save(bubble(840, 500, 12, "WONKASINC", 6), "assets/livearea/bg0.png", "sce_sys/livearea/contents/bg0.png")
+    save(bubble(840, 500, 12, "WONKWORKS", 6), "assets/livearea/bg0.png", "sce_sys/livearea/contents/bg0.png")
     save(bubble(280, 158, 6, "OPEN", 2), "assets/livearea/startup.png", "sce_sys/livearea/contents/startup.png")
     save(bubble(128, 128, 5, "UPDATE", 1), "assets/livearea_autoupdater/icon0.png")
     save(bubble(840, 500, 12, "UPDATER", 6), "assets/livearea_autoupdater/bg0.png")

@@ -5,7 +5,7 @@ if(NOT DEFINED ENV{VITASDK})
 endif()
 
 set(CMAKE_TOOLCHAIN_FILE "$ENV{VITASDK}/share/vita.toolchain.cmake" CACHE PATH "Vita toolchain")
-project(WonkasInc C)
+project(WonkWorks C)
 include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 
 set(CMAKE_C_STANDARD 99)
@@ -16,12 +16,12 @@ set(WS_TITLEID "WNKI00001")
 set(WS_UPDATER_TITLEID "WNKI00002")
 set(WS_SFO_VERSION "01.00")
 set(WS_FILE_VERSION "1.0.0")
-set(WS_VPK_NAME "WonkasInc.vpk")
-set(WS_DISPLAY_NAME "WonkasInc")
+set(WS_VPK_NAME "WonkWorks.vpk")
+set(WS_DISPLAY_NAME "WonkWorks")
 set(WS_ARTIFACTS_DIR "${CMAKE_SOURCE_DIR}/artifacts/current")
 
 # The original store can also use private beta, report and background services on WolffsRoom's own servers.
-# WonkasInc doesn't use any of them.
+# WonkWorks doesn't use any of them.
 set(WS_MAIN_RELEASE OFF)
 set(WS_BACKGROUND_TEST OFF)
 set(WS_BACKGROUND_DATA OFF)
@@ -156,8 +156,8 @@ vita_create_self(eboot.bin ${PROJECT_NAME} UNSAFE)
 
 # ------------------------------------------------------------------ updater (WNKI00002)
 
-add_executable(WonkasUpdater updater/main.c)
-target_link_libraries(WonkasUpdater
+add_executable(WonkWorksUpdater updater/main.c)
+target_link_libraries(WonkWorksUpdater
   vita2d
   SceGxm_stub
   SceDisplay_stub
@@ -171,14 +171,14 @@ target_link_libraries(WonkasUpdater
   m
   c
 )
-vita_create_self(updater_eboot.bin WonkasUpdater UNSAFE)
+vita_create_self(updater_eboot.bin WonkWorksUpdater UNSAFE)
 
 # Versioned helper SFO: stale unversioned outputs can survive incremental
 # builds, leaving SceShell's APP_VER/LiveArea cache unchanged.
 set(WS_UPDATER_SFO ${CMAKE_CURRENT_BINARY_DIR}/updater_param_${WS_SFO_VERSION}.sfo)
 add_custom_command(OUTPUT ${WS_UPDATER_SFO}
   COMMAND vita-mksfoex -s TITLE_ID=${WS_UPDATER_TITLEID} -s APP_VER=${WS_SFO_VERSION}
-          "WonkasInc Updater" ${WS_UPDATER_SFO}
+          "WonkWorks Updater" ${WS_UPDATER_SFO}
   DEPENDS ${CMAKE_SOURCE_DIR}/CMakeLists.txt
   VERBATIM)
 add_custom_target(ws_updater_sfo ALL DEPENDS ${WS_UPDATER_SFO})

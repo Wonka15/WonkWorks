@@ -245,7 +245,7 @@ int store_parse(const char *text, Post *out, int max, AppRelease *app) {
 }
 
 void store_cache_path(const char *rel, char *out, int n) {
-    /* "store/pizza/capa-1a2b3c4d.png" -> ux0:data/WonkasInc/cache/pizza/capa-1a2b3c4d.png */
+    /* "store/pizza/capa-1a2b3c4d.png" -> ux0:data/WonkWorks/cache/pizza/capa-1a2b3c4d.png */
     const char *r = rel;
     if (!strncmp(r, "store/", 6)) r += 6;
     snprintf(out, n, WS_CACHE "/%s", r);

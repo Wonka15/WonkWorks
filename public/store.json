@@ -422,12 +422,12 @@
    "destaque": false,
    "autor": "Wonka15",
    "pt": {
-    "titulo": "Welcome to WonkasInc",
-    "tag": "News · WonkasInc",
+    "titulo": "Welcome to WonkWorks",
+    "tag": "News · WonkWorks",
     "status": "New store",
     "resumo": "This is the new home for the ports, games and projects of Wonka15.",
     "chamada": "This is the new home for the ports, games and projects of Wonka15.",
-    "sobre": "WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.",
+    "sobre": "WonkWorks is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.",
     "blocos": [
      [
       "sec",
@@ -447,17 +447,17 @@
     "links": [
      [
       "GitHub",
-      "https://github.com/Wonka15/WonkasInc"
+      "https://github.com/Wonka15/WonkWorks"
      ]
     ]
    },
    "en": {
-    "titulo": "Welcome to WonkasInc",
-    "tag": "News · WonkasInc",
+    "titulo": "Welcome to WonkWorks",
+    "tag": "News · WonkWorks",
     "status": "New store",
     "resumo": "This is the new home for the ports, games and projects of Wonka15.",
     "chamada": "This is the new home for the ports, games and projects of Wonka15.",
-    "sobre": "WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.",
+    "sobre": "WonkWorks is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.",
     "blocos": [
      [
       "sec",
@@ -477,7 +477,7 @@
     "links": [
      [
       "GitHub",
-      "https://github.com/Wonka15/WonkasInc"
+      "https://github.com/Wonka15/WonkWorks"
      ]
     ]
    },

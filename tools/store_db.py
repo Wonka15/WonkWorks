@@ -134,7 +134,7 @@ def web_page(db, projects):
                      f'</small><h2>{e(w["titulo"])}</h2><p>{e(w["resumo"])}</p><nav>{buttons}</nav></div></article>')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WonkasInc: Vita ports, games and projects</title>
+<title>WonkWorks: Vita ports, games and projects</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#140c08;color:#efe4d6;font:17px/1.55 system-ui,sans-serif}}
 header,main,footer{{max-width:1080px;margin:auto;padding:28px 18px}}h1{{margin:0;font-size:clamp(34px,8vw,60px);letter-spacing:-.03em;color:#f4c430}}
@@ -145,9 +145,9 @@ h2{{margin:4px 0 6px;font-size:22px;line-height:1.2}}article p{{margin:0 0 16px;
 a{{color:#f8e2b0}}nav a{{padding:10px 14px;border:1px solid #8a5c34;border-radius:9px;text-decoration:none}}nav a.get{{background:#f4c430;color:#201208;border-color:#f4c430;font-weight:700}}
 a:focus-visible{{outline:3px solid #fff}}footer{{color:#b9a48e;font-size:15px}}
 </style></head><body>
-<header><h1>WonkasInc</h1><p>PS Vita ports, games and projects by Wonka15.</p></header>
+<header><h1>WonkWorks</h1><p>PS Vita ports, games and projects by Wonka15.</p></header>
 <main>{"".join(cards)}</main>
-<footer>Free and open source (GPLv3): <a href="https://github.com/Wonka15/WonkasInc">code on GitHub</a>.
+<footer>Free and open source (GPLv3): <a href="https://github.com/Wonka15/WonkWorks">code on GitHub</a>.
 Built on <a href="https://github.com/WolffsRoom/WolffsStore">Wolff's Store</a> by WolffsRoom.</footer>
 </body></html>
 """.encode()
@@ -158,7 +158,7 @@ def check_links(db):
     bad = []
     for d in db.execute("SELECT * FROM download"):
         try:
-            request = urllib.request.Request(d["url"], method="HEAD", headers={"User-Agent": "WonkasInc"})
+            request = urllib.request.Request(d["url"], method="HEAD", headers={"User-Agent": "WonkWorks"})
             size = int(urllib.request.urlopen(request, timeout=60).headers.get("Content-Length") or 0)
         except Exception as error:
             bad.append(f"{d['name']}: can't be downloaded ({error})")

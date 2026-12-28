@@ -40,5 +40,5 @@ jobs:
         run: |
           git add public data/catalog.txt
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
-          git -c user.name="WonkasInc store" -c user.email="store@users.noreply.github.com" commit -qm "Update the store from the database"
+          git -c user.name="WonkWorks store" -c user.email="store@users.noreply.github.com" commit -qm "Update the store from the database"
           git push

@@ -23,7 +23,7 @@
 #include <string.h>
 
 #define NET_POOL (1024 * 1024)
-#define UA "WonkasInc/" WS_VERSION_STR " (PS Vita)"
+#define UA "WonkWorks/" WS_VERSION_STR " (PS Vita)"
 
 #ifndef WS_VERSION
 #define WS_VERSION "0.2"

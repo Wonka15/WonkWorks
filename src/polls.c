@@ -62,7 +62,7 @@ static int device_pseudonym(char out[65]) {
     if (sceKernelGetOpenPsId(&raw) < 0) return 0;
     /* A stable non-secret hash means reinstalling the Store preserves identity.
      * The server adds a secret per-poll HMAC for the stored vote key. */
-    static const char domain[]="WonkasInc/VitaPolls/1";
+    static const char domain[]="WonkWorks/VitaPolls/1";
     unsigned char material[sizeof(domain)-1+16];
     memcpy(material,domain,sizeof(domain)-1);
     memcpy(material+sizeof(domain)-1,raw.id,16);

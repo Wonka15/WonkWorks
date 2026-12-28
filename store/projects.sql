@@ -37,10 +37,10 @@ VALUES
    'The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.',
    100, 'LexZeon and Wonka15', 0, '2026-12-22', NULL, 40),
 
-  ('welcome', 'Welcome to WonkasInc', 'journal', 'news', 'doing',
-   'News · WonkasInc', 'New store',
+  ('welcome', 'Welcome to WonkWorks', 'journal', 'news', 'doing',
+   'News · WonkWorks', 'New store',
    'This is the new home for the ports, games and projects of Wonka15.',
-   'WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.',
+   'WonkWorks is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.',
    NULL, 'Wonka15', 0, '2026-12-28', NULL, 50);
 
 INSERT INTO download
@@ -85,7 +85,7 @@ INSERT INTO link (project, position, label, url) VALUES
   ('big-bang-chess', 2, 'GitHub', 'https://github.com/Wonka15/Big-Bang-Chess-Revival'),
   ('same-speed',     1, 'Play',   'https://wonka15.github.io/same-speed/'),
   ('same-speed',     2, 'GitHub', 'https://github.com/Wonka15/same-speed'),
-  ('welcome',        1, 'GitHub', 'https://github.com/Wonka15/WonkasInc');
+  ('welcome',        1, 'GitHub', 'https://github.com/Wonka15/WonkWorks');
 
 INSERT INTO picture (project, position, file_name) VALUES
   ('gulch-knights',  0, 'gulch-knights.png'),

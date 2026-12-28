@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""🟢 HOW IT WORKS: opens the finished VPK and makes sure it is really WonkasInc, complete, and independent."""
+"""🟢 HOW IT WORKS: opens the finished VPK and makes sure it is really WonkWorks, complete, and independent."""
 import struct
 import sys
 import zipfile
@@ -19,7 +19,7 @@ with zipfile.ZipFile(vpk) as z:
     assert not [name for name in names if name.endswith((".suprx", ".skprx"))], "no system plugins may be inside"
 
 program = open(elf, "rb").read()
-assert b"raw.githubusercontent.com/Wonka15/WonkasInc/main/public/" in program, "wrong store address"
+assert b"raw.githubusercontent.com/Wonka15/WonkWorks/main/public/" in program, "wrong store address"
 for word in (b"wolffsroom.store", b"workers.dev", b"WFFS00042", b"WOLF00001", b"ux0:data/WolffsStore"):
     assert word not in program, f"still tied to the original store: {word.decode()}"
 print("ok:", len(names), "files")

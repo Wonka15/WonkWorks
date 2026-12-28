@@ -35,7 +35,7 @@ static int read_ready(const char *path,const char *expected){
 static int ready(void){return read_ready(LP_DATA_READY,LP_DATA_READY_TAG)==1;}
 static int r2_ready(void){return read_ready(LP_DATA_R2_READY,LP_DATA_R2_TAG)==1;}
 static int claim_load(SceUID shell){
- const char *path="ux0:data/WonkasIncService/loader.claim";
+ const char *path="ux0:data/WonkWorksService/loader.claim";
  SceRtcTick rtc={0};SceInt64 uptime=sceKernelGetSystemTimeWide();
  if(uptime<0||sceRtcGetCurrentTick(&rtc)<0||rtc.tick<(uint64_t)uptime)return WS_LOAD_UNCERTAIN;
  WsLoadClaim cur={WS_LOAD_CLAIM_MAGIC,shell,rtc.tick-(uint64_t)uptime},old={0};
@@ -44,7 +44,7 @@ static int claim_load(SceUID shell){
   if(n==(int)sizeof(old)&&ws_same_load_boot(old,cur))return WS_LOAD_RESTART;
   if(n!=(int)sizeof(old)||old.magic!=WS_LOAD_CLAIM_MAGIC)return WS_LOAD_UNCERTAIN;
  }else if(fs_exists(path))return WS_LOAD_UNCERTAIN;
- fs_mkdir_p("ux0:data/WonkasIncService");
+ fs_mkdir_p("ux0:data/WonkWorksService");
  /* Claim is closed before injection; never loop or launch another module
   * if the kernel loader fails or does not return. */
  if(fs_write(path,&cur,sizeof(cur))<0||sceIoSync("ux0:",0)<0)return WS_LOAD_UNCERTAIN;
@@ -94,7 +94,7 @@ static int ensure(void){
  r=claim_load(shell);
  if(r<0){ws_log("resident: load claim refused %08X",(unsigned)r);return blocked=r;}
  attempted=1;
- sceIoRemove("ux0:data/WonkasIncService/startup.result");
+ sceIoRemove("ux0:data/WonkWorksService/startup.result");
  ws_log("resident: before taiLoadStartModuleForPid (one attempt)");
  r=taiLoadStartModuleForPid(shell,WS_HELPER_PATH,0,NULL,0);
  ws_log("resident: after taiLoadStartModuleForPid %08X",(unsigned)r);
@@ -104,7 +104,7 @@ static int ensure(void){
  }
  ws_log("resident: no compatible readiness after load; retry blocked");
  if(r==(int)0x8002D000){
-  int detail=0;SceUID fd=sceIoOpen("ux0:data/WonkasIncService/startup.result",SCE_O_RDONLY,0);
+  int detail=0;SceUID fd=sceIoOpen("ux0:data/WonkWorksService/startup.result",SCE_O_RDONLY,0);
   if(fd>=0){int n=sceIoRead(fd,&detail,sizeof(detail));sceIoClose(fd);
    if(n==sizeof(detail)&&detail<0){ws_log("resident: startup detail %08X",(unsigned)detail);r=detail;}
   }

@@ -1,4 +1,4 @@
-# Working on WonkasInc
+# Working on WonkWorks
 
 A PS Vita store app in C, fed by an SQL database. Read `README.md` first.
 

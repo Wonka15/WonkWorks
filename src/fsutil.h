@@ -2,13 +2,13 @@
 #define WS_FSUTIL_H
 
 #ifndef WS_DATA
-#define WS_DATA   "ux0:data/WonkasInc"
+#define WS_DATA   "ux0:data/WonkWorks"
 #endif
 #define WS_CACHE  WS_DATA "/cache"
 #define WS_DL     WS_DATA "/dl"
 #define WS_LOGS   WS_DATA "/logs"
 
-/* registro com data/hora em ux0:data/WonkasInc/logs/wonkasinc.log (passou de 256 KB vira .old) */
+/* registro com data/hora em ux0:data/WonkWorks/logs/wonkworks.log (passou de 256 KB vira .old) */
 void ws_log(const char *fmt, ...);
 
 int fs_exists(const char *path);

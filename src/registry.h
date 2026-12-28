@@ -1,7 +1,7 @@
 #ifndef WS_REGISTRY_H
 #define WS_REGISTRY_H
 
-/* O que o WonkasInc já instalou/baixou, salvo em ux0:data/WonkasInc/installed.txt.
+/* O que o WonkWorks já instalou/baixou, salvo em ux0:data/WonkWorks/installed.txt.
  * Serve para dizer se cada download está instalado, atualizado ou desatualizado. */
 
 #define MAX_REG 128

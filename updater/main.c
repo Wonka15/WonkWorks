@@ -1,7 +1,7 @@
 /*
- * WonkasInc Updater (WNKI00002)
- * O app principal baixa a versão nova, extrai em ux0:data/WonkasInc/pkg (com head.bin),
- * instala este updater e o abre fechando a si mesmo. Aqui o WonkasInc já está fechado,
+ * WonkWorks Updater (WNKI00002)
+ * O app principal baixa a versão nova, extrai em ux0:data/WonkWorks/pkg (com head.bin),
+ * instala este updater e o abre fechando a si mesmo. Aqui o WonkWorks já está fechado,
  * então dá para instalar por cima e reabrir. Mesmo esquema do updater do VitaShell (GPLv3).
  */
 #include <psp2/appmgr.h>
@@ -19,7 +19,7 @@
 #include <string.h>
 #include <math.h>
 
-#define PKG "ux0:data/WonkasInc/pkg"
+#define PKG "ux0:data/WonkWorks/pkg"
 #define MAIN_TITLE "WNKI00001"
 
 static volatile int busy = 1;
@@ -99,7 +99,7 @@ static int promote(const char *path) {
     return r;
 }
 
-/* The original updater removed an old Wolff's Store here. WonkasInc must never delete another app, so it is gone. */
+/* The original updater removed an old Wolff's Store here. WonkWorks must never delete another app, so it is gone. */
 
 /* PromoterUtil não informa porcentagem: a barra é propositalmente indeterminada. */
 static int anim(SceSize a, void *b) {
@@ -117,7 +117,7 @@ static int anim(SceSize a, void *b) {
             draw_paw((960.f - w * scale) / 2.f,
                      40.f - 3.f * sinf(f * .045f), scale);
         }
-        const char *brand = "WONKASINC";
+        const char *brand = "WONKWORKS";
         int scale = 4;
         float bx = (960 - brand_width(brand, scale)) / 2;
         for (int i = 0; brand[i]; i++) {
@@ -161,8 +161,8 @@ int main(void) {
     {   /* registro no mesmo log do app */
         char line[96];
         int n = snprintf(line, sizeof(line), "updater: instalação da atualização -> 0x%08X\r\n", r);
-        sceIoMkdir("ux0:data/WonkasInc/logs", 0777);
-        SceUID fd = sceIoOpen("ux0:data/WonkasInc/logs/wonkasinc.log", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
+        sceIoMkdir("ux0:data/WonkWorks/logs", 0777);
+        SceUID fd = sceIoOpen("ux0:data/WonkWorks/logs/wonkworks.log", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
         if (fd >= 0) {
             sceIoWrite(fd, line, n);
             sceIoClose(fd);
@@ -194,7 +194,7 @@ int main(void) {
         char line[112];
         int n = snprintf(line, sizeof(line),
                          "updater: handing off to Store with shell URI\r\n");
-        SceUID fd = sceIoOpen("ux0:data/WonkasInc/logs/wonkasinc.log",
+        SceUID fd = sceIoOpen("ux0:data/WonkWorks/logs/wonkworks.log",
                             SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
         if (fd >= 0) { sceIoWrite(fd, line, n); sceIoClose(fd); }
     }
@@ -203,7 +203,7 @@ int main(void) {
         char line[120];
         int n = snprintf(line, sizeof(line),
                          "updater: direct Store launch returned 0x%08X\r\n", launched);
-        SceUID fd = sceIoOpen("ux0:data/WonkasInc/logs/wonkasinc.log",
+        SceUID fd = sceIoOpen("ux0:data/WonkWorks/logs/wonkworks.log",
                              SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
         if (fd >= 0) { sceIoWrite(fd, line, n); sceIoClose(fd); }
     }

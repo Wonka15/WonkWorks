@@ -6,11 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LP_DATA_ROOT "ux0:data/WonkasIncService/queue-v1"
-#define LP_DATA_READY "ux0:data/WonkasIncService/service.ready"
+#define LP_DATA_ROOT "ux0:data/WonkWorksService/queue-v1"
+#define LP_DATA_READY "ux0:data/WonkWorksService/service.ready"
 #define LP_DATA_READY_TAG "WSDownloadService6"
 #define LP_DATA_MAGIC 0x3144504cu
-#define LP_DATA_R2_READY "ux0:data/WonkasIncService/r2.ready"
+#define LP_DATA_R2_READY "ux0:data/WonkWorksService/r2.ready"
 #define LP_DATA_R2_TAG "LPDataR2File6"
 #define LP_DATA_TRANSPORT_READY "ux0:data/LiveAreaPlusService/data-transport.ready"
 #define LP_DATA_TRANSPORT_TAG "LiveAreaDataTransport1"

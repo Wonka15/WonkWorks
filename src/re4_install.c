@@ -323,7 +323,7 @@ static int install_texture(Job *j, State state, char *err, size_t cap) {
 int re4_install(Job *j, State state, char *err, size_t cap) {
     if (strcmp(j->slug, "resident-evil-4-livearea-manual") || j->re4_mode < 1 || j->re4_mode > 3)
         return error(err, cap, "Unsupported RE4 installation mode.");
-    if (fs_exists(BACKUP)) return error(err, cap, "RE4 backup exists. Inspect ux0:data/WonkasInc/dl/re4-backup before retrying.");
+    if (fs_exists(BACKUP)) return error(err, cap, "RE4 backup exists. Inspect ux0:data/WonkWorks/dl/re4-backup before retrying.");
     fs_rm_rf(STAGE);
     fs_mkdir_p(STAGE);
     int r = j->re4_mode == 1 ? install_parts(j, state, err, cap) : install_texture(j, state, err, cap);

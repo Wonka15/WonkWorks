@@ -3,7 +3,7 @@
 #include "liveareaplus/vdb_guard.h"
 #endif
 #include "download_choice.h"
-/* WonkasInc - Wonka15's own store for the PS Vita.
+/* WonkWorks - Wonka15's own store for the PS Vita.
  * Based on the store by WolffsRoom (GPLv3): https://github.com/WolffsRoom/WolffsStore
  * Mesmo visual, fontes, animações e sons do site (repo WolffsRoom.github.io). */
 #include <psp2/appmgr.h>
@@ -92,7 +92,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "The file goes to ux0:Downloads. Follow the instructions on GitHub to install it.", "Installed: v",
         "Queued", "Downloading", "Extracting", "Installing", "Done", "Error", "Canceled", "Cancel", "Clear finished",
         "No downloads yet. Open a project and pick a download.", "Syncing", "Catalog updated",
-        "Offline: using the saved catalog", "Couldn't sync the catalog", "Updating WonkasInc", "Skip for now",
+        "Offline: using the saved catalog", "Couldn't sync the catalog", "Updating WonkWorks", "Skip for now",
         "Saved to", "Downloads", "Sync", "installed", "translation installed", "saved to ux0:Downloads", "failed",
         "The app will close and reopen on its own.", "Update", "Translation", "See downloads", "Back",
         "Home", "Sync", "Downloads", "Language: English", "Sound: on", "Sound: off", "projects",
@@ -130,7 +130,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Na fila", "Baixando", "Extraindo", "Instalando", "Concluído", "Erro", "Cancelado", "Cancelar",
         "Limpar concluídos", "Nenhum download por enquanto. Abra um projeto e escolha um download.",
         "Sincronizando", "Catálogo atualizado", "Sem internet: usando o catálogo salvo",
-        "Não deu para sincronizar o catálogo", "Atualizando o WonkasInc", "Pular por agora", "Salvo em",
+        "Não deu para sincronizar o catálogo", "Atualizando o WonkWorks", "Pular por agora", "Salvo em",
         "Downloads", "Sincronizar", "instalado", "tradução instalada", "salvo em ux0:Downloads", "falhou",
         "O app vai fechar e abrir de novo sozinho.", "Atualizar", "Tradução", "Ver downloads", "Voltar",
         "Início", "Sincronizar", "Downloads", "Idioma: português", "Som: ligado", "Som: desligado", "projetos",
@@ -847,7 +847,7 @@ static float grid(const int *ids, int n, float y, double pop0, double step) {
 
 /* ---------------------------------------------------------------- topo e rodapé */
 
-static const char *LOGO = "WONKASINC";
+static const char *LOGO = "WONKWORKS";
 #define LOGO_SC 3                 /* letras do logo: 24 px (abre espaço para os nomes dos botões do topo) */
 #define LOGO_X 112                /* x da primeira letra */
 #define LOGO_STEP (8 * LOGO_SC)
@@ -911,7 +911,7 @@ static float footer(float y) {
     y += 56;
     rect(24, y, 912, 4, C_LINE);
     y += 40;
-    const char *name = "WONKASINC";
+    const char *name = "WONKWORKS";
     float w = title_width(name, 4);
     int it = item(SCR_W / 2 - w / 2 - 8, y - 8, w + 24, 48, A_TOP, 0, NULL);
     Op *o = title(name, SCR_W / 2 - w / 2, y, 4, C_WHITE, 0);
@@ -921,7 +921,7 @@ static float footer(float y) {
     y += 56;
     y += para(TXT(S_SUBTITLE), 24, y, 912, C_MUTED, 1, 2, 0) + 8;
     y += para(TXT(S_COPY), 24, y, 912, RGBA8(0x7A, 0x7A, 0x7A, 0xFF), 1, 2, 0);
-    y += 8 + para("WonkasInc v" WS_VERSION, 24, y + 8, 912, RGBA8(0x5A, 0x5A, 0x5A, 0xFF), 1, 1, 0);
+    y += 8 + para("WonkWorks v" WS_VERSION, 24, y + 8, 912, RGBA8(0x5A, 0x5A, 0x5A, 0xFF), 1, 1, 0);
     return y + 64; /* espaço para a barra de dicas */
 }
 
@@ -1346,7 +1346,7 @@ static void build_cat(int c) {
     if (c == CAT_PORTS || c == CAT_TOOLS) {
         float w = title_width(keep_upper(TXT(S_REPOS)), 2) + 48;
         if (w > 912) w = 912;
-        button(TXT(S_REPOS), SCR_W / 2 - w / 2, y, w, 0, A_URL, 0, "https://wonka15.github.io/WonkasInc/", -1);
+        button(TXT(S_REPOS), SCR_W / 2 - w / 2, y, w, 0, A_URL, 0, "https://wonka15.github.io/WonkWorks/", -1);
         y += 48 + 24;
     }
     float bw = title_width(keep_upper(TXT(S_BACK_HOME)), 2) + 64;
@@ -3637,7 +3637,7 @@ static void draw_settings(void) {
     upper_latin1(t);
     icon8(ICON_GEAR, x + 24, y + 26, 3, col_alpha(C_WHITE, k));
     title_draw_shadow(t, x + 68, y + 32, 2, col_alpha(C_WHITE, k), col_alpha(C_SHADOW, k));
-    const char *ver = "WonkasInc v" WS_VERSION;
+    const char *ver = "WonkWorks v" WS_VERSION;
     if(title_width(t,2)+68+body_width(ver)+48<=w)
         body_draw(ver, x + w - 24 - body_width(ver), y + 34, col_alpha(C_SOFT, k));
     else body_draw(ver,x+w-24-body_width(ver),y+54,col_alpha(C_SOFT,k));
@@ -4638,7 +4638,7 @@ static void draw_first_sync(void) {
         }
     } else {
         /* Graceful fallback for missing startup resources. */
-        const char *logo = "WONKASINC";
+        const char *logo = "WONKWORKS";
         title_draw_shadow(logo, (SCR_W - title_width(logo, 3)) / 2,
                           205, 3, C_WHITE, C_SHADOW);
     }
@@ -5006,7 +5006,7 @@ static int updater_cleanup_owned(const char *id) {
            sfo_get(sfo, "TITLE_ID", installed_id, sizeof(installed_id)) == 0 &&
            strcmp(installed_id, id) == 0 &&
            sfo_get(sfo, "TITLE", installed_title, sizeof(installed_title)) == 0 &&
-           strcmp(installed_title, "WonkasInc Updater") == 0;
+           strcmp(installed_title, "WonkWorks Updater") == 0;
 }
 
 /* Older updater binaries (including v1.0.10) leave this marker behind.
@@ -5243,7 +5243,7 @@ static void draw_update(void) {
     halo_draw(x - 28, y - 28, w + 56, h + 56, 1, 1);
     vita2d_draw_rectangle(x, y, w, h, C_PANEL);
     frame_rect(x, y, w, h, 4, C_WHITE);
-    const char *brand = "WONKASINC";
+    const char *brand = "WONKWORKS";
     float brand_x = x + (w - title_width(brand, 3)) / 2;
     for (int i = 0; brand[i]; i++) {
         char ch[2] = {brand[i], 0};
@@ -5325,8 +5325,8 @@ static void draw_translation_confirm(void) {
                  lang == LANG_PT ? "Destino: ux0:app/PCSF00007/"
                                  : "Destination: ux0:app/PCSF00007/");
         body_draw(destination, x + 28, y + 108, C_WHITE);
-        body_draw(lang == LANG_PT ? "Backup: ux0:data/WonkasInc/backups/"
-                                 : "Backup: ux0:data/WonkasInc/backups/",
+        body_draw(lang == LANG_PT ? "Backup: ux0:data/WonkWorks/backups/"
+                                 : "Backup: ux0:data/WonkWorks/backups/",
                   x + 28, y + 156, C_MUTED);
         body_draw(TXT(S_APP_LIVEAREA), x + 28, y + 204, C_GOLD);
         const char *status = trans_confirm_base_missing
@@ -5462,7 +5462,7 @@ static void draw_update_notes(void) {
                    headline, sizeof(headline));
     title_draw(headline, x + (w - title_width(headline, 2)) / 2,
                y + 34, 2, col_alpha(C_WHITE, p));
-    snprintf(line, sizeof(line), "WonkasInc v%s", WS_VERSION);
+    snprintf(line, sizeof(line), "WonkWorks v%s", WS_VERSION);
     body_draw(line, x + (w - body_width(line)) / 2, y + 79, col_alpha(C_GOLD, p));
     vita2d_draw_rectangle(x + 32, y + 111, w - 64, 4, col_alpha(C_LINE, p));
     /* Concise, user-visible update notes MUST change with every release. */

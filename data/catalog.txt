@@ -140,25 +140,25 @@ cat	journal
 subcat	news
 group	0
 date	2026-12-28
-title.en	Welcome to WonkasInc
-tag.en	News · WonkasInc
+title.en	Welcome to WonkWorks
+tag.en	News · WonkWorks
 status.en	New store
 desc.en	This is the new home for the ports, games and projects of Wonka15.
 feature_text.en	This is the new home for the ports, games and projects of Wonka15.
-about.en	WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.
+about.en	WonkWorks is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.
 sec.en	Thanks
 para.en	This store is built on Wolff's Store by WolffsRoom, which is free software (GPLv3).
 info.en	Status|New store
-link.en	GitHub|https://github.com/Wonka15/WonkasInc
-title.pt	Welcome to WonkasInc
-tag.pt	News · WonkasInc
+link.en	GitHub|https://github.com/Wonka15/WonkWorks
+title.pt	Welcome to WonkWorks
+tag.pt	News · WonkWorks
 status.pt	New store
 desc.pt	This is the new home for the ports, games and projects of Wonka15.
 feature_text.pt	This is the new home for the ports, games and projects of Wonka15.
-about.pt	WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.
+about.pt	WonkWorks is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.
 sec.pt	Thanks
 para.pt	This store is built on Wolff's Store by WolffsRoom, which is free software (GPLv3).
 info.pt	Status|New store
-link.pt	GitHub|https://github.com/Wonka15/WonkasInc
+link.pt	GitHub|https://github.com/Wonka15/WonkWorks
 shots	0
 end	
