@@ -58,7 +58,7 @@ para.en	Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×
 info.en	Status|Waiting for its first test
 info.en	Graphics|CPU and GXM, no OpenGL
 info.en	Goal|60 frames a second
-link.en	GitHub|https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm
+link.en	My Vita port|https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md
 title.pt	Sonic CD for Vita (no OpenGL)
 tag.pt	Port · Retro Engine · PS Vita
 status.pt	Waiting for its first test
@@ -72,7 +72,7 @@ para.pt	Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×
 info.pt	Status|Waiting for its first test
 info.pt	Graphics|CPU and GXM, no OpenGL
 info.pt	Goal|60 frames a second
-link.pt	GitHub|https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm
+link.pt	My Vita port|https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md
 shots	0
 end	
 post	big-bang-chess
@@ -116,7 +116,7 @@ tag.en	Game · Browser
 status.en	Playable in a browser
 desc.en	A black and white runner. Your speed never changes. It only looks like it does.
 feature_text.en	A black and white runner. Your speed never changes. It only looks like it does.
-about.en	The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.
+about.en	The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.
 para.en	Play it in the browser of your phone or computer. The Vita browser is too old for it.
 info.en	Status|Playable in a browser
 info.en	Made with|JavaScript
@@ -127,7 +127,7 @@ tag.pt	Game · Browser
 status.pt	Playable in a browser
 desc.pt	A black and white runner. Your speed never changes. It only looks like it does.
 feature_text.pt	A black and white runner. Your speed never changes. It only looks like it does.
-about.pt	The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.
+about.pt	The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.
 para.pt	Play it in the browser of your phone or computer. The Vita browser is too old for it.
 info.pt	Status|Playable in a browser
 info.pt	Made with|JavaScript

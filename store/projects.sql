@@ -34,8 +34,8 @@ VALUES
   ('same-speed', 'Same Speed', 'games', '', 'done',
    'Game · Browser', 'Playable in a browser',
    'A black and white runner. Your speed never changes. It only looks like it does.',
-   'The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.',
-   100, 'LexZeon and Wonka15', 0, '2026-12-22', NULL, 40),
+   'The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.',
+   100, 'Wonka15 and LexZeon', 0, '2026-12-22', NULL, 40),
 
   ('welcome', 'Welcome to WonkWorks', 'journal', 'news', 'doing',
    'News · WonkWorks', 'New store',
@@ -80,7 +80,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
 
 INSERT INTO link (project, position, label, url) VALUES
   ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/bloodgulchvita'),
-  ('sonic-cd-vita',  1, 'GitHub', 'https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm'),
+  ('sonic-cd-vita',  1, 'My Vita port', 'https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md'),
   ('big-bang-chess', 1, 'Play',   'https://wonka15.github.io/Big-Bang-Chess-Revival/'),
   ('big-bang-chess', 2, 'GitHub', 'https://github.com/Wonka15/Big-Bang-Chess-Revival'),
   ('same-speed',     1, 'Play',   'https://wonka15.github.io/same-speed/'),

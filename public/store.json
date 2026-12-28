@@ -190,8 +190,8 @@
     ],
     "links": [
      [
-      "GitHub",
-      "https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm"
+      "My Vita port",
+      "https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md"
      ]
     ]
    },
@@ -236,8 +236,8 @@
     ],
     "links": [
      [
-      "GitHub",
-      "https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm"
+      "My Vita port",
+      "https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md"
      ]
     ]
    },
@@ -338,14 +338,14 @@
    "data": "2026-12-22",
    "atualizado_em": "",
    "destaque": false,
-   "autor": "LexZeon and Wonka15",
+   "autor": "Wonka15 and LexZeon",
    "pt": {
     "titulo": "Same Speed",
     "tag": "Game · Browser",
     "status": "Playable in a browser",
     "resumo": "A black and white runner. Your speed never changes. It only looks like it does.",
     "chamada": "A black and white runner. Your speed never changes. It only looks like it does.",
-    "sobre": "The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.",
+    "sobre": "The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.",
     "blocos": [
      [
       "para",
@@ -379,7 +379,7 @@
     "status": "Playable in a browser",
     "resumo": "A black and white runner. Your speed never changes. It only looks like it does.",
     "chamada": "A black and white runner. Your speed never changes. It only looks like it does.",
-    "sobre": "The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.",
+    "sobre": "The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.",
     "blocos": [
      [
       "para",
