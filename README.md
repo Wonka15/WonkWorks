@@ -1,74 +1,40 @@
-# WonkWorks
+<p align="center"><img src="docs/banner.png" alt="WonkWorks" width="840"></p>
 
-A free, open source store for the PS Vita, for the ports, games and projects of [Wonka15](https://github.com/Wonka15).
+<p align="center"><b>My games, ports and projects for the PS Vita, in one store.</b><br>Free, open source, and made by <a href="https://github.com/Wonka15">Wonka15</a>.</p>
 
-> [!NOTE]
-> New: this has **not been confirmed on a real Vita yet**. Made with AI help (Claude).
+<p align="center"><a href="https://wonka15.github.io/WonkWorks/">Website</a> · <a href="#get-it-on-your-vita">Install</a> · <a href="docs/GUIDE.md">How it works</a> · <a href="#credits">Credits</a></p>
 
-## Install it on a Vita
+## What's in the store
 
-1. Get `WonkWorks.vpk` from [Releases](../../releases/latest). No release yet? Use the newest **Build the Vita app** run
-   under [Actions](../../actions/workflows/vpk.yml) (you need to be signed in to GitHub).
-2. Copy it to the Vita and install it with VitaShell. It asks for extended permissions, because a store installs apps.
-3. Open it. Press **Triangle** to look for new things.
-
-It has its own bubble, folder and updater, separate from Wolff's Store.
-
-## Add a project (works from a phone)
-
-Everything in the store is in **[store/projects.sql](store/projects.sql)**.
-
-1. Upload a cover picture to [store/images](store/images). Wide ones work best, such as 1024 x 576.
-2. Open [store/projects.sql](store/projects.sql) and press the pencil.
-3. Copy a project's rows, give them a new `slug`, and change the text.
-4. Commit to `main`. The **Update the store** run then updates the catalog. No new VPK is needed.
-
-If something is wrong, that run turns red, says what to fix, and the store stays as it was.
-
-**For something the Vita installs**, add a `download` row. The link has to start the download directly, such as a file in
-a GitHub release. `size_bytes` must match the file, and `title_id` is the game's 9-character ID. **Only share files you
-are allowed to share, and never a game's own data.**
-
-## The database
-
-[SQL](store/schema.sql) is the language most databases speak, Oracle's too. A database is a set of tables with rules, and
-SQL is how you fill them and ask them questions:
-
-```
-python3 tools/store_db.py --ask "SELECT title, status FROM project WHERE stage = 'doing'"
-```
-
-| Open source database | Used here for |
+| | |
 | --- | --- |
-| **SQLite** | The store. The whole database is a file, so there is no server to pay for or protect |
-| **PostgreSQL** | The big one, in the same class as Oracle. Changes are also loaded into it, to prove the store could move there |
+| <img src="store/images/gulch-knights.png" width="260" alt="Gulch Knights"> | **[Gulch Knights](https://github.com/Wonka15/bloodgulchvita)**<br>A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend. Install it straight from the store. |
+| <img src="store/images/sonic-cd-vita.png" width="260" alt="Sonic CD for Vita"> | **[Sonic CD for Vita](https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm)**<br>The Sonic CD (2011) engine on the Vita without OpenGL. Waiting for its first test. No game files: you need your own copy. |
+| <img src="store/images/big-bang-chess.png" width="260" alt="Big Bang Chess Revival"> | **[Big Bang Chess Revival](https://wonka15.github.io/Big-Bang-Chess-Revival/)**<br>Sun against Moon on a low poly 3D board, with a sky that follows the score. Plays in a browser. |
+| <img src="store/images/same-speed.png" width="260" alt="Same Speed"> | **[Same Speed](https://wonka15.github.io/same-speed/)**<br>A black and white runner. Your speed never changes. It only looks like it does. Plays in a browser. |
 
-You would need PostgreSQL if the store gets accounts, comments or ratings, because then many people write to it at once.
+## Get it on your Vita
 
-## How it fits together
+1. Download `WonkWorks.vpk` from [Releases](../../releases/latest). No release yet? Open the newest green run under
+   [Build the Vita app](../../actions/workflows/vpk.yml) and get it there (you need to be signed in to GitHub).
+2. Copy it to your Vita and install it with VitaShell. It asks for extended permissions, because a store installs apps.
+3. Open WonkWorks and press **Triangle** to load the newest projects.
 
-```
-store/projects.sql  ->  SQLite  ->  public/store.json + pictures  ->  the Vita app
-                                ->  public/index.html              ->  the website
-```
+You need a Vita or PS TV that can run homebrew. This is an early version that **has not been confirmed on a real Vita yet**, so
+if something breaks, please [open an issue](../../issues).
 
-| Where | What |
-| --- | --- |
-| `store/` | The database: `schema.sql` tables, `projects.sql` your projects, `images/` covers |
-| `tools/store_db.py` | Turns the database into the store |
-| `tools/make_art.py` | Draws the logo, bubble art, start-up letters and music |
-| `public/` | Made by GitHub. Don't edit it by hand |
-| `src/`, `updater/` | The Vita app, in C |
+## Want to look inside?
 
-**The website** needs one setting, once: Settings > Pages > Source > **GitHub Actions**. Then run **Website** under Actions.
+The projects live in a small SQL database, the website and the Vita app both read from it, and GitHub builds everything.
+[How WonkWorks works](docs/GUIDE.md) explains it in plain words.
 
-**A new version of the app:** raise `WS_FILE_VERSION` and `WS_SFO_VERSION` in `CMakeLists.txt`, then push a tag with the
-same number, such as `v1.0.1`.
+## Credits
 
-## Credits and license
+- **WonkWorks** by [Wonka15](https://github.com/Wonka15): the name, art, music, colors, catalog, database and website.
+- **Built on [Wolff's Store](https://github.com/WolffsRoom/WolffsStore) by [WolffsRoom](https://github.com/WolffsRoom)**, who made the
+  Vita app this one started from. Thank you! WonkWorks is a separate project, changed since December 2026, and isn't run or
+  endorsed by WolffsRoom.
+- Made with help from Claude, an AI by Anthropic.
+- Font licenses are in [assets/fonts](assets/fonts).
 
-Built on **[Wolff's Store](https://github.com/WolffsRoom/WolffsStore) by WolffsRoom**, who made the app this is based on.
-Changed for WonkWorks in December 2026: name, art, music, colors, catalog, database, and no connection to WolffsRoom's
-services.
-
-Free software under the [GPLv3](LICENSE), like the original. Font licenses are in `assets/fonts`.
+Free software under the [GPLv3](LICENSE), like the original.
