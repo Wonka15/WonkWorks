@@ -58,7 +58,7 @@ para.en	Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×
 info.en	Status|Waiting for its first test
 info.en	Graphics|CPU and GXM, no OpenGL
 info.en	Goal|60 frames a second
-link.en	My Vita port|https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md
+link.en	My Vita port|https://github.com/Wonka15/SonicCD-Vita
 title.pt	Sonic CD for Vita (no OpenGL)
 tag.pt	Port · Retro Engine · PS Vita
 status.pt	Waiting for its first test
@@ -72,7 +72,7 @@ para.pt	Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×
 info.pt	Status|Waiting for its first test
 info.pt	Graphics|CPU and GXM, no OpenGL
 info.pt	Goal|60 frames a second
-link.pt	My Vita port|https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md
+link.pt	My Vita port|https://github.com/Wonka15/SonicCD-Vita
 shots	0
 end	
 post	big-bang-chess

@@ -80,7 +80,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
 
 INSERT INTO link (project, position, label, url) VALUES
   ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/bloodgulchvita'),
-  ('sonic-cd-vita',  1, 'My Vita port', 'https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md'),
+  ('sonic-cd-vita',  1, 'My Vita port', 'https://github.com/Wonka15/SonicCD-Vita'),
   ('big-bang-chess', 1, 'Play',   'https://wonka15.github.io/Big-Bang-Chess-Revival/'),
   ('big-bang-chess', 2, 'GitHub', 'https://github.com/Wonka15/Big-Bang-Chess-Revival'),
   ('same-speed',     1, 'Play',   'https://wonka15.github.io/same-speed/'),

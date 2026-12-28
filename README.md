@@ -9,7 +9,7 @@
 | | |
 | --- | --- |
 | <img src="store/images/gulch-knights.png" width="260" alt="Gulch Knights"> | **[Gulch Knights](https://github.com/Wonka15/bloodgulchvita)**<br>A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend. Install it straight from the store. |
-| <img src="store/images/sonic-cd-vita.png" width="260" alt="Sonic CD for Vita"> | **[Sonic CD for Vita](https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md)**<br>The Sonic CD (2011) engine on the Vita without OpenGL. Waiting for its first test. No game files: you need your own copy. |
+| <img src="store/images/sonic-cd-vita.png" width="260" alt="Sonic CD for Vita"> | **[Sonic CD for Vita](https://github.com/Wonka15/SonicCD-Vita)**<br>The Sonic CD (2011) engine on the Vita without OpenGL. Waiting for its first test. No game files: you need your own copy. |
 | <img src="store/images/big-bang-chess.png" width="260" alt="Big Bang Chess Revival"> | **[Big Bang Chess Revival](https://wonka15.github.io/Big-Bang-Chess-Revival/)**<br>Sun against Moon on a low poly 3D board, with a sky that follows the score. Plays in a browser. |
 | <img src="store/images/same-speed.png" width="260" alt="Same Speed"> | **[Same Speed](https://wonka15.github.io/same-speed/)**<br>A black and white runner. Your speed never changes. It only looks like it does. Created by Wonka15 and LexZeon. Plays in a browser. |
 
@@ -35,7 +35,7 @@ The projects live in a small SQL database, the website and the Vita app both rea
   Vita app this one started from. Thank you! WonkWorks is a separate project, changed since December 2026, and isn't run or
   endorsed by WolffsRoom.
 - **Same Speed** was created by [Wonka15](https://github.com/Wonka15) and his friend [LexZeon](https://github.com/lexzeon). The Sonic CD engine and decompilation credits are in
-  [its own readme](https://github.com/Wonka15/rsdkv3-decompilation/blob/vita-gxm/README.md).
+  [its own readme](https://github.com/Wonka15/SonicCD-Vita).
 - Made with help from Claude, an AI by Anthropic.
 - Font licenses are in [assets/fonts](assets/fonts).
 
