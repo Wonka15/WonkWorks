@@ -29,6 +29,7 @@
 #include "catalog.h"
 #include "fsutil.h"
 #include "gfx.h"
+#include "glass.h"
 #include "install.h"
 #include "jobs.h"
 #include "background_data.h"
@@ -771,7 +772,7 @@ static void card(int pi, float x, float y, float h, double pop) {
         o->image_kind = 1; o->image_index = pi;
         o->c = o->cf = C_WHITE;
     } else {
-        rect(x + 4, y + 4, COVER_W, COVER_H, RGBA8(0x16, 0x16, 0x16, 0xFF));
+        rect(x + 4, y + 4, COVER_W, COVER_H, C_DARK);
         para(t->title, x + 16, y + 4 + COVER_H / 2 - BODY_LINE / 2, COVER_W - 24, C_MUTED, 1, 2, 0);
     }
     if (p->poll_id[0]) {
@@ -779,7 +780,7 @@ static void card(int pi, float x, float y, float h, double pop) {
             (lang==LANG_PT?"RESPONDIDA":"ANSWERED"):
             (lang==LANG_PT?"ENQUETE":"POLL");
         float cw=body_width(chip)+22;
-        rect(x+12,y+12,cw,28,RGBA8(0x06,0x06,0x06,0xE6));
+        rect(x+12,y+12,cw,28,C_NIGHT);
         frame(x+12,y+12,cw,28,C_GOLD,C_GOLD,-1)->bold=2;
         body(chip,x+23,y+13,C_WHITE)->bold=1;
     }
@@ -794,7 +795,7 @@ static void card(int pi, float x, float y, float h, double pop) {
         }
         const char *c = keep_upper(chip);
         float cw = body_width(c) + 20;
-        rect(x + 12, y + 12, cw, 28, RGBA8(0x06, 0x06, 0x06, 0xE6));
+        rect(x + 12, y + 12, cw, 28, C_NIGHT);
         frame(x + 12, y + 12, cw, 28, C_WHITE, C_WHITE, -1)->bold = 2; /* borda fina */
         Op *t = body(c, x + 22, y + 13, C_WHITE);
         t->bold = 1;
@@ -813,7 +814,7 @@ static void card(int pi, float x, float y, float h, double pop) {
         char by[128];
         snprintf(by, sizeof(by), "by: %s", p->author);
         float bh = para_lines(by, CARD_W - 56, 2) * BODY_LINE + 12;
-        rect(x + 20, cy, CARD_W - 40, bh, RGBA8(0x19, 0x19, 0x19, 0xFF));
+        rect(x + 20, cy, CARD_W - 40, bh, C_DARK);
         frame(x + 20, cy, CARD_W - 40, bh, C_BORDER, C_BORDER, -1);
         para(by, x + 28, cy + 5, CARD_W - 56, C_WHITE, 1, 2, 0);
         cy += bh + 10;
@@ -847,10 +848,9 @@ static float grid(const int *ids, int n, float y, double pop0, double step) {
 
 /* ---------------------------------------------------------------- topo e rodapé */
 
-static const char *LOGO = "WONKWORKS";
+static const char *LOGO = "WonkWorks";
 #define LOGO_SC 3                 /* letras do logo: 24 px (abre espaço para os nomes dos botões do topo) */
 #define LOGO_X 112                /* x da primeira letra */
-#define LOGO_STEP (8 * LOGO_SC)
 
 /* colunas dos botões do topo (ícone com o nome embaixo), calculadas em header() */
 static float hdr_x[5], hdr_w[5];
@@ -920,8 +920,8 @@ static float footer(float y) {
     halo(SCR_W / 2 - w / 2 - 8, y - 8, w + 24, 48, 0, 0, 1, it);
     y += 56;
     y += para(TXT(S_SUBTITLE), 24, y, 912, C_MUTED, 1, 2, 0) + 8;
-    y += para(TXT(S_COPY), 24, y, 912, RGBA8(0x7A, 0x7A, 0x7A, 0xFF), 1, 2, 0);
-    y += 8 + para("WonkWorks v" WS_VERSION, 24, y + 8, 912, RGBA8(0x5A, 0x5A, 0x5A, 0xFF), 1, 1, 0);
+    y += para(TXT(S_COPY), 24, y, 912, C_MUTED, 1, 2, 0);
+    y += 8 + para("WonkWorks v" WS_VERSION, 24, y + 8, 912, C_MUTED, 1, 1, 0);
     return y + 64; /* espaço para a barra de dicas */
 }
 
@@ -1492,7 +1492,7 @@ static float news_poll_result_chart(const PostText *t, float y) {
     const float row_h=112.f, pad_top=72.f;
     const float full_h=pad_top+row_h*count+18.f;
     rect(bx+6,y+6,bw,full_h,C_SH1);
-    rect(bx,y,bw,full_h,RGBA8(10,10,10,255));
+    rect(bx,y,bw,full_h,C_DARK);
     frame(bx,y,bw,full_h,C_BORDER,C_WHITE,-1);
     const char *heading_text=lang==LANG_PT?"RESULTADO FINAL":"FINAL RESULTS";
     heading(heading_text,bx+16,y+18,bw-32,2,C_WHITE,C_SHADOW,1,0,24);
@@ -1501,10 +1501,10 @@ static float news_poll_result_chart(const PostText *t, float y) {
         int pct=bar->pct<0?0:bar->pct>100?100:bar->pct;
         const float yy=y+pad_top+i*row_h;
         const unsigned accent=(i==0)?RGBA8(255,0,51,255):C_WHITE;
-        rect(left-8,yy-5,iw+16,row_h-7,RGBA8(i==0?30:19,10,14,255));
+        rect(left-8,yy-5,iw+16,row_h-7,C_DARK);
         frame(left-8,yy-5,iw+16,row_h-7,i==0?accent:C_BORDER,C_WHITE,-1);
         heading(bar->a,left,yy+4,iw,1,C_WHITE,0,1,0,21);
-        rect(left+12,yy+37,iw-24,22,RGBA8(30,30,30,255));
+        rect(left+12,yy+37,iw-24,22,C_DARK);
         frame(left+12,yy+37,iw-24,22,C_BORDER,C_BORDER,-1);
         float fill=(iw-32)*pct/100.f;
         if(fill>0) {
@@ -1817,13 +1817,13 @@ static void build_post(int pi) {
     float lx = 24, lw = 560, ly = y;
     if (g_posts[pi].cover) {
         float ch = (lw - 8) * 9 / 16;
-        rect(lx, ly, lw, ch + 8, C_WHITE);
+        rect(lx, ly, lw, ch + 8, C_PANEL);
         Op *o = op(OP_TEX, lx + 4, ly + 4, lw - 8, ch);
         o->image_kind = 1; o->image_index = pi;
         halo(lx, ly, lw, ch + 8, 0, .75f, .75f, -1);
         ly += ch + 8 + 28;
     }
-    if (t->about[0]) ly += para(t->about, lx, ly, lw, RGBA8(0xE0, 0xE0, 0xE0, 0xFF), 0, 64, 0) + 28;
+    if (t->about[0]) ly += para(t->about, lx, ly, lw, C_TEXT, 0, 64, 0) + 28;
     for (int b = 0; b < t->nblocks; b++) {
         Block *k = &t->blocks[b];
         if (k->type == BLK_SEC) {
@@ -1844,7 +1844,7 @@ static void build_post(int pi) {
             float x = lx + (i % 2) * (sw + 16), yy = ly + (i / 2) * (sh + 16);
             int it = item(x, yy, sw, sh, A_SHOT, i, NULL);
             int first_shot_op=nops;
-            rect(x, yy, sw, sh, RGBA8(0, 0, 0, 0xFF));
+            rect(x, yy, sw, sh, C_DARK);
             Op *o = op(OP_TEX, x + 4, yy + 4, sw - 8, sh - 8);
             o->image_kind = 2; o->image_index = i;
             frame(x, yy, sw, sh, C_BORDER, C_WHITE, it);
@@ -1858,7 +1858,7 @@ static void build_post(int pi) {
         section_title(TXT(S_VIDEO), lx, &ly, lw);
         float vh = (lw - 8) * 9 / 16 + 8;
         int it = p->video_file ? item(lx, ly, lw, vh, A_VIDEO, pi, NULL) : item(lx, ly, lw, vh, A_URL, 0, p->video);
-        rect(lx, ly, lw, vh, RGBA8(0, 0, 0, 0xFF));
+        rect(lx, ly, lw, vh, C_DARK);
         if (g_posts[pi].cover) {
             Op *o = op(OP_TEX, lx + 4, ly + 4, lw - 8, vh - 8);
             o->image_kind = 1; o->image_index = pi;
@@ -2420,11 +2420,11 @@ static void rebuild(void) {
 /* ================================================================ desenho */
 
 static void draw_image_placeholder(float x, float y, float w, float h, float alpha) {
-    vita2d_draw_rectangle(x, y, w, h, col_alpha(C_PANEL, alpha));
+    glass_rect(x, y, w, h, col_alpha(C_PANEL, alpha));
     unsigned shade = col_alpha(C_BORDER, alpha * (.22f + .08f * sinf((float)now_s * 3.f)));
     float bar = fmaxf(4.f, fminf(12.f, h / 12.f));
-    vita2d_draw_rectangle(x + w * .12f, y + h * .40f, w * .62f, bar, shade);
-    vita2d_draw_rectangle(x + w * .12f, y + h * .40f + bar * 2, w * .42f, bar, shade);
+    glass_rect(x + w * .12f, y + h * .40f, w * .62f, bar, shade);
+    glass_rect(x + w * .12f, y + h * .40f + bar * 2, w * .42f, bar, shade);
 }
 
 /* wr-pop: translateY(16px) e opacidade 0 -> normal em .32s, 4 passos */
@@ -2435,23 +2435,15 @@ static int pop_state(double pop, float *dy, float *alpha) {
     double e = now_s - pop;
     if (e < 0) return 0;
     if (e >= .32) return 1;
-    int st = (int)(e / .08) + 1; /* steps(4, end) */
-    if (st > 4) st = 4;
-    float k = st / 4.f;
+    float k = 1 - powf(1 - (float)(e / .32), 3);
     *dy = 16 * (1 - k);
     *alpha = k;
     return 1;
 }
 
 static void draw_play(float x, float y) {
-    /* o mesmo ícone 16x16 do site, ampliado 4x */
-    vita2d_draw_rectangle(x, y, 64, 64, C_DARK);
-    vita2d_draw_rectangle(x + 4, y + 4, 56, 56, C_WHITE);
-    vita2d_draw_rectangle(x + 8, y + 8, 48, 48, C_DARK);
-    vita2d_draw_rectangle(x + 20, y + 16, 8, 32, C_WHITE);
-    vita2d_draw_rectangle(x + 28, y + 20, 8, 24, C_WHITE);
-    vita2d_draw_rectangle(x + 36, y + 24, 8, 16, C_WHITE);
-    vita2d_draw_rectangle(x + 44, y + 28, 4, 8, C_WHITE);
+    glass_rect(x, y, 64, 64, C_NIGHT);
+    glass_icon(ICO_PLAY, x + 18, y + 16, 32, C_WHITE);
 }
 
 static unsigned progress_color(int pct) {
@@ -2459,22 +2451,10 @@ static unsigned progress_color(int pct) {
 }
 
 static void draw_bar(float x, float y, float w, int pct) {
-    /* .wr-pb: moldura branca 4px, fundo escuro, segmentos de 8px a cada 12px */
-    frame_rect(x - 4, y - 4, w + 8, 32, 4, C_WHITE);
-    vita2d_draw_rectangle(x, y, w, 24, C_DARK);
-    float iw = w - 8;
-    for (float sx = 0; sx < iw; sx += 12) {
-        float sw = sx + 8 > iw ? iw - sx : 8;
-        vita2d_draw_rectangle(x + 4 + sx, y + 4, sw, 16, RGBA8(0x24, 0x24, 0x24, 0xFF));
-    }
-    /* wr-fill: 1,1 s em 12 passos, começando 0,35 s depois de abrir a tela */
-    double e = now_s - view_t0 - .35;
-    float k = e <= 0 ? 0 : e >= 1.1 ? 1 : ((int)(e / (1.1 / 12)) + 1) / 12.f;
-    float fw = iw * pct / 100.f * (k > 1 ? 1 : k);
-    for (float sx = 0; sx < fw; sx += 12) {
-        float sw = sx + 8 > fw ? fw - sx : 8;
-        vita2d_draw_rectangle(x + 4 + sx, y + 4, sw, 16, progress_color(pct));
-    }
+    /* It fills up shortly after the page opens. */
+    float k = fmaxf(0, fminf(1, (float)((now_s - view_t0 - .35) / 1.1)));
+    k = 1 - powf(1 - k, 3);
+    glass_bar(x, y + 2, w, 20, pct / 100.f * k, progress_color(pct));
 }
 
 static void draw_logo(float x, float y) {
@@ -2488,22 +2468,23 @@ static void draw_logo(float x, float y) {
         pdx = dx[st];
     }
     paw_draw(x + pdx, y + pdy, 1, 1);
-    float lx = LOGO_X - 24 + x, ly = y + 22;
+    float cx = LOGO_X - 24 + x, ly = y + 22;
     for (int i = 0; LOGO[i]; i++) {
         char ch[2] = {LOGO[i], 0};
-        /* .wr-l:hover sobe 10px; aqui a onda passa pelas letras (triângulo) */
+        /* A wave runs through the letters. */
         double e = now_s - wave_t0 - i * .06, eh = i < 16 ? now_s - letter_hop[i] : 1;
-        float up = ((e >= 0 && e < .14) || (eh >= 0 && eh < .14)) ? 8 : 0;
-        float cx = lx + i * LOGO_STEP;
-        title_draw(ch, cx + 6, ly + 6 - up, LOGO_SC, C_SH2);
-        title_draw(ch, cx + 3, ly + 3 - up, LOGO_SC, C_SH1);
-        title_draw(ch, cx, ly - up, LOGO_SC, C_WHITE);
+        float up = 0;
+        if (e >= 0 && e < .22) up = 7 * sinf((float)e / .22f * 3.1416f);
+        else if (eh >= 0 && eh < .22) up = 7 * sinf((float)eh / .22f * 3.1416f);
+        title_draw_f(ch, cx, ly + 3 - up, LOGO_SC, LOGO_SC, C_SHADOW);
+        title_draw_f(ch, cx, ly - up, LOGO_SC, LOGO_SC, C_WHITE);
+        cx += title_width(ch, LOGO_SC);
     }
     if (be >= .05 && be < .95) {
         const char *b = TXT(S_BARK);
         float bw = title_width(b, 2) + 16, bx = x + 76, by = y - 4 - (be > .7 ? 4 : 0);
-        vita2d_draw_rectangle(bx + 4, by + 4, bw, 28, C_SH2);
-        vita2d_draw_rectangle(bx, by, bw, 28, C_DARK);
+        glass_rect(bx + 4, by + 4, bw, 28, C_SH2);
+        glass_rect(bx, by, bw, 28, C_DARK);
         frame_rect(bx, by, bw, 28, 4, C_WHITE);
         title_draw(b, bx + 8, by + 6, 2, C_WHITE);
     }
@@ -2517,10 +2498,13 @@ static const char *ICON_SND_OFF[8] = {"...#....", "..##....", "####.#.#", "####.
 static const char *ICON_GEAR[8] = {"..#..#..", ".######.", "###..###", ".#....#.", ".#....#.", "###..###", ".######.", "..#..#.."};
 static const char *ICON_SEARCH[8] = {".####...", "#....#..", "#....#..", "#....#..", ".####...", "....##..", ".....##.", "......##"};
 
+static const char *ICON_NOTE[8] = {"....###.", "...####.", "...#..#.", "...#..#.", "...#..#.", ".###.###", "####.###", ".##...#."};
+static const char *ICON_SPARK[8] = {"...#....", "...#....", "..###...", "#######.", "..###...", "...#..#.", "...#.###", "......#."};
+/* The rows of dots above are only names now: this finds the smooth picture that belongs to each. */
 static void icon8(const char **ic, float x, float y, int s, unsigned c) {
-    for (int r = 0; r < 8; r++)
-        for (int k = 0; k < 8; k++)
-            if (ic[r][k] == '#') vita2d_draw_rectangle(x + k * s, y + r * s, s, s, c);
+    int i = ic == ICON_SYNC ? ICO_SYNC : ic == ICON_DL ? ICO_DOWNLOAD : ic == ICON_SND_ON ? ICO_SOUND : ic == ICON_SND_OFF ? ICO_MUTE :
+            ic == ICON_SEARCH ? ICO_SEARCH : ic == ICON_NOTE ? ICO_NOTE : ic == ICON_SPARK ? ICO_SPARK : ICO_GEAR;
+    glass_icon(i, x, y, 8 * s, c);
 }
 
 static void draw_badge(int kind, float x, float y, int f, float al) {
@@ -2530,14 +2514,14 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
     unsigned ic = f ? W : col_alpha(C_MUTED, al);
     float ix = x + (BADGE - 32) / 2, iy = y + (BADGE - 32) / 2 - 4;
     if (kind == A_SETTINGS || kind == A_SEARCH) {
-        icon8(kind == A_SETTINGS ? ICON_GEAR : ICON_SEARCH, ix + 4, iy + 4, 4, col_alpha(C_SHADOW, al));
+        icon8(kind == A_SETTINGS ? ICON_GEAR : ICON_SEARCH, ix, iy + 2, 4, col_alpha(C_SHADOW, al));
         icon8(kind == A_SETTINGS ? ICON_GEAR : ICON_SEARCH, ix, iy, 4, ic);
         return;
     }
-    if (kind == A_SYNC || kind == A_DLS) icon8(kind == A_SYNC ? ICON_SYNC : ICON_DL, ix + 4, iy + 4, 4, col_alpha(C_SHADOW, al));
+    if (kind == A_SYNC || kind == A_DLS) icon8(kind == A_SYNC ? ICON_SYNC : ICON_DL, ix, iy + 2, 4, col_alpha(C_SHADOW, al));
     if (kind == A_SOUND) {
         const char **si = (audio_enabled() || audio_music()) ? ICON_SND_ON : ICON_SND_OFF;
-        icon8(si, ix + 4, iy + 4, 4, col_alpha(C_SHADOW, al));
+        icon8(si, ix, iy + 2, 4, col_alpha(C_SHADOW, al));
         icon8(si, ix, iy, 4, snd_menu ? W : ic);
     } else if (kind == A_LANG) {
         const char *l = lang == LANG_EN ? "EN" : "PT";
@@ -2552,15 +2536,7 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
     } else if (kind == A_SYNC) {
         if (sync_state() == SYNC_RUNNING) {
             /* gira em 4 passos enquanto sincroniza */
-            int st = (int)(now_s * 8) % 4;
-            for (int r = 0; r < 8; r++)
-                for (int k = 0; k < 8; k++) {
-                    int rr = r, kk = k;
-                    if (st == 1) { rr = k; kk = 7 - r; }
-                    else if (st == 2) { rr = 7 - r; kk = 7 - k; }
-                    else if (st == 3) { rr = 7 - k; kk = r; }
-                    if (ICON_SYNC[rr][kk] == '#') vita2d_draw_rectangle(ix + k * 4, iy + r * 4, 4, 4, ic);
-                }
+            glass_icon(ICO_SYNC + (int)(now_s * 16) % 8, ix, iy, 32, ic);
         } else {
             icon8(ICON_SYNC, ix, iy, 4, ic);
         }
@@ -2577,13 +2553,13 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
             if (j && j->pr.total > 0) {
                 float k = (float)j->pr.done / j->pr.total;
                 if (!f) {
-                    vita2d_draw_rectangle(ix, y + BADGE - 6, 32, 4, col_alpha(C_LINE, al));
-                    vita2d_draw_rectangle(ix, y + BADGE - 6, 32 * (k > 1 ? 1 : k), 4, W);
+                    glass_rect(ix, y + BADGE - 6, 32, 4, col_alpha(C_LINE, al));
+                    glass_rect(ix, y + BADGE - 6, 32 * (k > 1 ? 1 : k), 4, W);
                 }
             }
             char c[4];
             snprintf(c, sizeof(c), "%d", n > 9 ? 9 : n);
-            vita2d_draw_rectangle(x + BADGE - 18, y, 18, 18, W);
+            glass_rect(x + BADGE - 18, y, 18, 18, W);
             title_draw(c, x + BADGE - 13, y + 5, 1, col_alpha(C_DARK, al));
         }
     }
@@ -2642,22 +2618,24 @@ static void draw_title_screen(double tt, float crt) {
     float caret_x = 0, caret_y = 0;
     for (int l = 0; l < n; l++) {
         int lw = title_width(lines[l], KICK_SCALE);
-        float lx = (SCR_W - lw) / 2.f;
+        float pen = (SCR_W - lw) / 2.f;
         for (int i = 0; lines[l][i]; i++, idx++) {
             double ct = kick_char_t(idx);
             if (tt < ct) {
                 typed_all = 0;
                 goto done;
             }
-            caret_x = lx + (i + 1) * 8 * KICK_SCALE;
+            char ch[2] = {lines[l][i], 0};
+            float gx0 = pen;
+            pen += title_width(ch, KICK_SCALE);
+            caret_x = pen;
             caret_y = ty + l * KICK_LINE;
             if (lines[l][i] == ' ') continue;
             double e = tt - ct;
             float dy = e >= .12 ? 0 : -8 * (1 - ((int)(e / .04) + 1) / 3.f); /* wr-chpop */
-            char ch[2] = {lines[l][i], 0};
-            float gx = lx + i * 8 * KICK_SCALE, gy = ty + l * KICK_LINE + dy;
+            float gx = gx0, gy = ty + l * KICK_LINE + dy;
             float fx = ccx + (gx - ccx) * sx, fy = ccy + (gy - ccy) * sy;
-            title_draw_f(ch, fx + 4 * sx, fy + 4 * sy, KICK_SCALE * sx, KICK_SCALE * sy, C_SHADOW);
+            title_draw_f(ch, fx, fy + 4 * sy, KICK_SCALE * sx, KICK_SCALE * sy, C_SHADOW);
             title_draw_f(ch, fx, fy, KICK_SCALE * sx, KICK_SCALE * sy, C_WHITE);
         }
         idx++;
@@ -2665,12 +2643,12 @@ static void draw_title_screen(double tt, float crt) {
 done:
     if (crt > 0) {
         /* linha branca da TV desligando */
-        if (crt > .2f) vita2d_draw_rectangle(ccx - 440 * sx, ccy - 2, 880 * sx, 4, col_alpha(C_WHITE, .9f));
+        if (crt > .2f) glass_rect(ccx - 440 * sx, ccy - 2, 880 * sx, 4, col_alpha(C_WHITE, .9f));
         return;
     }
     /* cursor piscando enquanto espera */
     int vis = fmod(tt, .5) < .25;
-    if (vis && caret_x > 0) vita2d_draw_rectangle(caret_x + 6, caret_y + 4, 16, 24, C_WHITE);
+    if (vis && caret_x > 0) glass_rect(caret_x + 5, caret_y + 1, 3, 32, C_GOLD);
     if (!typed_all) return;
     /* convite: aparece depois da digitação e pisca (como o .wr-start do site) */
     double since = tt - kick_char_t(idx);
@@ -2683,7 +2661,7 @@ done:
     pa = ((int)(pa * 4)) / 4.f;
     int blink = fmod(tt, 1.0) < .7;
     unsigned c = col_alpha(blink ? C_WHITE : C_MUTED, pa);
-    for (int i = 0; i < 4; i++) vita2d_draw_rectangle(px + i * 4, py + i * 2, 4, 16 - i * 4, c);
+    glass_icon(ICO_PLAY, px, py - 2, 20, c);
     title_draw(a, px + 28, py, 2, c);
     const char *b = TXT(S_TAP);
     body_draw(b, (SCR_W - body_width(b)) / 2, py + 32, col_alpha(C_MUTED, pa));
@@ -2753,7 +2731,6 @@ static void draw_stage(const Op *o, float oy) {
     }
     vita2d_enable_clipping();
     vita2d_set_clip_rectangle((int)cx, (int)cy, (int)(cx + cw), (int)(cy + ch));
-    vita2d_draw_rectangle(rx, ry, rw, rh, RGBA8(0, 0, 0, 0xFF));
     int layer = -1;
     if (!done)
         for (int mm = mos_first; mm < 8; mm++)
@@ -2761,9 +2738,10 @@ static void draw_stage(const Op *o, float oy) {
                 layer = mm;
                 break;
             }
-    if (layer >= 0 && mos_tex[layer]) tex_draw(mos_tex[layer], rx, ry, rw, rh, C_WHITE);
-    else if (cov) tex_draw(cov, rx, ry, rw, rh, C_WHITE);
-    if (br > 1) vita2d_draw_rectangle(rx, ry, rw, rh, col_alpha(C_WHITE, (br - 1) / 3 * .8f));
+    if (layer >= 0 && mos_tex[layer]) glass_picture(mos_tex[layer], rx, ry, rw, rh, 22, 22, C_WHITE);
+    else glass_picture(cov, rx, ry, rw, rh, 22, 22, C_WHITE);
+    frame_rect(rx, ry, rw, rh, 4, C_BTNBRD);
+    if (br > 1) glass_rect(rx, ry, rw, rh, col_alpha(C_WHITE, (br - 1) / 3 * .8f));
     vita2d_disable_clipping();
 }
 
@@ -2786,38 +2764,32 @@ static float job_frac(const Job *j) {
 
 /* barra em blocos de 8 px a cada 12 px, como a .wr-pb do site */
 static void seg_bar(float x, float y, float w, float h, float k, unsigned on, unsigned off) {
-    for (float sx = 0; sx < w; sx += 12) {
-        float sw = sx + 8 > w ? w - sx : 8;
-        vita2d_draw_rectangle(x + sx, y, sw, h, sx + 8 <= w * k ? on : off);
-    }
+    (void)off;
+    glass_bar(x, y, w, h, k, on);
 }
 
 /* ícone de aviso em pixels (triângulo com "!") */
-static void draw_warn(float x, float y, float al) {
-    unsigned c = col_alpha(C_WHITE, al);
-    for (int i = 0; i < 5; i++) vita2d_draw_rectangle(x + 8 - i * 2, y + i * 4, 4 + i * 4, 4, c);
-    vita2d_draw_rectangle(x + 8, y + 6, 4, 6, col_alpha(C_DARK, al));
-    vita2d_draw_rectangle(x + 8, y + 14, 4, 2, col_alpha(C_DARK, al));
-}
+static void draw_warn(float x, float y, float al) { glass_icon(ICO_WARN, x - 2, y - 2, 26, col_alpha(C_GOLD, al)); }
 
 /* por cima do botão de download: progresso do trabalho desse download */
 static void draw_dljob(const Op *o, float x, float y, float al) {
     Job *j = jobs_find(o->s, o->scale);
     if (!j || j->state >= J_DONE) return;
     float w = o->w, h = o->h;
-    vita2d_draw_rectangle(x, y, w, h, col_alpha(C_DARK, al));
-    frame_rect(x, y, w, h, 4, col_alpha(C_WHITE, al));
+    /* This covers the download button, so its glass must hide what is under it. */
+    glass_layer(GLASS_OVER);
+    glass_rect(x, y, w, h, col_alpha(C_PANEL, al));
+    glass_layer(GLASS_PAGE);
     float k = job_frac(j);
     int busy = j->state == J_EXTRACT || j->state == J_INSTALL ||
                j->state == J_QUEUED || j->state == J_RESOLVE ||
                (j->state == J_DOWNLOAD && j->pr.done <= 0);
     if (busy && (j->state != J_EXTRACT || j->phase)) {
         /* instalando/na fila: listras andando */
-        int off = (int)(now_s * 35) % 24;
-        for (float sx = -24 + off; sx < w - 16; sx += 24)
-            if (sx >= 0) vita2d_draw_rectangle(x + 8 + sx, y + h - 12, 12, 4, col_alpha(C_SOFT, al));
+        float room = w - 48 - 60, at = room * (.5f - .5f * cosf((float)now_s * 2.4f));
+        glass_rect(x + 24 + at, y + h - 11, 60, 3, col_alpha(C_GOLD, al));
     } else {
-        seg_bar(x + 8, y + h - 12, w - 16, 4, k, col_alpha(C_WHITE, al), col_alpha(RGBA8(0x24, 0x24, 0x24, 0xFF), al));
+        seg_bar(x + 24, y + h - 12, w - 48, 4, k, col_alpha(C_WHITE, al), col_alpha(RGBA8(0x24, 0x24, 0x24, 0xFF), al));
     }
     char t[64];
     if ((j->state == J_DOWNLOAD && j->pr.done > 0) ||
@@ -2838,8 +2810,8 @@ static void draw_jobrow(const Op *o, float x, float y, float al) {
         float scan = fmodf((float)now_s * 105.f, o->w + 64.f) - 32.f;
         float left = fmaxf(0.f, scan);
         float sw = fmaxf(0.f, fminf(32.f, o->w - left));
-        vita2d_draw_rectangle(x, y + 46, o->w, 3, col_alpha(C_LINE, al));
-        if (sw > 0) vita2d_draw_rectangle(x + left, y + 46, sw, 3,
+        glass_rect(x, y + 46, o->w, 3, col_alpha(C_LINE, al));
+        if (sw > 0) glass_rect(x + left, y + 46, sw, 3,
                                            col_alpha(C_GOLD, al * .7f));
     }
     char t[256], a[24], b[24];
@@ -2869,11 +2841,11 @@ static void draw_jobrow(const Op *o, float x, float y, float al) {
     if (j->state < J_DONE || j->state == J_DONE) {
         int busy = (j->state == J_EXTRACT && j->phase) || j->state == J_INSTALL ||
                    j->state == J_RESOLVE || (j->state == J_DOWNLOAD && j->pr.done <= 0);
-        vita2d_draw_rectangle(x, y + 46, o->w, 16, col_alpha(C_DARK, al));
+        glass_rect(x, y + 46, o->w, 16, col_alpha(C_DARK, al));
         if (busy && !j->paused) {
             int off = (int)(now_s * 35) % 24;
             for (float sx = -24 + off; sx < o->w; sx += 24)
-                if (sx >= 0) vita2d_draw_rectangle(x + sx, y + 50, 12, 8, col_alpha(C_SOFT, al));
+                if (sx >= 0) glass_rect(x + sx, y + 50, 12, 8, col_alpha(C_SOFT, al));
         } else {
             seg_bar(x, y + 50, o->w, 8, k, col_alpha(C_WHITE, al), col_alpha(RGBA8(0x24, 0x24, 0x24, 0xFF), al));
         }
@@ -2898,16 +2870,16 @@ static void draw_deck_card(const Op *o, float x, float y, float alpha, int f) {
     unsigned frame_color = slot == 0 ? C_WHITE :
                            abs(slot) == 1 ? C_BTNBRD : C_BORDER;
     /* Slight shadow only, no focus halo or scaling for side cards. */
-    vita2d_draw_rectangle(x + 6, y + 8, w, h, col_alpha(C_SH2, alpha * .68f));
-    vita2d_draw_rectangle(x, y, w, h, col_alpha(C_PANEL, a));
+    glass_rect(x + 6, y + 8, w, h, col_alpha(C_SH2, alpha * .68f));
+    glass_rect(x, y, w, h, col_alpha(C_PANEL, a));
     float ch = (w - 8) * 9.f / 16.f;
     if (cover_tex[o->scale]) {
-        tex_draw(cover_tex[o->scale], x + 4, y + 4, w - 8, ch,
+        glass_picture(cover_tex[o->scale], x + 4, y + 4, w - 8, ch, 20, 4,
                  col_alpha(C_WHITE, a));
     } else {
         draw_image_placeholder(x + 4, y + 4, w - 8, ch, a);
     }
-    vita2d_draw_rectangle(x + 4, y + 4 + ch, w - 8, 4,
+    glass_rect(x + 4, y + 4 + ch, w - 8, 4,
                            col_alpha(C_BTNBRD, a));
     frame_rect(x, y, w, h, 4, col_alpha(frame_color, a));
     float ty = y + 12 + ch, tw = w - 24;
@@ -2958,14 +2930,13 @@ static void draw_page(void) {
             c = col_alpha(C_GOLD, al * pulse);
         }
         switch (o->type) {
-        case OP_RECT: vita2d_draw_rectangle(x, y, o->w, o->h, c); break;
+        case OP_RECT: glass_rect(x, y, o->w, o->h, c); break;
         case OP_FRAME: frame_rect(x, y, o->w, o->h, o->bold == 2 ? 2 : 4, c); break;
         case OP_TITLE:
             if (o->bold == 2) {
-                title_draw(o->s, x + 8, y + 8, o->scale, col_alpha(RGBA8(0x1A, 0x1A, 0x1A, 0xFF), al));
-                title_draw(o->s, x + 4, y + 4, o->scale, col_alpha(C_SHADOW, al));
+                title_draw(o->s, x, y + 3, o->scale, col_alpha(C_SHADOW, al));
             } else if (o->shadow) {
-                title_draw(o->s, x + 4, y + 4, o->scale, col_alpha(o->shadow, al));
+                title_draw(o->s, x, y + o->scale, o->scale, col_alpha(o->shadow, al));
             }
             title_draw(o->s, x, y, o->scale, c);
             break;
@@ -2978,12 +2949,14 @@ static void draw_page(void) {
             if (o->image_kind == 1) t = cover_tex[o->image_index];
             else if (o->image_kind == 2) t = shot_tex[o->image_index];
             else if (o->image_kind == 3) t = download_icon_tex[o->image_index];
-            if (t) tex_draw(t, x, y, o->w, o->h, c);
+            /* Covers sit in the top of a card, so only their upper corners are round. */
+            if (t && o->image_kind) glass_picture(t, x, y, o->w, o->h, o->w < 100 ? 14 : 20, o->w == COVER_W ? 4 : o->w < 100 ? 14 : 20, c);
+            else if (t) tex_draw(t, x, y, o->w, o->h, c);
             else if (o->image_kind) draw_image_placeholder(x, y, o->w, o->h, al);
             break;
         }
         case OP_HALO: {
-            float a = f ? o->af : o->a;
+            float a = f ? o->af : 0; /* only the selected thing glows: panes have their own rim and shadow */
             float d = 0;
             if (f && now_s - focus_t0 < .12) {
                 /* o halo "abre" ao receber o foco, em 3 passos */
@@ -3014,25 +2987,8 @@ static void draw_page(void) {
         case OP_WARN: draw_warn(x, y, al); break;
         case OP_HLABEL: draw_header_label(o->scale, x, y, f, al); break;
         case OP_ICON: icon8(o->scale == A_SEARCH ? ICON_SEARCH : ICON_GEAR, x, y, 4, col_alpha(C_SOFT, al)); break;
-        case OP_TROPHY: { /* troféu 10x10 em pixel art */
-            static const char *TR[10] = {".########.", "##.####.##", "#..####..#", "##.####.##", "..######..",
-                                         "...####...", "....##....", "....##....", "..######..", "..######.."};
-            float k = o->scale;
-            for (int r = 0; r < 10; r++) /* sombra de 1 pixel, como o drop-shadow do site */
-                for (int c = 0; c < 10; c++)
-                    if (TR[r][c] == '#') vita2d_draw_rectangle(x + c * k + k, y + r * k + k, k, k, col_alpha(RGBA8(0, 0, 0, 0xFF), al));
-            for (int r = 0; r < 10; r++)
-                for (int c = 0; c < 10; c++)
-                    if (TR[r][c] == '#') vita2d_draw_rectangle(x + c * k, y + r * k, k, k, col_alpha(C_GOLD, al));
-            vita2d_draw_rectangle(x + 2 * k, y + 1 * k, k, 3 * k, col_alpha(RGBA8(0xFF, 0xF6, 0xC8, 0xFF), al));
-            break;
-        }
-        case OP_TRI: /* back arrow or mirrored right arrow in carousel */
-            for (int i = 0; i < 4; i++) {
-                int dx = o->scale == 1 ? (3 - i) * 4 : i * 4;
-                vita2d_draw_rectangle(x + dx, y + 6 - i * 2, 4, 4 + i * 4, c);
-            }
-            break;
+        case OP_TROPHY: glass_icon(ICO_TROPHY, x, y, 30, c); break;
+        case OP_TRI: glass_icon(o->scale == 1 ? ICO_RIGHT : ICO_LEFT, x - 5, y - 5, 26, c); break;
         default: break;
         }
     }
@@ -3041,36 +2997,14 @@ static void draw_page(void) {
 /* ---------------------------------------------------------------- dicas */
 
 static void btn_icon(int kind, float x, float y) {
-    /* ✕ ○ △ □ em pixels, 16x16 */
-    unsigned c = C_WHITE;
-    if (kind == 0) {
-        for (int i = 0; i < 4; i++) {
-            vita2d_draw_rectangle(x + 2 + i * 3, y + 2 + i * 3, 3, 3, c);
-            vita2d_draw_rectangle(x + 11 - i * 3, y + 2 + i * 3, 3, 3, c);
-        }
-    } else if (kind == 1) {
-        vita2d_draw_rectangle(x + 5, y + 1, 6, 3, c);
-        vita2d_draw_rectangle(x + 5, y + 12, 6, 3, c);
-        vita2d_draw_rectangle(x + 1, y + 5, 3, 6, c);
-        vita2d_draw_rectangle(x + 12, y + 5, 3, 6, c);
-        vita2d_draw_rectangle(x + 3, y + 3, 3, 3, c);
-        vita2d_draw_rectangle(x + 10, y + 3, 3, 3, c);
-        vita2d_draw_rectangle(x + 3, y + 10, 3, 3, c);
-        vita2d_draw_rectangle(x + 10, y + 10, 3, 3, c);
-    } else if (kind == 2) {
-        for (int i = 0; i < 5; i++) vita2d_draw_rectangle(x + 7 - i * 1.5f, y + 2 + i * 2.6f, 2 + i * 3, 3, c);
-    } else if (kind == 3) {
-        frame_rect(x + 2, y + 2, 12, 12, 3, c); /* □ */
-    } else if (kind == 4) { /* direcional */
-        vita2d_draw_rectangle(x + 6, y, 4, 16, c);
-        vita2d_draw_rectangle(x, y + 6, 16, 4, c);
-    }
+    /* cross, circle, triangle, square and direction pad */
+    if (kind >= 0 && kind <= 4) glass_icon(ICO_CROSS + kind, x - 1, y - 1, 18, C_WHITE);
 }
 
 static float hint_slide = 0;
 
 static float hint(float x, int icon, const char *label, const char *key) {
-    float y = SCR_H - 30 + hint_slide;
+    float y = SCR_H - 34 + hint_slide;
     if (key) {
         body_draw(key, x, y, C_MUTED);
         x += body_width(key) + 8;
@@ -3082,10 +3016,18 @@ static float hint(float x, int icon, const char *label, const char *key) {
     return x + body_width(label) + 24;
 }
 
+static float draw_hints_row(void);
+/* The buttons you can press, on a floating pane. It is as wide as they were in the last frame. */
 static float draw_hints(void) {
-    vita2d_draw_rectangle(0, SCR_H - 36 + hint_slide, SCR_W, 36, RGBA8(0x06, 0x06, 0x06, 0xE6));
-    vita2d_draw_rectangle(0, SCR_H - 36 + hint_slide, SCR_W, 4, C_LINE);
-    float x = 24;
+    static float width = 400;
+    glass_layer(GLASS_OVER);
+    glass_rect(12, SCR_H - 38 + hint_slide, width, 34, C_PANEL);
+    float x = draw_hints_row();
+    width = x - 12 - 8;
+    return x;
+}
+static float draw_hints_row(void) {
+    float x = 28;
     if (viewer >= 0) {
         x = hint(x, 1, TXT(S_H_CLOSE), NULL);
         x = hint(x, 0, TXT(S_H_NEXT), "L/R");
@@ -3123,8 +3065,8 @@ static void draw_scrollbar(float alpha) {
     if (k > 1) k = 1;
     float y = top + (track - th) * k;
     int active = now_s - scroll_t < .6;
-    vita2d_draw_rectangle(SCR_W - 10, top, 4, track, col_alpha(RGBA8(0x1A, 0x1A, 0x1A, 0xFF), alpha));
-    vita2d_draw_rectangle(SCR_W - 10, (int)(y / 4) * 4, 4, th, col_alpha(active ? C_WHITE : C_BORDER, alpha));
+    glass_rect(SCR_W - 10, top, 4, track, col_alpha(C_BORDER, alpha * .5f));
+    glass_rect(SCR_W - 10, y, 4, th, col_alpha(active ? C_WHITE : C_MUTED, alpha));
 }
 
 /* Native vote feedback overlay. Always in screen coordinates (not page
@@ -3146,7 +3088,7 @@ static void draw_poll_vote_animation(void) {
 }
 
 static void draw_viewer(void) {
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, 0xF2));
+    glass_dim(1);
     if (viewer < 0 || viewer >= shot_count) return;
     vita2d_texture *image=viewer_full_index==viewer && viewer_full_tex ? viewer_full_tex : shot_tex[viewer];
     if (image) {
@@ -3621,13 +3563,12 @@ static void draw_settings(void) {
     double e = now_s - settings_t0;
     float progress = fmaxf(0.f, fminf(1.f, (float)(e / .23)));
     float k = 1.f - powf(1.f - progress, 3.f);
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, (int)(0xD0 * k)));
+    glass_dim(k);
     float x, y, w, h, rh;
     settings_geometry(&x, &y, &w, &h, &rh);
     y += 12 * (1 - k);
-    halo_draw(x - 24, y - 24, w + 48, h + 48, 1, k);
-    vita2d_draw_rectangle(x, y, w, h, col_alpha(C_PANEL, k));
-    frame_rect(x, y, w, h, 4, col_alpha(C_WHITE, k));
+    glass_rect(x, y, w, h, col_alpha(C_PANEL, k));
+    frame_rect(x, y, w, h, 4, col_alpha(C_BORDER, k));
 
     int category = settings_page == SETTINGS_AUDIO ? S_SET_CAT_AUDIO :
                    settings_page == SETTINGS_VISUAL ? S_SET_CAT_VISUAL : S_SET_CAT_GENERAL;
@@ -3641,7 +3582,7 @@ static void draw_settings(void) {
     if(title_width(t,2)+68+body_width(ver)+48<=w)
         body_draw(ver, x + w - 24 - body_width(ver), y + 34, col_alpha(C_SOFT, k));
     else body_draw(ver,x+w-24-body_width(ver),y+54,col_alpha(C_SOFT,k));
-    vita2d_draw_rectangle(x + 24, y + 74, w - 48, 4, col_alpha(C_LINE, k));
+    glass_rect(x + 24, y + 74, w - 48, 4, col_alpha(C_LINE, k));
     const int rows = settings_rows();
 #ifdef WS_BETA_TEST
     BetaState bs;beta_state(&bs);
@@ -3663,7 +3604,7 @@ static void draw_settings(void) {
         int focus_row = r == settings_row;
         if (focus_row) {
             float glow = .85f + .15f * sinf((float)now_s * 4.f);
-            vita2d_draw_rectangle(rx, ry, rw, rh - 7, col_alpha(C_WHITE, k * glow));
+            glass_rect(rx, ry, rw, rh - 7, col_alpha(C_WHITE, k * glow));
         }
         unsigned tc = col_alpha(focus_row ? C_DARK : C_WHITE, k);
         int option = settings_option(r);
@@ -3725,9 +3666,7 @@ static void draw_settings(void) {
         body_draw_bold(label, rx + 18, ry + 15, tc);
 
         float vx = rx + rw - 19;
-        /* Tiny pixel arrows stay consistent with the Store interface. */
-        for (int i = 0; i < 4; ++i)
-            vita2d_draw_rectangle(vx - 12 + i * 3, ry + 18 + i * 2, 3, 16 - i * 4, tc);
+        glass_icon(ICO_RIGHT, vx - 16, ry + 16, 20, tc);
         if (settings_page == SETTINGS_ROOT) continue; /* submenu ▶, not switch */
         vx -= 22;
         if (option == SET_BRIGHT) {
@@ -3736,11 +3675,8 @@ static void draw_settings(void) {
             float pw = title_width(pct, 2);
             title_draw(pct, vx - pw, ry + 18, 2, tc);
             vx -= pw + 16;
-            for (int step = 6; step >= 0; --step) {
-                vx -= 12;
-                vita2d_draw_rectangle(vx, ry + 18, 8, 16,
-                    (40 + step * 10) <= brightness ? tc : col_alpha(focus_row ? C_SOFT : C_LINE, k));
-            }
+            vx -= 110; /* brightness goes from 40 to 100 */
+            glass_bar(vx, ry + 20, 110, 12, (brightness - 30) / 70.f, focus_row ? tc : col_alpha(C_GOLD, k));
         } else {
             const char *value = option == SET_SFX ? TXT(audio_enabled() ? S_ON : S_OFF) :
                                 option == SET_MUSIC ? TXT(audio_music() ? S_ON : S_OFF) :
@@ -3755,11 +3691,10 @@ static void draw_settings(void) {
             vx -= vw;
         }
         vx -= 26;
-        for (int i = 0; i < 4; ++i)
-            vita2d_draw_rectangle(vx + 9 - i * 3, ry + 18 + i * 2, 3, 16 - i * 4, tc);
+        glass_icon(ICO_LEFT, vx, ry + 16, 20, tc);
     }
     float fy = y + 98 + rows * rh;
-    vita2d_draw_rectangle(x + 24, fy, w - 48, 4, col_alpha(C_LINE, k));
+    glass_rect(x + 24, fy, w - 48, 4, col_alpha(C_LINE, k));
     const char *hint = settings_page == SETTINGS_BETA || settings_page == SETTINGS_BETA_PROJECTS ? (lang==LANG_PT?"X Selecionar":"X Select") : settings_page == SETTINGS_ROOT ?
                         (lang == LANG_PT ? "X abre submenu" : "X opens submenu") : TXT(S_SET_HINT);
     body_draw(hint, x + 32, fy + 18, col_alpha(C_SOFT, k));
@@ -3770,8 +3705,6 @@ static void draw_settings(void) {
 
 /* ---------------------------------------------------------------- menu de áudio (como o do site) */
 
-static const char *ICON_NOTE[8] = {"....###.", "...####.", "...#..#.", "...#..#.", "...#..#.", ".###.###", "####.###", ".##...#."};
-static const char *ICON_SPARK[8] = {"...#....", "...#....", "..###...", "#######.", "..###...", "...#..#.", "...#.###", "......#."};
 
 static void snd_menu_geom(float *x0, float *y0) {
     float cx = hdr_x[2] + hdr_w[2] / 2;
@@ -3795,21 +3728,20 @@ static void draw_snd_menu(void) {
     if (!snd_menu) return;
     float x0, y0;
     snd_menu_geom(&x0, &y0);
+    glass_rect(x0 - 12, y0 - 12, 64 * 2 + 12 + 24, 64 + 60, C_PANEL);
     for (int r = 0; r < 2; r++) {
         float x = x0 + r * (64 + 12), y = y0;
         int on = r == 0 ? audio_music() : audio_enabled(), f = r == snd_row;
-        vita2d_draw_rectangle(x + 4, y + 4, 64, 64, C_SH2);
-        vita2d_draw_rectangle(x, y, 64, 64, f ? C_WHITE : C_DARK);
+        glass_rect(x + 4, y + 4, 64, 64, C_SH2);
+        glass_rect(x, y, 64, 64, f ? C_WHITE : C_DARK);
         frame_rect(x, y, 64, 64, 4, f ? C_WHITE : C_BTNBRD);
         unsigned ic = f ? C_DARK : (on ? C_WHITE : C_MUTED);
         icon8(r == 0 ? ICON_NOTE : ICON_SPARK, x + 16, y + 16, 4, ic);
         if (!on) /* desligado: traço na diagonal */
-            for (int k = 0; k < 10; k++) vita2d_draw_rectangle(x + 10 + k * 4, y + 50 - k * 4, 4, 4, f ? C_DARK : C_WHITE);
+            for (int k = 0; k < 38; k++) glass_rect(x + 12 + k, y + 49 - k, 3, 3, f ? C_DARK : C_WHITE);
     }
     const char *lab = TXT(snd_row == 0 ? S_MUSIC : S_SFX);
     float lw = body_width(lab), lx = x0 + (64 * 2 + 12) / 2 - lw / 2;
-    vita2d_draw_rectangle(lx - 10, y0 + 64 + 8, lw + 20, 30, C_DARK);
-    frame_rect(lx - 10, y0 + 64 + 8, lw + 20, 30, 4, C_BTNBRD);
     body_draw_bold(lab, lx, y0 + 64 + 13, C_WHITE);
 }
 
@@ -3854,7 +3786,7 @@ static void draw_video(void) {
         title_draw(t, SCR_W / 2 - title_width(t, 2) / 2, SCR_H / 2 - 24, 2, C_WHITE);
         float w = 400, k = video_load_progress();
         frame_rect(SCR_W / 2 - w / 2, SCR_H / 2 + 8, w, 24, 4, C_WHITE);
-        for (float sx = 0; sx < (w - 8) * k; sx += 12) vita2d_draw_rectangle(SCR_W / 2 - w / 2 + 4 + sx, SCR_H / 2 + 12, 8, 16, C_WHITE);
+        for (float sx = 0; sx < (w - 8) * k; sx += 12) glass_rect(SCR_W / 2 - w / 2 + 4 + sx, SCR_H / 2 + 12, 8, 16, C_WHITE);
     } else if (st == VID_ERROR) {
         char *lines[4];
         static char buf[512];
@@ -3862,11 +3794,11 @@ static void draw_video(void) {
         int n = wrap_body(video_error(), 900, lines, 4, buf, sizeof(buf));
         for (int i = 0; i < n; i++) body_draw(lines[i], 24, SCR_H / 2 - 24 + i * BODY_LINE, C_SOFT);
     } else if (st == VID_PAUSED) {
-        vita2d_draw_rectangle(SCR_W / 2 - 28, SCR_H / 2 - 32, 20, 64, C_WHITE);
-        vita2d_draw_rectangle(SCR_W / 2 + 8, SCR_H / 2 - 32, 20, 64, C_WHITE);
+        glass_rect(SCR_W / 2 - 28, SCR_H / 2 - 32, 20, 64, C_WHITE);
+        glass_rect(SCR_W / 2 + 8, SCR_H / 2 - 32, 20, 64, C_WHITE);
     }
     /* dica e tempo no rodapé */
-    vita2d_draw_rectangle(0, SCR_H - 36, SCR_W, 36, RGBA8(0x06, 0x06, 0x06, 0xC0));
+    glass_rect(12, SCR_H - 38, SCR_W - 24, 34, C_NIGHT);
     body_draw(TXT(S_VID_HINT), 24, SCR_H - 30, C_SOFT);
     unsigned long long ms = video_time_ms();
     char tm[16];
@@ -3953,7 +3885,7 @@ static void draw_report_attachments(float x,float y,float w){
  int start=report_attach_page*5;
  for(int i=start;i<report_mapped.attachment_count&&i<start+5;i++){
   float yy=y+116+(i-start)*56;unsigned fg=i==report_attach_row?C_DARK:C_WHITE;
-  vita2d_draw_rectangle(x+24,yy,w-48,52,i==report_attach_row?C_WHITE:C_DARK);
+  glass_rect(x+24,yy,w-48,52,i==report_attach_row?C_WHITE:C_DARK);
   const char *path=report_mapped.attachment_paths[i];char label[300],sz[32];
   if(report_sizes[i]<=0)snprintf(sz,sizeof(sz),"Unavailable");
   else fmt_size(report_sizes[i],sz,sizeof(sz));
@@ -3970,14 +3902,13 @@ static void draw_report(void){
  if(!report_open)return;
  BetaReportResult rs;beta_report_result(&rs);
  const float x=42,y=22,w=876,h=500;
- vita2d_draw_rectangle(0,0,SCR_W,SCR_H,RGBA8(0,0,0,0xE5));halo_draw(x-12,y-12,w+24,h+24,0,1);
- vita2d_draw_rectangle(x,y,w,h,C_PANEL);frame_rect(x,y,w,h,4,C_WHITE);
+ glass_dim(1); glass_rect(x,y,w,h,C_PANEL);frame_rect(x,y,w,h,4,C_BORDER);
  if(report_attach_open){draw_report_attachments(x,y,w);return;}
  title_draw("REPORT ISSUE",x+24,y+18,2,C_PROGRESS_LOW);
  char info[230];snprintf(info,sizeof(info),"%s / %s",report_name,report_version);
  while(strlen(info)>4&&body_width(info)>w-48){size_t n=strlen(info);info[n-4]='.';info[n-3]='.';info[n-2]='.';info[n-1]=0;}
  body_draw(info,x+24,y+47,C_MUTED);
- vita2d_draw_rectangle(x+24,y+74,w-48,3,C_LINE);
+ glass_rect(x+24,y+74,w-48,3,C_LINE);
  if(rs.issue){
   char result[96];snprintf(result,sizeof(result),"Issue #%d",rs.issue);
   title_draw(lang==LANG_PT?"RELATO ENVIADO":"REPORT SENT",x+32,y+122,2,C_WHITE);
@@ -3987,7 +3918,7 @@ static void draw_report(void){
  }
  for(int i=0;i<7;i++){
   float ry=y+report_top[i];unsigned fg=i==report_row?C_DARK:C_WHITE;
-  vita2d_draw_rectangle(x+24,ry,w-48,report_height[i],i==report_row?C_WHITE:C_DARK);
+  glass_rect(x+24,ry,w-48,report_height[i],i==report_row?C_WHITE:C_DARK);
   if(i==0){
    body_draw_bold(lang==LANG_PT?"Categoria":"Category",x+36,ry+10,fg);
    body_draw(report_categories[report_category],x+w-48-body_width(report_categories[report_category]),ry+10,fg);
@@ -4624,8 +4555,7 @@ static float startup_layer_y(double t, int i) {
 static void draw_first_sync(void) {
     const float logo_x = (SCR_W - 393) / 2.f;
     int st = sync_state();
-    /* Solid black like the supplied preview, regardless of later theme. */
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, 255));
+    glass_wallpaper(0, 1);
     int valid = 1;
     for (int i = 0; i < 3; ++i) {
         if (!startup_layers[i]) { valid = 0; break; }
@@ -4638,7 +4568,7 @@ static void draw_first_sync(void) {
         }
     } else {
         /* Graceful fallback for missing startup resources. */
-        const char *logo = "WONKWORKS";
+        const char *logo = "WonkWorks";
         title_draw_shadow(logo, (SCR_W - title_width(logo, 3)) / 2,
                           205, 3, C_WHITE, C_SHADOW);
     }
@@ -4669,7 +4599,8 @@ static void draw_first_sync(void) {
     for (int i = 0; heading[i]; i++) {
         char ch[2] = {heading[i], 0};
         int bounce = (int)(fabsf(sinf((float)elapsed * 5.2f - i * .36f)) * 8.f);
-        float cx = x + i * (8 * scale);
+        float cx = x;
+        x += title_width(ch, scale);
         title_draw(ch, cx + 2, y + 2 - bounce, scale, C_SHADOW);
         title_draw(ch, cx, y - bounce, scale, C_WHITE);
     }
@@ -4765,7 +4696,7 @@ static void make_mosaic(void) {
                     }
                 for (int k = 0; k < 4; k++) out[((size_t)y * mw + x) * 4 + k] = n ? s[k] / n : 0;
             }
-        mos_tex[m] = tex_from_rgba(out, mw, mh, 1);
+        mos_tex[m] = tex_from_rgba(out, mw, mh, 0);
         free(out);
     }
 }
@@ -4904,6 +4835,14 @@ static void launch_updater(void) {
              copy_new_updater_file("sce_sys/livearea/contents/bg0.png", WS_PKG_UPD "/sce_sys/livearea/contents/bg0.png") &&
              copy_new_updater_file("sce_sys/livearea/contents/startup.png", WS_PKG_UPD "/sce_sys/livearea/contents/startup.png") &&
              copy_new_updater_file("sce_sys/livearea/contents/template.xml", WS_PKG_UPD "/sce_sys/livearea/contents/template.xml");
+    /* Looks only. The updater still works without them, so a missing one must never stop an update. */
+    static const char *looks[] = {"data/tex/wallpaper.wrt", "data/tex/font_t2.wrt", "data/tex/font_t2.wid",
+                                  "data/tex/font_t4.wrt", "data/tex/font_t4.wid"};
+    for (int i = 0; i < 5; i++) {
+        char to[160];
+        snprintf(to, sizeof(to), WS_PKG_UPD "/%s", looks[i]);
+        copy_new_updater_file(looks[i], to);
+    }
     if (ok) ok = inst_make_head_bin(WS_PKG_UPD) == 0;
     /* Deleting an installed title while Store is foreground makes SceShell
      * refresh the LiveArea/app database; on real PS Vita this has been
@@ -5211,11 +5150,12 @@ static void draw_strip(float hint_right) {
             snprintf(msg + off, sizeof(msg) - off, " (+%d)", n - 1);
         }
     }
-    float y = SCR_H - 30 + hint_slide;
-    vita2d_draw_rectangle(x - 4, SCR_H - 32 + hint_slide, SCR_W - x - 12, 30,
-                          RGBA8(0x06, 0x06, 0x06, 0xFF));
+    float y = SCR_H - 34 + hint_slide, box = fminf(avail, body_width(msg)) + 32;
+    x += 12;
+    avail -= 28;
+    glass_rect(SCR_W - 12 - box, SCR_H - 38 + hint_slide, box, 34, C_PANEL);
     if (body_width(msg) <= avail) {
-        body_draw(msg, x + avail - body_width(msg), y, C_SOFT);
+        body_draw(msg, SCR_W - 28 - body_width(msg), y, C_SOFT);
         return;
     }
     /* Character-stepped loop avoids drawing outside the free space (no clip API). */
@@ -5238,17 +5178,17 @@ static void draw_strip(float hint_right) {
 static void draw_update(void) {
     Job *j = upd_job >= 0 ? job_by_id(upd_job) : NULL;
     if (!j || j->state >= J_DONE) return;
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, 0xE6));
+    glass_dim(1);
     float w = 680, h = 330, x = (SCR_W - w) / 2, y = (SCR_H - h) / 2;
-    halo_draw(x - 28, y - 28, w + 56, h + 56, 1, 1);
-    vita2d_draw_rectangle(x, y, w, h, C_PANEL);
-    frame_rect(x, y, w, h, 4, C_WHITE);
-    const char *brand = "WONKWORKS";
+    glass_rect(x, y, w, h, C_PANEL);
+    frame_rect(x, y, w, h, 4, C_BORDER);
+    const char *brand = "WonkWorks";
     float brand_x = x + (w - title_width(brand, 3)) / 2;
     for (int i = 0; brand[i]; i++) {
         char ch[2] = {brand[i], 0};
         float bounce = -fabsf(sinf((float)now_s * 4.8f - i * .48f)) * 7.f;
-        float cx = brand_x + i * 24;
+        float cx = brand_x;
+        brand_x += title_width(ch, 3);
         title_draw(ch, cx + 4, y + 48 + 4 + bounce, 3, C_SHADOW);
         title_draw(ch, cx, y + 48 + bounce, 3, C_WHITE);
     }
@@ -5286,8 +5226,8 @@ static void draw_translation_action(float x, float y, float w, const char *label
     unsigned fill = disabled ? C_LINE : primary ? C_WHITE : C_DARK;
     unsigned border = disabled ? C_BTNBRD : primary ? C_WHITE : C_BTNBRD;
     unsigned ink = disabled ? C_MUTED : primary ? C_DARK : C_WHITE;
-    if (primary && !disabled) vita2d_draw_rectangle(x + 4, y + 4, w, h, C_SH1);
-    vita2d_draw_rectangle(x, y, w, h, fill);
+    if (primary && !disabled) glass_rect(x + 4, y + 4, w, h, C_SH1);
+    glass_rect(x, y, w, h, fill);
     frame_rect(x, y, w, h, 4, border);
     float tw = title_width(label, 2);
     title_draw(label, x + (w - tw) / 2, y + 16, 2, ink);
@@ -5295,9 +5235,9 @@ static void draw_translation_action(float x, float y, float w, const char *label
 
 static void draw_vdb_notice(void){
  if(!vdb_modal)return;const float x=100,y=116,w=760,h=324;
- vita2d_draw_rectangle(0,0,SCR_W,SCR_H,RGBA8(0,0,0,0xE5));halo_draw(x-16,y-16,w+32,h+32,0,1);vita2d_draw_rectangle(x,y,w,h,C_PANEL);frame_rect(x,y,w,h,4,C_WHITE);
+ glass_dim(1);glass_rect(x,y,w,h,C_PANEL);frame_rect(x,y,w,h,4,C_BORDER);
  const char*heading=vdb_modal==2?(lang==LANG_PT?"REINICIAR VITA":"RESTART VITA"):vdb_modal==3?(lang==LANG_PT?"NAO FOI POSSIVEL CONCLUIR":"COULD NOT COMPLETE"):(lang==LANG_PT?"PLUGIN INCOMPATIVEL":"INCOMPATIBLE PLUGIN");
- title_draw(heading,x+(w-title_width(heading,2))/2,y+24,2,C_WHITE);vita2d_draw_rectangle(x+28,y+70,w-56,4,C_LINE);
+ title_draw(heading,x+(w-title_width(heading,2))/2,y+24,2,C_WHITE);glass_rect(x+28,y+70,w-56,4,C_LINE);
  const char*lines[3];
  if(vdb_modal==1){lines[0]=lang==LANG_PT?"vdb_daemon.suprx está habilitado no config.txt.":"vdb_daemon.suprx is enabled in config.txt.";lines[1]=lang==LANG_PT?"Ele é incompatível com o LiveAreaPlus.":"It conflicts with LiveAreaPlus.";lines[2]=lang==LANG_PT?"Desative e reinicie. OK fecha sem ativar.":"Disable and restart. OK closes without enabling.";}
  else if(vdb_modal==2){lines[0]=lang==LANG_PT?"Há alterações pendentes no config.txt.":"There are pending config.txt changes.";lines[1]=lang==LANG_PT?"Reinicie o Vita para aplicá-las.":"Restart the Vita to apply them.";lines[2]=lang==LANG_PT?"Downloads em segundo plano continuam desativados.":"Background downloads remain disabled.";}
@@ -5311,13 +5251,12 @@ static void draw_vdb_notice(void){
 static void draw_translation_confirm(void) {
     if (trans_confirm_post < 0) return;
     const float x = 100, y = 64, w = 760, h = 410;
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, 0xE5));
-    halo_draw(x - 16, y - 16, w + 32, h + 32, 0, 1);
-    vita2d_draw_rectangle(x, y, w, h, C_PANEL);
-    frame_rect(x, y, w, h, 4, C_WHITE);
+    glass_dim(1);
+    glass_rect(x, y, w, h, C_PANEL);
+    frame_rect(x, y, w, h, 4, C_BORDER);
     const char *heading = TXT(S_TRANS_DIALOG_TITLE);
     title_draw(heading, x + (w - title_width(heading, 2)) / 2, y + 26, 2, C_WHITE);
-    vita2d_draw_rectangle(x + 28, y + 76, w - 56, 4, C_LINE);
+    glass_rect(x + 28, y + 76, w - 56, 4, C_LINE);
 
     if (trans_confirm_app) {
         char destination[128];
@@ -5383,17 +5322,16 @@ static void draw_translation_confirm(void) {
 static void draw_plugin_advice(void) {
     if (plugin_advice_post < 0) return;
     const float x = 100, y = 64, w = 760, h = 410;
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, 0xE5));
-    halo_draw(x - 16, y - 16, w + 32, h + 32, 0, 1);
-    vita2d_draw_rectangle(x, y, w, h, C_PANEL);
-    frame_rect(x, y, w, h, 4, C_WHITE);
+    glass_dim(1);
+    glass_rect(x, y, w, h, C_PANEL);
+    frame_rect(x, y, w, h, 4, C_BORDER);
     const Download *d=&g_posts[plugin_advice_post].dls[plugin_advice_dl];
     const int tai=d->type==DL_TAI_PLUGIN;
     const char *heading=tai
         ? (lang==LANG_PT ? "INSTALAR TOUCHONVITA?" : "INSTALL TOUCHONVITA?")
         : TXT(S_CAP_TITLE);
     title_draw(heading,x+(w-title_width(heading,2))/2,y+26,2,C_WHITE);
-    vita2d_draw_rectangle(x+28,y+76,w-56,4,C_LINE);
+    glass_rect(x+28,y+76,w-56,4,C_LINE);
     if(tai){
         body_draw(lang==LANG_PT ? "O jogo Darkest Dungeon deve estar instalado."
                                 : "Darkest Dungeon must be installed.",x+28,y+115,C_GOLD);
@@ -5415,10 +5353,9 @@ static void draw_plugin_advice(void) {
 static void draw_data_choice(void) {
     if (data_choice_post < 0) return;
     const float x = 150, y = 118, w = 660, h = 308;
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, 0xE5));
-    halo_draw(x - 16, y - 16, w + 32, h + 32, 0, 1);
-    vita2d_draw_rectangle(x, y, w, h, C_PANEL);
-    frame_rect(x, y, w, h, 4, C_WHITE);
+    glass_dim(1);
+    glass_rect(x, y, w, h, C_PANEL);
+    frame_rect(x, y, w, h, 4, C_BORDER);
     int closed_beta=data_choice_beta==2;
     const char *heading = closed_beta?(lang==LANG_PT?"BETA FECHADA":"CLOSED BETA"):(lang == LANG_PT ? "COMO BAIXAR?" : "HOW TO DOWNLOAD?");
     title_draw(heading, x + (w - title_width(heading, 2)) / 2, y + 26, 2, C_WHITE);
@@ -5430,7 +5367,7 @@ static void draw_data_choice(void) {
         WsDownloadChoiceRect hit=ws_download_choice_rect(i);float bx=hit.x,by=hit.y;
         unsigned bg = i == data_choice_row ? C_WHITE : C_DARK;
         unsigned fg = i == data_choice_row ? C_DARK : C_WHITE;
-        vita2d_draw_rectangle(bx, by, hit.w, hit.h, bg);
+        glass_rect(bx, by, hit.w, hit.h, bg);
         frame_rect(bx, by, hit.w, hit.h, 4, C_WHITE);
         title_draw(labels[i], bx + (286 - title_width(labels[i], 2)) / 2, by + 27, 2, fg);
     }
@@ -5453,10 +5390,9 @@ static void draw_update_notes(void) {
     float p = fmaxf(0.f, fminf(1.f, (float)((now_s - update_notes_t0) / .25)));
     p = 1.f - powf(1.f - p, 3.f);
     const float x = 110, y = 74 + 18 * (1 - p), w = 740, h = 396;
-    vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, (int)(0xDD * p)));
-    halo_draw(x - 16, y - 16, w + 32, h + 32, 1, p);
-    vita2d_draw_rectangle(x, y, w, h, col_alpha(C_PANEL, p));
-    frame_rect(x, y, w, h, 4, col_alpha(C_WHITE, p));
+    glass_dim(p);
+    glass_rect(x, y, w, h, col_alpha(C_PANEL, p));
+    frame_rect(x, y, w, h, 4, col_alpha(C_BORDER, p));
     char headline[100], line[220], details[3][220];
     utf8_to_latin1(lang == LANG_PT ? "NOTAS DA ATUALIZAÇÃO" : "UPDATE NOTES",
                    headline, sizeof(headline));
@@ -5464,32 +5400,21 @@ static void draw_update_notes(void) {
                y + 34, 2, col_alpha(C_WHITE, p));
     snprintf(line, sizeof(line), "WonkWorks v%s", WS_VERSION);
     body_draw(line, x + (w - body_width(line)) / 2, y + 79, col_alpha(C_GOLD, p));
-    vita2d_draw_rectangle(x + 32, y + 111, w - 64, 4, col_alpha(C_LINE, p));
+    glass_rect(x + 32, y + 111, w - 64, 4, col_alpha(C_LINE, p));
     /* Concise, user-visible update notes MUST change with every release. */
-#if WS_BACKGROUND_DATA
     static const char *pt[] = {
-        "Endereço do catálogo atualizado.",
-        "Compatível com o novo repositório do site.",
-        "Capturas HD e melhorias anteriores mantidas."};
+        "Visual novo: azul-marinho e vidro polido.",
+        "Letras e ícones suaves, mais fáceis de ler.",
+        "O fundo se move um pouco quando você rola a página."};
     static const char *en[] = {
-        "Catalog address updated.",
-        "Compatible with the renamed website repository.",
-        "HD screenshots and earlier improvements retained."};
-#else
-    static const char *pt[] = {
-        "RE4: MediaFire como servidor prioritario.",
-        "Troca de servidor se o primeiro falhar.",
-        "Validação SHA-256 mantida em todas as partes."};
-    static const char *en[] = {
-        "RE4: MediaFire as the primary server.",
-        "Automatic fallback if the first server fails.",
-        "SHA-256 verification retained for every part."};
-#endif
+        "New look: navy blue and polished glass.",
+        "Smooth letters and icons that are easier to read.",
+        "The background moves a little when you scroll."};
     for (int i = 0; i < 3; i++) {
         utf8_to_latin1(lang == LANG_PT ? pt[i] : en[i], details[i], sizeof(details[i]));
         body_draw(details[i], x + 40, y + 138 + i * 52, col_alpha(C_WHITE, p));
     }
-    vita2d_draw_rectangle(x + 32, y + 324, w - 64, 4, col_alpha(C_LINE, p));
+    glass_rect(x + 32, y + 324, w - 64, 4, col_alpha(C_LINE, p));
     const char *close = lang == LANG_PT ? "X  FECHAR" : "X  CLOSE";
     title_draw(close, x + (w - title_width(close, 2)) / 2,
                y + 347, 2, col_alpha(C_WHITE, p));
@@ -5771,12 +5696,12 @@ int main(void) {
             /* passar o dedo no logo: as letras pulam com a nota (como o hover no PC) */
             if (started && !first_sync && !vid_open && !settings_open && !report_open && trans_confirm_post < 0 && plugin_advice_post < 0 && data_choice_post < 0 && !vdb_modal && !vdb_touch_generation) {
                 float wy = ty + cam;
-                float logo_x = first_sync ? (SCR_W - title_width(LOGO, 5)) / 2 : LOGO_X;
-                float logo_y = first_sync ? SCR_H / 2 - 52 : 30;
-                float logo_step = first_sync ? 40 : LOGO_STEP;
-                if (wy >= logo_y && wy < logo_y + 56 && tx >= logo_x && tx < logo_x + 13 * logo_step) {
+                float logo_x = LOGO_X, logo_y = 30;
+                int count = (int)strlen(LOGO);
+                float logo_step = title_width(LOGO, LOGO_SC) / (float)count;
+                if (wy >= logo_y && wy < logo_y + 56 && tx >= logo_x && tx < logo_x + count * logo_step) {
                     int li = (int)((tx - logo_x) / logo_step);
-                    if (li >= 0 && li < 13 && LOGO[li] != ' ' && now_s - letter_hop[li] > .2) {
+                    if (li >= 0 && li < count && LOGO[li] != ' ' && now_s - letter_hop[li] > .2) {
                         letter_hop[li] = now_s;
                         sfx_letter(li);
                     }
@@ -5881,9 +5806,10 @@ int main(void) {
 
         prepare_visible_images();
         update_viewer_image();
-        vita2d_set_clear_color(started ? C_BG : RGBA8(0, 0, 0, 0xFF));
         vita2d_start_drawing();
         vita2d_clear_screen();
+        glass_wallpaper(started ? cam : 0, 1);
+        glass_layer(GLASS_PAGE);
         if (first_sync) {
             draw_first_sync();
         } else if (!started) {
@@ -5893,6 +5819,7 @@ int main(void) {
             float save = cam;
             cam = (float)(int)cam;
             draw_page();
+            glass_layer(GLASS_OVER);
             cam = save;
             draw_poll_vote_animation();
             /* a pergunta some com o efeito de TV desligando (.3 s, 5 passos) */
@@ -5920,9 +5847,9 @@ int main(void) {
 #endif
         draw_update_notes();
         draw_vdb_notice();
-        /* transição wr-wipe: sólido, 75%, 50%, 25% */
+        /* A new page fades in from the wallpaper. */
         double we = now_s - wipe_t0;
-        if (we < .4) dither_fill((int)(we / .1), 0, 0, SCR_W, SCR_H, C_BG);
+        if (we < .3) glass_wallpaper(cam, 1 - (float)(we / .3));
         /* brilho do app: escurece tudo por cima */
         if (brightness < 100) vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, (100 - brightness) * 0xC0 / 60));
         vita2d_end_drawing();

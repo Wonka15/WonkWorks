@@ -14,8 +14,8 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wno-format-truncation")
 # 🟣 BEGINNER TIP: for a new release raise both versions, then push a tag such as v1.0.1. The store updates itself.
 set(WS_TITLEID "WNKI00001")
 set(WS_UPDATER_TITLEID "WNKI00002")
-set(WS_SFO_VERSION "01.00")
-set(WS_FILE_VERSION "1.0.0")
+set(WS_SFO_VERSION "01.10")
+set(WS_FILE_VERSION "1.1.0")
 set(WS_VPK_NAME "WonkWorks.vpk")
 set(WS_DISPLAY_NAME "WonkWorks")
 set(WS_ARTIFACTS_DIR "${CMAKE_SOURCE_DIR}/artifacts/current")
@@ -55,6 +55,7 @@ add_executable(${PROJECT_NAME}
   ${ws_res}
   src/main.c
   src/gfx.c
+  src/glass.c
   src/audio.c
   src/catalog.c
   src/image_queue.c
@@ -225,7 +226,13 @@ vita_create_vpk(${WS_VPK_NAME} ${WS_TITLEID} eboot.bin
     ${CMAKE_SOURCE_DIR}/assets/livearea_autoupdater/startup.png updater_v2/sce_sys/livearea/contents/startup.png
     ${CMAKE_SOURCE_DIR}/assets/livearea_autoupdater/template.xml updater_v2/sce_sys/livearea/contents/template.xml
     ${CMAKE_SOURCE_DIR}/data/tex/paw4.wrt updater_v2/data/tex/paw4.wrt
+    # 🔴 DEBUG: version 1.0.0 refuses to update itself if this old font is missing. Keep it.
     ${CMAKE_SOURCE_DIR}/data/tex/font_title.wrt updater_v2/data/tex/font_title.wrt
+    ${CMAKE_SOURCE_DIR}/data/tex/wallpaper.wrt updater_v2/data/tex/wallpaper.wrt
+    ${CMAKE_SOURCE_DIR}/data/tex/font_t2.wrt updater_v2/data/tex/font_t2.wrt
+    ${CMAKE_SOURCE_DIR}/data/tex/font_t2.wid updater_v2/data/tex/font_t2.wid
+    ${CMAKE_SOURCE_DIR}/data/tex/font_t4.wrt updater_v2/data/tex/font_t4.wrt
+    ${CMAKE_SOURCE_DIR}/data/tex/font_t4.wid updater_v2/data/tex/font_t4.wid
     ${ws_background_files}
     ${ws_files}
 )

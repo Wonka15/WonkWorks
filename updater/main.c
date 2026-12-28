@@ -23,7 +23,8 @@
 #define MAIN_TITLE "WNKI00001"
 
 static volatile int busy = 1;
-static vita2d_texture *brand_paw, *brand_font;
+static vita2d_texture *brand_paw, *wall, *font[2];   /* small and big letters, from tools/make_art.py */
+static unsigned char width[2][224];
 
 static vita2d_texture *load_wrt(const char *path) {
     FILE *f = fopen(path, "rb");
@@ -40,23 +41,42 @@ static vita2d_texture *load_wrt(const char *path) {
         unsigned char *dst = vita2d_texture_get_datap(t);
         unsigned stride = vita2d_texture_get_stride(t);
         for (int y = 0; y < h; y++) memcpy(dst + y * stride, px + (size_t)y * w * 4, (size_t)w * 4);
-        vita2d_texture_set_filters(t, SCE_GXM_TEXTURE_FILTER_POINT, SCE_GXM_TEXTURE_FILTER_POINT);
+        vita2d_texture_set_filters(t, SCE_GXM_TEXTURE_FILTER_LINEAR, SCE_GXM_TEXTURE_FILTER_LINEAR);
     }
     free(px);
     return t;
 }
 
-static float brand_width(const char *s, int scale) { return strlen(s) * 8 * scale; }
-
-static void brand_char(char c, float x, float y, int scale, uint32_t color) {
-    if (!brand_font || c == ' ') return;
-    int g = (unsigned char)c - 32;
-    vita2d_draw_texture_tint_part_scale(brand_font, x, y - 3 * scale,
-        (g % 16) * 8, (g / 16) * 11, 8, 11, scale, scale, color);
+static void load_font(int big, const char *picture, const char *widths) {
+    font[big] = load_wrt(picture);
+    FILE *f = fopen(widths, "rb");
+    if (!f || fread(width[big], 1, 224, f) != 224) memset(width[big], 12, 224);
+    if (f) fclose(f);
 }
 
-static void brand_text(const char *s, float x, float y, int scale, uint32_t color) {
-    for (int i = 0; s[i]; i++) brand_char(s[i], x + i * 8 * scale, y, scale, color);
+static float brand_width(const char *s, int big) {
+    float w = 0;
+    for (; *s; s++) w += width[big][(unsigned char)*s - 32];
+    return w;
+}
+
+static void brand_char(char c, float x, float y, int big, uint32_t color) {
+    if (!font[big] || c == ' ') return;
+    int g = (unsigned char)c - 32, w = vita2d_texture_get_width(font[big]) / 16, h = vita2d_texture_get_height(font[big]) / 14;
+    vita2d_draw_texture_tint_part_scale(font[big], x, y, (g % 16) * w, (g / 16) * h, w, h, 1, 1, color);
+}
+
+static void brand_text(const char *s, float x, float y, int big, uint32_t color) {
+    for (; *s; s++) {
+        brand_char(*s, x, y, big, color);
+        x += width[big][(unsigned char)*s - 32];
+    }
+}
+
+static void draw_wall(void) {
+    if (!wall) return;
+    float w = vita2d_texture_get_width(wall), h = vita2d_texture_get_height(wall);
+    vita2d_draw_texture_tint_part_scale(wall, 0, 0, 0, 0, w, h * .85f, 960 / w, 640 / h, RGBA8(255, 255, 255, 255));
 }
 
 static void draw_paw(float x, float y, float scale) {
@@ -109,6 +129,7 @@ static int anim(SceSize a, void *b) {
     while (busy) {
         vita2d_start_drawing();
         vita2d_clear_screen();
+        draw_wall();
         /* A 25% smaller paw, centered 22 px higher in the updater UI. */
         if (brand_paw) {
             /* Animated pulse and slight floating motion keep the logo alive. */
@@ -117,30 +138,18 @@ static int anim(SceSize a, void *b) {
             draw_paw((960.f - w * scale) / 2.f,
                      40.f - 3.f * sinf(f * .045f), scale);
         }
-        const char *brand = "WONKWORKS";
-        int scale = 4;
-        float bx = (960 - brand_width(brand, scale)) / 2;
+        const char *brand = "WonkWorks";
+        float x = (960 - brand_width(brand, 1)) / 2;
         for (int i = 0; brand[i]; i++) {
-            int phase = (f / 3 - i * 2) % 36;
-            if (phase < 0) phase += 36;
-            float bounce = phase < 9 ? -(phase < 5 ? phase : 9 - phase) * 3 : 0;
-            float cx = bx + i * 8 * scale;
-            brand_char(brand[i], cx + 8, 214 + bounce + 8, scale, RGBA8(34, 34, 34, 255));
-            brand_char(brand[i], cx + 4, 214 + bounce + 4, scale, RGBA8(74, 74, 74, 255));
-            brand_char(brand[i], cx, 214 + bounce, scale, RGBA8(255, 255, 255, 255));
+            float wave = sinf(f * .09f - i * .5f);
+            brand_char(brand[i], x, 206 - (wave > 0 ? wave * 7 : 0), 1, RGBA8(255, 255, 255, 255));
+            x += width[1][(unsigned char)brand[i] - 32];
         }
-        const char *status = "INSTALANDO";
-        brand_text(status, (960 - brand_width(status, 2)) / 2, 294, 2, RGBA8(190, 190, 190, 255));
-        vita2d_draw_rectangle(198, 354, 564, 36, RGBA8(255, 255, 255, 255));
-        vita2d_draw_rectangle(204, 360, 552, 24, RGBA8(28, 28, 28, 255));
-        int head = (f / 4) % 23;
-        for (int i = 0; i < 23; i++) {
-            int d = i - head;
-            if (d < 0) d += 23;
-            uint32_t c = d < 5 ? RGBA8(255 - d * 28, 255 - d * 28, 255 - d * 28, 255)
-                               : RGBA8(54, 54, 54, 255);
-            vita2d_draw_rectangle(208 + i * 24, 364, 18, 16, c);
-        }
+        const char *status = "Installing the update...";
+        brand_text(status, (960 - brand_width(status, 0)) / 2, 278, 0, RGBA8(206, 224, 255, 255));
+        /* The system doesn't say how far it is, so a light slides back and forth. */
+        vita2d_draw_rectangle(300, 340, 360, 4, RGBA8(190, 215, 255, 50));
+        vita2d_draw_rectangle(300 + 270 * (.5f - .5f * cosf(f * .04f)), 340, 90, 4, RGBA8(134, 200, 255, 255));
         vita2d_end_drawing();
         vita2d_swap_buffers();
         f++;
@@ -151,9 +160,11 @@ static int anim(SceSize a, void *b) {
 int main(void) {
     sceAppMgrDestroyOtherApp();
     vita2d_init();
-    vita2d_set_clear_color(RGBA8(6, 6, 6, 255));
+    vita2d_set_clear_color(RGBA8(5, 13, 38, 255));
     brand_paw = load_wrt("app0:data/tex/paw4.wrt");
-    brand_font = load_wrt("app0:data/tex/font_title.wrt");
+    wall = load_wrt("app0:data/tex/wallpaper.wrt");
+    load_font(0, "app0:data/tex/font_t2.wrt", "app0:data/tex/font_t2.wid");
+    load_font(1, "app0:data/tex/font_t4.wrt", "app0:data/tex/font_t4.wid");
     SceUID th = sceKernelCreateThread("anim", anim, 0x10000100, 0x4000, 0, 0, NULL);
     if (th >= 0) sceKernelStartThread(th, 0, NULL);
     sceKernelDelayThread(300 * 1000);
@@ -174,8 +185,9 @@ int main(void) {
         /* A failed promotion must never be advertised as an updated Store. */
         vita2d_start_drawing();
         vita2d_clear_screen();
-        brand_text("FALHA AO INSTALAR", 210, 240, 3,
-                   RGBA8(255, 125, 125, 255));
+        draw_wall();
+        const char *sorry = "The update could not be installed.";
+        brand_text(sorry, (960 - brand_width(sorry, 0)) / 2, 260, 0, RGBA8(255, 125, 125, 255));
         vita2d_end_drawing();
         vita2d_swap_buffers();
         sceKernelDelayThread(3500 * 1000);

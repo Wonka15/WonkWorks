@@ -52,3 +52,15 @@ store/projects.sql  ->  SQLite  ->  public/store.json + pictures  ->  the Vita a
 
 **A new version of the app:** raise `WS_FILE_VERSION` and `WS_SFO_VERSION` in `CMakeLists.txt`, then push a tag with the
 same number, such as `v1.0.1`.
+
+## Changing the look
+
+The glass is a navy wallpaper with small see-through pictures stretched over it: a pane, a bright rim and a shadow. There
+is no live blur, so it stays light for the Vita.
+
+| To change | Edit |
+| --- | --- |
+| The light behind the glass, the logo, icons and letters | `LIGHTS` and the rest of `tools/make_art.py`, then run it |
+| The app's colors | `src/gfx.h` |
+| How see-through the glass is | `glass_rect` in `src/glass.c` |
+| The website's colors | `web_page` in `tools/store_db.py` |

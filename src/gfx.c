@@ -1,11 +1,19 @@
 #include "gfx.h"
+#include "glass.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
 
-static vita2d_texture *t_title, *t_body, *t_paw, *t_halo24, *t_halo12, *t_dither[3];
+/* Titles come in three sizes, so each one is sharp. Scale 3 shrinks the biggest. */
+typedef struct {
+    vita2d_texture *t;
+    unsigned char width[224];
+    int cell_w, cell_h;
+} Letters;
+static Letters titles[3];
+static vita2d_texture *t_body, *t_paw;
 static unsigned char body_w[224];
 
 unsigned char *wrt_read(const char *path, int *w, int *h) {
@@ -60,50 +68,69 @@ void tex_draw(vita2d_texture *t, float x, float y, float w, float h, unsigned ti
         (right-left)*tw/w,(bottom-top)*th/h,w/tw,h/th,tint);
 }
 
+static void read_widths(const char *path, unsigned char *out) {
+    FILE *f = fopen(path, "rb");
+    if (!f || fread(out, 1, 224, f) != 224) memset(out, 10, 224);
+    if (f) fclose(f);
+}
+
 int gfx_init(void) {
-    t_title = tex_load("app0:data/tex/font_title.wrt", 1);
-    t_body = tex_load("app0:data/tex/font_body.wrt", 1);
-    t_paw = tex_load("app0:data/tex/paw4.wrt", 1);
-    t_halo24 = tex_load("app0:data/tex/halo24.wrt", 1);
-    t_halo12 = tex_load("app0:data/tex/halo12.wrt", 1);
-    t_dither[0] = tex_load("app0:data/tex/w75.wrt", 1);
-    t_dither[1] = tex_load("app0:data/tex/w50.wrt", 1);
-    t_dither[2] = tex_load("app0:data/tex/w25.wrt", 1);
-    FILE *f = fopen("app0:data/tex/font_body.wid", "rb");
-    if (f) {
-        if (fread(body_w, 1, sizeof(body_w), f) != sizeof(body_w)) memset(body_w, 10, sizeof(body_w));
-        fclose(f);
-    } else {
-        memset(body_w, 10, sizeof(body_w));
+    static const int scale[3] = {1, 2, 4};
+    for (int i = 0; i < 3; i++) {
+        char path[64];
+        snprintf(path, sizeof(path), "app0:data/tex/font_t%d.wrt", scale[i]);
+        titles[i].t = tex_load(path, 0);
+        if (!titles[i].t) return -1;
+        titles[i].cell_w = vita2d_texture_get_width(titles[i].t) / 16;
+        titles[i].cell_h = vita2d_texture_get_height(titles[i].t) / 14;
+        snprintf(path, sizeof(path), "app0:data/tex/font_t%d.wid", scale[i]);
+        read_widths(path, titles[i].width);
     }
-    return t_title && t_body ? 0 : -1;
+    t_body = tex_load("app0:data/tex/font_body.wrt", 0);
+    t_paw = tex_load("app0:data/tex/paw4.wrt", 0);
+    read_widths("app0:data/tex/font_body.wid", body_w);
+    return t_body ? glass_init() : -1;
 }
 
 /* ------------------------------------------------------------ texto */
 
 static int glyph(unsigned char c) { return c < 32 ? 0 : c - 32; }
 
-int title_width(const char *s, int scale) { return (int)strlen(s) * 8 * scale; }
+/* Which size of letters to use, and how much to stretch them. */
+static const Letters *letters_for(float scale, float *stretch) {
+    int i = scale <= 1 ? 0 : scale <= 2 ? 1 : 2;
+    *stretch = scale / (i == 0 ? 1 : i == 1 ? 2 : 4);
+    return &titles[i];
+}
 
-void title_draw(const char *s, float x, float y, int scale, unsigned color) {
-    for (const unsigned char *p = (const unsigned char *)s; *p; p++, x += 8 * scale) {
-        if (*p == ' ') continue;
-        int g = glyph(*p);
-        /* célula de 8x11: 3 linhas acima da letra para os acentos das maiúsculas */
-        vita2d_draw_texture_tint_part_scale(t_title, x, y - 3 * scale, (g % 16) * 8, (g / 16) * 11, 8, 11, scale, scale, color);
-    }
+int title_width(const char *s, int scale) {
+    float k, w = 0;
+    const Letters *l = letters_for(scale, &k);
+    for (const unsigned char *p = (const unsigned char *)s; *p; p++) w += l->width[glyph(*p)] * k;
+    return (int)ceilf(w);
 }
 
 void title_draw_f(const char *s, float x, float y, float sx, float sy, unsigned color) {
-    for (const unsigned char *p = (const unsigned char *)s; *p; p++, x += 8 * sx) {
-        if (*p == ' ') continue;
+    float kx, ky;
+    const Letters *l = letters_for(sx, &kx);
+    if (!l->t || sx <= 0 || sy <= 0) return;
+    ky = kx * sy / sx;
+    for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
         int g = glyph(*p);
-        vita2d_draw_texture_tint_part_scale(t_title, x, y - 3 * sy, (g % 16) * 8, (g / 16) * 11, 8, 11, sx, sy, color);
+        /* The first three lines of a cell are room for accents on capitals. */
+        if (*p != ' ')
+            vita2d_draw_texture_tint_part_scale(l->t, x - kx, y - 3 * sy, (g % 16) * l->cell_w, (g / 16) * l->cell_h,
+                                                l->cell_w, l->cell_h, kx, ky, color);
+        x += l->width[g] * kx;
     }
 }
 
+void title_draw(const char *s, float x, float y, int scale, unsigned color) {
+    title_draw_f(s, (int)x, (int)y, scale, scale, color);
+}
+
 void title_draw_shadow(const char *s, float x, float y, int scale, unsigned color, unsigned shadow) {
-    title_draw(s, x + 4, y + 4, scale, shadow);
+    title_draw(s, x, y + scale, scale, shadow);
     title_draw(s, x, y, scale, color);
 }
 
@@ -114,6 +141,8 @@ int body_width(const char *s) {
 }
 
 void body_draw(const char *s, float x, float y, unsigned color) {
+    x = (int)x; /* whole dots keep small text sharp */
+    y = (int)y;
     for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
         int g = glyph(*p);
         if (*p != ' ')
@@ -205,57 +234,17 @@ int wrap_title(const char *s, int scale, int maxw, char **out, int maxlines, cha
 /* ------------------------------------------------------------ formas */
 
 void frame_rect(float x, float y, float w, float h, float t, unsigned c) {
+    if (w >= 20 && h >= 20) {
+        glass_ring(x, y, w, h, c);
+        return;
+    }
     vita2d_draw_rectangle(x, y, w, t, c);
     vita2d_draw_rectangle(x, y + h - t, w, t, c);
     vita2d_draw_rectangle(x, y + t, t, h - 2 * t, c);
     vita2d_draw_rectangle(x + w - t, y + t, t, h - 2 * t, c);
 }
 
-/* Uma borda repetida: tiles inteiros centrados, cortados nas pontas (CSS repeat). */
-static void edge(vita2d_texture *t, int sl, int mid, int horiz, float x, float y, float len, int sx, int sy, unsigned tint) {
-    if (len <= 0) return;
-    int n = (int)(len / mid) + 2;
-    float start = (len - n * mid) / 2.f;
-    for (int i = 0; i < n; i++) {
-        float a = start + i * mid, b = a + mid;
-        float ca = a < 0 ? 0 : a, cb = b > len ? len : b;
-        if (cb <= ca) continue;
-        float off = ca - a;
-        if (horiz)
-            vita2d_draw_texture_tint_part_scale(t, x + ca, y, sx + off, sy, cb - ca, sl, 1, 1, tint);
-        else
-            vita2d_draw_texture_tint_part_scale(t, x, y + ca, sx, sy + off, sl, cb - ca, 1, 1, tint);
-    }
-}
-
-void halo_draw(float x, float y, float w, float h, int big, float alpha) {
-    vita2d_texture *t = big ? t_halo24 : t_halo12;
-    if (!t || alpha <= 0) return;
-    int sl = big ? 24 : 12, T = (int)vita2d_texture_get_width(t), mid = T - 2 * sl;
-    unsigned tint = col_alpha(C_WHITE, alpha);
-    /* cantos */
-    vita2d_draw_texture_tint_part_scale(t, x, y, 0, 0, sl, sl, 1, 1, tint);
-    vita2d_draw_texture_tint_part_scale(t, x + w - sl, y, T - sl, 0, sl, sl, 1, 1, tint);
-    vita2d_draw_texture_tint_part_scale(t, x, y + h - sl, 0, T - sl, sl, sl, 1, 1, tint);
-    vita2d_draw_texture_tint_part_scale(t, x + w - sl, y + h - sl, T - sl, T - sl, sl, sl, 1, 1, tint);
-    edge(t, sl, mid, 1, x + sl, y, w - 2 * sl, sl, 0, tint);
-    edge(t, sl, mid, 1, x + sl, y + h - sl, w - 2 * sl, sl, T - sl, tint);
-    edge(t, sl, mid, 0, x, y + sl, h - 2 * sl, 0, sl, tint);
-    edge(t, sl, mid, 0, x + w - sl, y + sl, h - 2 * sl, T - sl, sl, tint);
-}
-
-void dither_fill(int stage, float x, float y, float w, float h, unsigned color) {
-    if (stage <= 0) {
-        vita2d_draw_rectangle(x, y, w, h, color);
-        return;
-    }
-    if (stage > 3 || !t_dither[stage - 1]) return;
-    vita2d_texture *t = t_dither[stage - 1];
-    int tw = vita2d_texture_get_width(t), th = vita2d_texture_get_height(t);
-    for (float yy = y; yy < y + h; yy += th)
-        for (float xx = x; xx < x + w; xx += tw)
-            vita2d_draw_texture_tint_part_scale(t, xx, yy, 0, 0, tw, th, 1, 1, color);
-}
+void halo_draw(float x, float y, float w, float h, int big, float alpha) { glass_glow(x, y, w, h, big, alpha); }
 
 void paw_draw(float x, float y, float scale, float alpha) {
     if (!t_paw) return;
