@@ -6,11 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LP_DATA_ROOT "ux0:data/WolffsStoreService/queue-v1"
-#define LP_DATA_READY "ux0:data/WolffsStoreService/service.ready"
+#define LP_DATA_ROOT "ux0:data/WonkasIncService/queue-v1"
+#define LP_DATA_READY "ux0:data/WonkasIncService/service.ready"
 #define LP_DATA_READY_TAG "WSDownloadService6"
 #define LP_DATA_MAGIC 0x3144504cu
-#define LP_DATA_R2_READY "ux0:data/WolffsStoreService/r2.ready"
+#define LP_DATA_R2_READY "ux0:data/WonkasIncService/r2.ready"
 #define LP_DATA_R2_TAG "LPDataR2File6"
 #define LP_DATA_TRANSPORT_READY "ux0:data/LiveAreaPlusService/data-transport.ready"
 #define LP_DATA_TRANSPORT_TAG "LiveAreaDataTransport1"
@@ -20,13 +20,13 @@ extern "C" {
 #define LP_DATA_PAUSE_PENDING 2u
 #define LP_DATA_PAUSE_STAGE (-10005)
 #define LP_DATA_PAUSE_PENDING_ERROR (-10006)
-#define LP_DATA_R2_URL "https://downloads.wolffsroom.store/v1/download/re4gc.zip"
+#define LP_DATA_R2_URL "https://unused.invalid/v1/download/re4gc.zip"
 #define LP_DATA_R2_FILE "re4gc-r2-test.zip"
 #define LP_DATA_R2_HASH "34c9aba3ee2bdb42580a659cdaa53c07d3dc08381e3d7787497203f6cab820ff"
 #define LP_DATA_R2_SIZE UINT64_C(2511645092)
 #define LP_DIAG_ROOT "WolffsStoreLiveAreaCheck136"
 #define LP_DIAG_SLUG "livearea-check136"
-#define LP_DIAG_URL "https://wolffs-store-beta.gabrielfwchaves.workers.dev/v1/livearea-check136.zip"
+#define LP_DIAG_URL "https://unused.invalid/v1/livearea-check136.zip"
 #define LP_DIAG_FILE "livearea-check136.zip"
 #define LP_DIAG_HASH "4b7140b8ad4cc24bb56897a7a56254488c514371248122a08746b237b007d81a"
 #define LP_DIAG_SIZE UINT64_C(8388790)

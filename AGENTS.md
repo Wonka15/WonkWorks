@@ -1,0 +1,13 @@
+# Working on WonkasInc
+
+A PS Vita store app in C, fed by an SQL database. Read `README.md` first.
+
+1. **Projects live in `store/projects.sql`.** Never edit `public/` or `data/catalog.txt` by hand: run `python3 tools/store_db.py`.
+2. The SQL must stay standard: it has to load in SQLite and in PostgreSQL.
+3. The app's catalog uses Portuguese words from the original store. Only `tools/store_db.py` knows them.
+4. Never publish game data, keys, passwords or private names. Only list files Wonka15 may share.
+5. Don't connect the app to WolffsRoom's servers, IDs or folders. `tests/check_vpk.py` checks this.
+6. The app must never delete another app. Its updater only replaces itself.
+7. Keep the credit to WolffsRoom and the GPLv3 license.
+8. Before a commit: `python3 tools/store_db.py`, then every `tests/test_*.py` must pass.
+9. Comments: 🟢 `HOW IT WORKS`, 🟣 `BEGINNER TIP`, 🔴 `DEBUG`. Plain words, short sentences.

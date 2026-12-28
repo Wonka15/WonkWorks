@@ -71,7 +71,6 @@ float sync_progress(void) { return progress; }
 
 int store_load_cache(Post *dst, int max, AppRelease *app) {
     char *t = fs_read(STORE_CACHE_JSON, NULL);
-    if (!t) t = fs_read(WS_CACHE "/store-v115.json", NULL);
     if (!t) return -1;
     int n = store_parse(t, dst, max, app);
     free(t);
@@ -157,7 +156,6 @@ static int sync_thread(SceSize args, void *argp) {
     int size = 0;
     double began = image_time();
     char *t = net_fetch_timeout(STORE_JSON, &size, 20);
-    if (!t) t = net_fetch_timeout(STORE_LEGACY_JSON, &size, 15);
     if (!t) {
         ws_log("sync: falhou ao baixar %s: %s", STORE_JSON, net_error());
         state = SYNC_FAIL;

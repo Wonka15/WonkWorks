@@ -3,7 +3,8 @@
 #include "liveareaplus/vdb_guard.h"
 #endif
 #include "download_choice.h"
-/* Wolff's Store - o site Wolff's Room no PS Vita.
+/* WonkasInc - Wonka15's own store for the PS Vita.
+ * Based on the store by WolffsRoom (GPLv3): https://github.com/WolffsRoom/WolffsStore
  * Mesmo visual, fontes, animações e sons do site (repo WolffsRoom.github.io). */
 #include <psp2/appmgr.h>
 #include <psp2/common_dialog.h>
@@ -77,13 +78,13 @@ enum {
 
 static const char *UI_UTF8[2][S_COUNT] = {
     [LANG_EN] = {
-        "Ports", "Apps/Mods", "Translations", "Journal",
+        "Ports", "Apps/Mods", "Games", "Journal",
         "In development", "Completed", "Upcoming", "Other teams",
         "Nothing here yet.", "Back", "Back to home", "All repositories on GitHub", "Screenshots", "Video",
         "Watch on YouTube", "The video opens in the browser.",
         "Details", "Downloads", "Total", "Progress", "Latest in", "See all", "See details", "View on GitHub",
-        "Press start", "or tap the screen", "What could Wolff be up to...?",
-        "Translations, Mods and much more.", "© 2026 Wolff's Room. All rights reserved.",
+        "Press start", "or tap the screen", "What is Wonka15 building next...?",
+        "Ports, games and projects by Wonka15.", "Free and open source (GPLv3). Based on Wolff's Store by WolffsRoom.",
         "Open", "Back", "Top", "Language", "Sound", "Scroll", "Close", "Next",
         "Downloads", "Download and install", "Update", "Reinstall", "Install translation", "Reinstall translation",
         "Download", "This game needs the game's data files, check the instructions on GitHub.", "Instructions on GitHub",
@@ -91,17 +92,17 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "The file goes to ux0:Downloads. Follow the instructions on GitHub to install it.", "Installed: v",
         "Queued", "Downloading", "Extracting", "Installing", "Done", "Error", "Canceled", "Cancel", "Clear finished",
         "No downloads yet. Open a project and pick a download.", "Syncing", "Catalog updated",
-        "Offline: using the saved catalog", "Couldn't sync the catalog", "Updating Wolff's Store", "Skip for now",
+        "Offline: using the saved catalog", "Couldn't sync the catalog", "Updating WonkasInc", "Skip for now",
         "Saved to", "Downloads", "Sync", "installed", "translation installed", "saved to ux0:Downloads", "failed",
         "The app will close and reopen on its own.", "Update", "Translation", "See downloads", "Back",
         "Home", "Sync", "Downloads", "Language: English", "Sound: on", "Sound: off", "projects",
         "Settings", "Search", "Settings", "Sound effects", "Background music", "Background OST", "Language", "Brightness", "On", "Off",
         "English", "By time", "Audio", "Visual", "General", "Left/Right: change", "Shortcuts: Triangle sync \xb7 Square downloads \xb7 SELECT search \xb7 START settings",
         "Move", "Select", "Search", "Search for", "results", "Nothing found. Try another word.",
-        "Search ports, translations, tools and reviews.", "Edit search", "Up to date", "New version: v", "Installed",
+        "Search ports, games, apps and news.", "Edit search", "Up to date", "New version: v", "Installed",
         "Installed", "Installed", "Open project", "Queue",
         "Source", "Recommended clock", "Download data", "Extracted to ux0:data/", "Syncing...", "Music", "Effects", "Audio",
-        "Loading video", "Couldn't play the video.", "X pause \xb7 Left/Right 10 s \xb7 O close", "WOOF!", "Watch here",
+        "Loading video", "Couldn't play the video.", "X pause \xb7 Left/Right 10 s \xb7 O close", "NICE!", "Watch here",
         "The video plays right here in the app.", "Check out more updates...", "Native trophies", "Open", "Sync", "Downloads", "Audio", "Settings", "Search",
         "Published on", "Last update",
         "After installation: refresh LiveArea with FMVita or File Manager.",
@@ -113,13 +114,13 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Optional. The app can be installed without this plugin.",
     },
     [LANG_PT] = {
-        "Ports", "Apps/Mods", "Traduções", "Journal",
+        "Ports", "Apps/Mods", "Jogos", "Journal",
         "Em desenvolvimento", "Finalizados", "Próximos", "Outras equipes",
         "Nada por aqui ainda.", "Voltar", "Voltar ao início", "Todos os repositórios no GitHub",
         "Capturas de tela", "Vídeo", "Assistir no YouTube", "O vídeo abre no navegador.",
         "Detalhes", "Downloads", "Total", "Progresso", "Últimos em", "Ver todos", "Ver detalhes", "Ver no GitHub",
-        "Pressione start", "ou toque na tela", "O que será que o Wolff está fazendo...?",
-        "Traduções, Modificações e muito mais.", "© 2026 Wolff's Room. Todos os direitos reservados.",
+        "Pressione start", "ou toque na tela", "O que o Wonka15 está construindo...?",
+        "Ports, jogos e projetos do Wonka15.", "Livre e de código aberto (GPLv3). Baseado na Wolff's Store, do WolffsRoom.",
         "Abrir", "Voltar", "Topo", "Idioma", "Som", "Rolar", "Fechar", "Trocar",
         "Downloads", "Baixar e instalar", "Atualizar", "Reinstalar", "Instalar tradução", "Reinstalar tradução",
         "Baixar", "Esse jogo precisa dos arquivos de dados do jogo, confira as instruções no GitHub.",
@@ -129,7 +130,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Na fila", "Baixando", "Extraindo", "Instalando", "Concluído", "Erro", "Cancelado", "Cancelar",
         "Limpar concluídos", "Nenhum download por enquanto. Abra um projeto e escolha um download.",
         "Sincronizando", "Catálogo atualizado", "Sem internet: usando o catálogo salvo",
-        "Não deu para sincronizar o catálogo", "Atualizando o Wolff's Store", "Pular por agora", "Salvo em",
+        "Não deu para sincronizar o catálogo", "Atualizando o WonkasInc", "Pular por agora", "Salvo em",
         "Downloads", "Sincronizar", "instalado", "tradução instalada", "salvo em ux0:Downloads", "falhou",
         "O app vai fechar e abrir de novo sozinho.", "Atualizar", "Tradução", "Ver downloads", "Voltar",
         "Início", "Sincronizar", "Downloads", "Idioma: português", "Som: ligado", "Som: desligado", "projetos",
@@ -846,7 +847,7 @@ static float grid(const int *ids, int n, float y, double pop0, double step) {
 
 /* ---------------------------------------------------------------- topo e rodapé */
 
-static const char *LOGO = "WOLFF'S STORE";
+static const char *LOGO = "WONKASINC";
 #define LOGO_SC 3                 /* letras do logo: 24 px (abre espaço para os nomes dos botões do topo) */
 #define LOGO_X 112                /* x da primeira letra */
 #define LOGO_STEP (8 * LOGO_SC)
@@ -910,7 +911,7 @@ static float footer(float y) {
     y += 56;
     rect(24, y, 912, 4, C_LINE);
     y += 40;
-    const char *name = "WOLFF'S ROOM";
+    const char *name = "WONKASINC";
     float w = title_width(name, 4);
     int it = item(SCR_W / 2 - w / 2 - 8, y - 8, w + 24, 48, A_TOP, 0, NULL);
     Op *o = title(name, SCR_W / 2 - w / 2, y, 4, C_WHITE, 0);
@@ -920,7 +921,7 @@ static float footer(float y) {
     y += 56;
     y += para(TXT(S_SUBTITLE), 24, y, 912, C_MUTED, 1, 2, 0) + 8;
     y += para(TXT(S_COPY), 24, y, 912, RGBA8(0x7A, 0x7A, 0x7A, 0xFF), 1, 2, 0);
-    y += 8 + para("Wolff's Store v" WS_VERSION, 24, y + 8, 912, RGBA8(0x5A, 0x5A, 0x5A, 0xFF), 1, 1, 0);
+    y += 8 + para("WonkasInc v" WS_VERSION, 24, y + 8, 912, RGBA8(0x5A, 0x5A, 0x5A, 0xFF), 1, 1, 0);
     return y + 64; /* espaço para a barra de dicas */
 }
 
@@ -1345,7 +1346,7 @@ static void build_cat(int c) {
     if (c == CAT_PORTS || c == CAT_TOOLS) {
         float w = title_width(keep_upper(TXT(S_REPOS)), 2) + 48;
         if (w > 912) w = 912;
-        button(TXT(S_REPOS), SCR_W / 2 - w / 2, y, w, 0, A_URL, 0, "https://wolffsroom.github.io/WolffsStore/", -1);
+        button(TXT(S_REPOS), SCR_W / 2 - w / 2, y, w, 0, A_URL, 0, "https://wonka15.github.io/WonkasInc/", -1);
         y += 48 + 24;
     }
     float bw = title_width(keep_upper(TXT(S_BACK_HOME)), 2) + 64;
@@ -3273,29 +3274,10 @@ static void go(int v, int arg) {
     cam_clamp();
 }
 
-/* On Vita, the browser cannot render modern GitHub: use the static GitHub Vita
- * Lite mirror instead. The public website keeps its original github.com links.
- * Release asset downloads must retain their direct URL. */
+/* Links open as they are. (The original store sends GitHub links to its own small mirror site.) */
 static const char *vita_github_url(const char *url, char *out, size_t cap) {
-    static const char *prefix = "https://github.com/";
-    if (!url || strncmp(url, prefix, strlen(prefix)) != 0) return url;
-    const char *path = url + strlen(prefix);
-    if (!strncmp(path, "WolffsRoom", 10) &&
-        (path[10] == 0 || path[10] == '?' || path[10] == '#')) {
-        snprintf(out, cap, "https://wolffsroom.github.io/WolffsStore/");
-        return out;
-    }
-    char owner[80] = "", repo[112] = "";
-    if (sscanf(path, "%79[^/]/%111[^/?#]", owner, repo) != 2) return url;
-    if (strstr(path, "/releases/download/")) return url; /* actual asset */
-    const char *after = strchr(path, '/');
-    if (!after) return url;
-    after = strchr(after + 1, '/');
-    const char *section = "";
-    if (after && !strncmp(after, "/releases", 9)) section = "releases/";
-    else if (after && !strncmp(after, "/issues", 7)) section = "issues/";
-    snprintf(out, cap, "https://wolffsroom.github.io/WolffsStore/%s/%s/%s", owner, repo, section);
-    return out;
+    (void)out; (void)cap;
+    return url;
 }
 
 static void open_url(const char *url) {
@@ -3655,7 +3637,7 @@ static void draw_settings(void) {
     upper_latin1(t);
     icon8(ICON_GEAR, x + 24, y + 26, 3, col_alpha(C_WHITE, k));
     title_draw_shadow(t, x + 68, y + 32, 2, col_alpha(C_WHITE, k), col_alpha(C_SHADOW, k));
-    const char *ver = "Wolff's Store v" WS_VERSION;
+    const char *ver = "WonkasInc v" WS_VERSION;
     if(title_width(t,2)+68+body_width(ver)+48<=w)
         body_draw(ver, x + w - 24 - body_width(ver), y + 34, col_alpha(C_SOFT, k));
     else body_draw(ver,x+w-24-body_width(ver),y+54,col_alpha(C_SOFT,k));
@@ -4656,7 +4638,7 @@ static void draw_first_sync(void) {
         }
     } else {
         /* Graceful fallback for missing startup resources. */
-        const char *logo = "WOLFF'S ROOM";
+        const char *logo = "WONKASINC";
         title_draw_shadow(logo, (SCR_W - title_width(logo, 3)) / 2,
                           205, 3, C_WHITE, C_SHADOW);
     }
@@ -4877,7 +4859,7 @@ static void prepare_visible_images(void) {
 static int updater_asset_matches(const char *relative) {
     char src[240], installed[240];
     snprintf(src, sizeof(src), WS_PKG_SELF "/updater_v2/sce_sys/%s", relative);
-    snprintf(installed, sizeof(installed), "ux0:app/WFFS00043/sce_sys/%s", relative);
+    snprintf(installed, sizeof(installed), "ux0:app/WNKI00002/sce_sys/%s", relative);
     int a_len = 0, b_len = 0;
     char *a = fs_read(src, &a_len);
     char *b = fs_read(installed, &b_len);
@@ -4890,7 +4872,7 @@ static int updater_asset_matches(const char *relative) {
 }
 
 /* The self-update worker extracted the NEXT release into WS_PKG_SELF.
- * The new app installs updater_v2/ as WFFS00043. updater/ is a legacy
+ * The new app installs updater_v2/ as WNKI00002. updater/ is a legacy
  * compatibility bridge for the old WOLF00001 / WOLF00002 updater code. */
 static int copy_new_updater_file(const char *relative, const char *dst) {
     char src[512];
@@ -4926,26 +4908,26 @@ static void launch_updater(void) {
     /* Deleting an installed title while Store is foreground makes SceShell
      * refresh the LiveArea/app database; on real PS Vita this has been
      * observed to eject Store to LiveArea even when DeletePkg succeeds.
-     * Re-promote the owned WFFS00043 package as an in-place update instead.
+     * Re-promote the owned WNKI00002 package as an in-place update instead.
      * The harmless helper bubble remains installed for the next upgrade. */
-    if (ok && fs_exists("ux0:app/WFFS00043/sce_sys/param.sfo") &&
-        !updater_cleanup_owned("WFFS00043")) {
-        ws_log("updater: installed WFFS00043 is not our helper; refuse overwrite");
+    if (ok && fs_exists("ux0:app/WNKI00002/sce_sys/param.sfo") &&
+        !updater_cleanup_owned("WNKI00002")) {
+        ws_log("updater: installed WNKI00002 is not our helper; refuse overwrite");
         toast("Updater existente nao verificado. Nenhum app foi removido.");
         upd_job = -1;
         upd_skipped = 1;
         return;
     }
     if (ok) {
-        ws_log("updater: promoting reusable WFFS00043 in place (no DeletePkg)");
+        ws_log("updater: promoting reusable WNKI00002 in place (no DeletePkg)");
         ok = inst_promote(WS_PKG_UPD) == 0;
     }
     if (ok) {
         /* Refuse handoff to a helper whose LiveArea was not installed. */
-        ok = fs_exists("ux0:app/WFFS00043/sce_sys/icon0.png") &&
-             fs_exists("ux0:app/WFFS00043/sce_sys/livearea/contents/bg0.png") &&
-             fs_exists("ux0:app/WFFS00043/sce_sys/livearea/contents/startup.png") &&
-             fs_exists("ux0:app/WFFS00043/sce_sys/livearea/contents/template.xml");
+        ok = fs_exists("ux0:app/WNKI00002/sce_sys/icon0.png") &&
+             fs_exists("ux0:app/WNKI00002/sce_sys/livearea/contents/bg0.png") &&
+             fs_exists("ux0:app/WNKI00002/sce_sys/livearea/contents/startup.png") &&
+             fs_exists("ux0:app/WNKI00002/sce_sys/livearea/contents/template.xml");
         if (ok) {
             ok = updater_asset_matches("icon0.png") &&
                  updater_asset_matches("livearea/contents/bg0.png") &&
@@ -4966,11 +4948,11 @@ static void launch_updater(void) {
      * Queue a shell launch once, then exit immediately. No second launch:
      * repeated requests provoke another "close the updater?" dialog. */
     vita2d_wait_rendering_done();
-    ws_log("updater: VitaShell-style handoff to WFFS00043");
-    int launched = sceAppMgrLaunchAppByUri(0x20000, "psgm:play?titleid=WFFS00043");
+    ws_log("updater: VitaShell-style handoff to WNKI00002");
+    int launched = sceAppMgrLaunchAppByUri(0x20000, "psgm:play?titleid=WNKI00002");
     ws_log("updater: direct app launch returned 0x%08X", launched);
     if (launched >= 0) sceKernelExitProcess(0);
-    toast("Falha ao abrir o Auto Updater. Abra WFFS00043 pela LiveArea.");
+    toast("Falha ao abrir o Auto Updater. Abra WNKI00002 pela LiveArea.");
 }
 
 static void maybe_self_update(void) {
@@ -5024,13 +5006,13 @@ static int updater_cleanup_owned(const char *id) {
            sfo_get(sfo, "TITLE_ID", installed_id, sizeof(installed_id)) == 0 &&
            strcmp(installed_id, id) == 0 &&
            sfo_get(sfo, "TITLE", installed_title, sizeof(installed_title)) == 0 &&
-           strcmp(installed_title, "Wolff's Store Updater") == 0;
+           strcmp(installed_title, "WonkasInc Updater") == 0;
 }
 
 /* Older updater binaries (including v1.0.10) leave this marker behind.
  * A package delete during any Store session - including its initialization -
  * can force SceShell to drop Store back into LiveArea. Clearing ONLY the
- * obsolete marker is safe; keep WFFS00043 installed for reuse. */
+ * obsolete marker is safe; keep WNKI00002 installed for reuse. */
 static void updater_retire_marker_at_startup(void) {
     const char *marker = WS_DATA "/updater_cleanup.pending";
     if (!fs_exists(marker)) return;
@@ -5261,7 +5243,7 @@ static void draw_update(void) {
     halo_draw(x - 28, y - 28, w + 56, h + 56, 1, 1);
     vita2d_draw_rectangle(x, y, w, h, C_PANEL);
     frame_rect(x, y, w, h, 4, C_WHITE);
-    const char *brand = "WOLFF'S ROOM";
+    const char *brand = "WONKASINC";
     float brand_x = x + (w - title_width(brand, 3)) / 2;
     for (int i = 0; brand[i]; i++) {
         char ch[2] = {brand[i], 0};
@@ -5343,8 +5325,8 @@ static void draw_translation_confirm(void) {
                  lang == LANG_PT ? "Destino: ux0:app/PCSF00007/"
                                  : "Destination: ux0:app/PCSF00007/");
         body_draw(destination, x + 28, y + 108, C_WHITE);
-        body_draw(lang == LANG_PT ? "Backup: ux0:data/WolffsStore/backups/"
-                                 : "Backup: ux0:data/WolffsStore/backups/",
+        body_draw(lang == LANG_PT ? "Backup: ux0:data/WonkasInc/backups/"
+                                 : "Backup: ux0:data/WonkasInc/backups/",
                   x + 28, y + 156, C_MUTED);
         body_draw(TXT(S_APP_LIVEAREA), x + 28, y + 204, C_GOLD);
         const char *status = trans_confirm_base_missing
@@ -5480,7 +5462,7 @@ static void draw_update_notes(void) {
                    headline, sizeof(headline));
     title_draw(headline, x + (w - title_width(headline, 2)) / 2,
                y + 34, 2, col_alpha(C_WHITE, p));
-    snprintf(line, sizeof(line), "Wolff's Store v%s", WS_VERSION);
+    snprintf(line, sizeof(line), "WonkasInc v%s", WS_VERSION);
     body_draw(line, x + (w - body_width(line)) / 2, y + 79, col_alpha(C_GOLD, p));
     vita2d_draw_rectangle(x + 32, y + 111, w - 64, 4, col_alpha(C_LINE, p));
     /* Concise, user-visible update notes MUST change with every release. */

@@ -1,0 +1,98 @@
+-- 🟢 HOW IT WORKS: everything in the store. Change this file, save it to main, and the store updates by itself.
+--
+-- 🟣 BEGINNER TIP: to add a project, copy one block, give it a new slug, and put its cover in store/images.
+--   Text goes between '...'. To write an apostrophe, type it twice: 'Knight''s Quest'.
+--   Every row ends with a comma, except the last one, which ends with a semicolon.
+
+INSERT INTO category (id, name) VALUES
+  ('ports',   'Ports'),
+  ('apps',    'Apps/Mods'),
+  ('games',   'Games'),
+  ('journal', 'Journal');
+
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('gulch-knights', 'Gulch Knights', 'games', '', 'doing',
+   'Game · Godot 4 · PS Vita', 'Playable',
+   'A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend.',
+   'Red knights against blue knights in a canyon. Play against bots or with a friend online, drive and fly, and build your own maps in Forge. All art, maps and sounds are original.',
+   70, 'Wonka15', 1, '2026-12-27', '2026-12-28', 10),
+
+  ('sonic-cd-vita', 'Sonic CD for Vita (no OpenGL)', 'ports', '', 'doing',
+   'Port · Retro Engine · PS Vita', 'Waiting for its first test',
+   'The Sonic CD (2011) engine on the Vita, drawn through GXM instead of OpenGL. Needs your own Data.rsdk.',
+   'A new build of the open Sonic CD engine that does not use OpenGL, so it does not need libshacccg. It has not been tested on a real Vita yet, so there is no download here for now. You will need Data.rsdk from your own copy of the game.',
+   60, 'RSDKModding, port by Wonka15', 0, '2026-12-28', NULL, 20),
+
+  ('big-bang-chess', 'Big Bang Chess Revival', 'games', '', 'doing',
+   'Game · Browser and Mac', 'Playable in a browser',
+   'Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.',
+   'A chess game where the Sun and the Moon lead the two armies. When the Sun is ahead he throws sparks and it rains on the Moon. When she leads, shooting stars cross the sky. Three levels of computer opponent.',
+   80, 'Wonka15', 0, '2026-12-18', '2026-12-28', 30),
+
+  ('same-speed', 'Same Speed', 'games', '', 'done',
+   'Game · Browser', 'Playable in a browser',
+   'A black and white runner. Your speed never changes. It only looks like it does.',
+   'The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.',
+   100, 'LexZeon and Wonka15', 0, '2026-12-22', NULL, 40),
+
+  ('welcome', 'Welcome to WonkasInc', 'journal', 'news', 'doing',
+   'News · WonkasInc', 'New store',
+   'This is the new home for the ports, games and projects of Wonka15.',
+   'WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.',
+   NULL, 'Wonka15', 0, '2026-12-28', NULL, 50);
+
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('gulch-knights', 1, 'vpk', 'Gulch Knights 0.3.1', '0.31',
+   'https://github.com/Wonka15/bloodgulchvita/raw/downloads/GulchKnights.vpk',
+   'GulchKnights.vpk', 24417236, 'GLCHK0001', 0,
+   'https://github.com/Wonka15/bloodgulchvita/tree/downloads');
+
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('gulch-knights', 1, 'section', 'Before you install'),
+  ('gulch-knights', 2, 'text',    'It needs the kubridge plugin. The help page shows how to add it, step by step.'),
+  ('gulch-knights', 3, 'section', 'What is in it'),
+  ('gulch-knights', 4, 'bullet',  'Slayer, Capture the Flag, King of the Hill, Free for All and Snipers'),
+  ('gulch-knights', 5, 'bullet',  'Bots for both teams, and online play with a friend'),
+  ('gulch-knights', 6, 'bullet',  'Forge: build, save and load your own maps'),
+
+  ('sonic-cd-vita', 1, 'section', 'What you need'),
+  ('sonic-cd-vita', 2, 'bullet',  'Data.rsdk from your own copy of Sonic CD. It is never included'),
+  ('sonic-cd-vita', 3, 'section', 'Credits'),
+  ('sonic-cd-vita', 4, 'text',    'Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×tic. Sonic belongs to Sega. This is a free fan project.'),
+
+  ('big-bang-chess', 1, 'text',   'Play it in the browser of your phone or computer. The Vita browser is too old for it.'),
+  ('same-speed',     1, 'text',   'Play it in the browser of your phone or computer. The Vita browser is too old for it.'),
+
+  ('welcome', 1, 'section', 'Thanks'),
+  ('welcome', 2, 'text',    'This store is built on Wolff''s Store by WolffsRoom, which is free software (GPLv3).');
+
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('gulch-knights',  1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('gulch-knights',  2, 'Players', '1, or 2 online'),
+  ('sonic-cd-vita',  1, 'Graphics', 'CPU and GXM, no OpenGL'),
+  ('sonic-cd-vita',  2, 'Goal',    '60 frames a second'),
+  ('big-bang-chess', 1, 'Made with', 'Rust and Three.js'),
+  ('same-speed',     1, 'Made with', 'JavaScript');
+
+INSERT INTO link (project, position, label, url) VALUES
+  ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/bloodgulchvita'),
+  ('sonic-cd-vita',  1, 'GitHub', 'https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm'),
+  ('big-bang-chess', 1, 'Play',   'https://wonka15.github.io/Big-Bang-Chess-Revival/'),
+  ('big-bang-chess', 2, 'GitHub', 'https://github.com/Wonka15/Big-Bang-Chess-Revival'),
+  ('same-speed',     1, 'Play',   'https://wonka15.github.io/same-speed/'),
+  ('same-speed',     2, 'GitHub', 'https://github.com/Wonka15/same-speed'),
+  ('welcome',        1, 'GitHub', 'https://github.com/Wonka15/WonkasInc');
+
+INSERT INTO picture (project, position, file_name) VALUES
+  ('gulch-knights',  0, 'gulch-knights.png'),
+  ('gulch-knights',  1, 'gulch-knights-1.png'),
+  ('gulch-knights',  2, 'gulch-knights-2.png'),
+  ('sonic-cd-vita',  0, 'sonic-cd-vita.png'),
+  ('big-bang-chess', 0, 'big-bang-chess.png'),
+  ('big-bang-chess', 1, 'big-bang-chess-1.png'),
+  ('same-speed',     0, 'same-speed.png'),
+  ('welcome',        0, 'welcome.png');

@@ -15,8 +15,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define DD_STAGE "ux0:data/WolffsStore/ddtouch_stage"
-#define DD_BACKUP "ux0:data/WolffsStore/plugin-backups/DDTouchUI"
+#define DD_STAGE "ux0:data/WonkasInc/ddtouch_stage"
+#define DD_BACKUP "ux0:data/WonkasInc/plugin-backups/DDTouchUI"
 #define DD_DATA "ux0:data/DDTouchUI"
 #define DD_PLUGIN "ur0:tai/DDTouchUI.suprx"
 #define DD_CONFIG "ur0:tai/config.txt"

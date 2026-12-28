@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""🟢 HOW IT WORKS: turns the database into the store.
+   store/schema.sql + store/projects.sql  ->  a SQLite database  ->  public/ (what the Vita downloads)
+                                                                 ->  data/catalog.txt (used when there is no internet)
+
+  python3 tools/store_db.py                 build everything
+  python3 tools/store_db.py --check         only check that public/ is up to date
+  python3 tools/store_db.py --links         also check that every download exists and has the right size
+  python3 tools/store_db.py --ask "SELECT title, status FROM project"     ask the database a question
+
+🟣 BEGINNER TIP: you never edit public/ by hand. Edit store/projects.sql, and GitHub runs this for you.
+🔴 DEBUG: a message such as "CHECK constraint failed: stage" means one value in projects.sql is not allowed there."""
+import argparse
+import hashlib
+import html
+import io
+import json
+import pathlib
+import sqlite3
+import sys
+import urllib.request
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+STORE, PUBLIC = ROOT / "store", ROOT / "public"
+COVER, SHOT = (512, 288), (480, 272)
+
+# The app was written in Portuguese, so its data uses Portuguese words. These tables translate ours.
+CATEGORY = {"ports": "ports", "apps": "ferramentas", "games": "traducoes", "journal": "journal"}
+KIND = {"app": "apps", "tool": "ferramentas", "mod": "modificacoes", "plugin": "plugins", "news": "news", "review": "reviews", "": ""}
+STAGE = {"doing": 0, "done": 1, "next": 2, "others": 3}
+TEXT = {"section": "sec", "text": "para", "bullet": "item"}
+
+
+def open_database(path=":memory:"):
+    """Loads both SQL files into a fresh database. Any rule that is broken stops here."""
+    db = sqlite3.connect(path)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    for name in ("schema.sql", "projects.sql"):
+        try:
+            db.executescript((STORE / name).read_text(encoding="utf-8"))
+        except sqlite3.Error as error:
+            sys.exit(f"store/{name}: {error}")
+    broken = db.execute("PRAGMA foreign_key_check").fetchall()
+    if broken:
+        sys.exit("A row points at a project or category that doesn't exist: " + ", ".join(row[0] for row in broken))
+    if db.execute("SELECT count(*) FROM project WHERE featured = 1").fetchone()[0] != 1:
+        sys.exit("Exactly one project must have featured = 1. It is the big one on the home screen.")
+    return db
+
+
+def rows(db, table, slug):
+    return db.execute(f"SELECT * FROM {table} WHERE project = ? ORDER BY position", (slug,)).fetchall()
+
+
+def picture(slug, name, kind, size, files):
+    """Crops a picture to the size the Vita shows, and names it after its contents so an old copy is never shown."""
+    image = Image.open(STORE / "images" / name).convert("RGB")
+    scale = max(size[0] / image.width, size[1] / image.height)
+    image = image.resize((max(size[0], round(image.width * scale)), max(size[1], round(image.height * scale))), Image.LANCZOS)
+    left, top = (image.width - size[0]) // 2, (image.height - size[1]) // 2
+    image = image.crop((left, top, left + size[0], top + size[1]))
+    data = io.BytesIO()
+    image.save(data, "PNG")
+    mark = hashlib.sha256(image.tobytes()).hexdigest()[:8]
+    path = f"store/{slug}/{kind}-{mark}.png"
+    files[path] = data.getvalue()
+    return path
+
+
+def app_project(db, p, files):
+    """One project, in the words the Vita app understands."""
+    slug = p["slug"]
+    pictures = rows(db, "picture", slug)
+    if not pictures or pictures[0]["position"] != 0:
+        sys.exit(f"{slug} needs a cover: a picture row with position 0.")
+    links = [[r["label"], r["url"]] for r in rows(db, "link", slug)]
+    downloads = []
+    for d in rows(db, "download", slug):
+        downloads.append({"tipo": "vpk" if d["kind"] == "vpk" else "arquivo", "nome": d["name"], "url": d["url"], "versao": d["version"],
+                          "arquivo": d["file_name"], "instrucoes": d["help_url"], "tamanho": d["size_bytes"],
+                          "precisa_dados": bool(d["needs_game_files"]), "titleids": [d["title_id"]] if d["title_id"] else []})
+    words = {"titulo": p["title"], "tag": p["tagline"], "status": p["status"], "resumo": p["summary"], "chamada": p["summary"],
+             "sobre": p["about"], "blocos": [[TEXT[t["kind"]], t["body"]] for t in rows(db, "page_text", slug)],
+             "ficha": [["Status", p["status"]]] + [[f["label"], f["detail"]] for f in rows(db, "fact", slug)], "links": links}
+    out = {"slug": slug, "cat": CATEGORY[p["category"]], "subcategoria": KIND[p["kind"]], "grupo": STAGE[p["stage"]], "data": p["published_on"],
+           "atualizado_em": p["updated_on"] or "", "destaque": bool(p["featured"]), "autor": p["author"], "pt": words, "en": words,
+           "capa": picture(slug, pictures[0]["file_name"], "cover", COVER, files),
+           "capturas": [picture(slug, r["file_name"], f"shot{r['position']}", SHOT, files) for r in pictures[1:]], "downloads": downloads}
+    if p["progress"] is not None:
+        out["progresso"] = p["progress"]
+    if downloads:
+        out["novidade"] = "Update" if p["updated_on"] else "Release"
+    return out
+
+
+def offline_catalog(projects):
+    """The small copy inside the VPK, for the first start without internet. One "name<tab>value" per line."""
+    lines = []
+
+    def put(key, value):
+        lines.append(f"{key}\t{str(value).replace(chr(9), ' ').replace(chr(10), ' ')}")
+
+    for p in projects:
+        put("post", p["slug"]), put("cat", p["cat"]), put("subcat", p["subcategoria"]), put("group", p["grupo"]), put("date", p["data"])
+        if p["destaque"]:
+            put("feat", 1)
+        if "progresso" in p:
+            put("progress", p["progresso"])
+        for language in ("en", "pt"):
+            w = p[language]
+            for key, name in (("title", "titulo"), ("tag", "tag"), ("status", "status"), ("desc", "resumo"), ("feature_text", "chamada"), ("about", "sobre")):
+                put(f"{key}.{language}", w[name])
+            for kind, body in w["blocos"]:
+                put(f"{kind}.{language}", body)
+            for label, detail in w["ficha"]:
+                put(f"info.{language}", f"{label}|{detail}")
+            for label, url in w["links"]:
+                put(f"link.{language}", f"{label}|{url}")
+        put("shots", 0), put("end", "")
+    return ("\n".join(lines) + "\n").encode("latin-1", "replace")
+
+
+def web_page(db, projects):
+    """A simple page with the same projects, for phones and computers."""
+    e, cards = html.escape, []
+    for p in projects:
+        w = p["en"]
+        buttons = "".join(f'<a class="get" href="{e(d["url"])}">Get {e(d["nome"])} · {d["tamanho"] / 1e6:.0f} MB</a>' for d in p["downloads"])
+        buttons += "".join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in w["links"])
+        cards.append(f'<article><img src="{e(p["capa"])}" alt="" width="512" height="288" loading="lazy"><div><small>{e(w["tag"])} · {e(w["status"])}'
+                     f'</small><h2>{e(w["titulo"])}</h2><p>{e(w["resumo"])}</p><nav>{buttons}</nav></div></article>')
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WonkasInc: Vita ports, games and projects</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#140c08;color:#efe4d6;font:17px/1.55 system-ui,sans-serif}}
+header,main,footer{{max-width:1080px;margin:auto;padding:28px 18px}}h1{{margin:0;font-size:clamp(34px,8vw,60px);letter-spacing:-.03em;color:#f4c430}}
+header p{{margin:6px 0 0;color:#cdb9a3}}main{{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}}
+article{{background:#23160e;border:1px solid #5a3a22;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}}
+article>div{{padding:16px;display:flex;flex-direction:column;flex:1}}img{{width:100%;height:auto;display:block}}small{{color:#e0b862}}
+h2{{margin:4px 0 6px;font-size:22px;line-height:1.2}}article p{{margin:0 0 16px;color:#dccbb8}}nav{{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}}
+a{{color:#f8e2b0}}nav a{{padding:10px 14px;border:1px solid #8a5c34;border-radius:9px;text-decoration:none}}nav a.get{{background:#f4c430;color:#201208;border-color:#f4c430;font-weight:700}}
+a:focus-visible{{outline:3px solid #fff}}footer{{color:#b9a48e;font-size:15px}}
+</style></head><body>
+<header><h1>WonkasInc</h1><p>PS Vita ports, games and projects by Wonka15.</p></header>
+<main>{"".join(cards)}</main>
+<footer>Free and open source (GPLv3): <a href="https://github.com/Wonka15/WonkasInc">code on GitHub</a>.
+Built on <a href="https://github.com/WolffsRoom/WolffsStore">Wolff's Store</a> by WolffsRoom.</footer>
+</body></html>
+""".encode()
+
+
+def check_links(db):
+    """Asks every download for its size. A wrong size usually means a new version was uploaded."""
+    bad = []
+    for d in db.execute("SELECT * FROM download"):
+        try:
+            request = urllib.request.Request(d["url"], method="HEAD", headers={"User-Agent": "WonkasInc"})
+            size = int(urllib.request.urlopen(request, timeout=60).headers.get("Content-Length") or 0)
+        except Exception as error:
+            bad.append(f"{d['name']}: can't be downloaded ({error})")
+            continue
+        print(f"{d['name']}: {size} bytes")
+        if size and size != d["size_bytes"]:
+            bad.append(f"{d['name']}: the file is {size} bytes, but projects.sql says {d['size_bytes']}")
+    if bad:
+        sys.exit("\n".join(bad))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--check", action="store_true")
+    p.add_argument("--links", action="store_true")
+    p.add_argument("--ask", metavar="SQL")
+    p.add_argument("--save", metavar="FILE", help="also save the database, to open it in an app such as DB Browser for SQLite")
+    args = p.parse_args()
+
+    db = open_database()
+    if args.ask:
+        for row in db.execute(args.ask):
+            print(" | ".join(str(value) for value in row))
+        return
+    if args.save:
+        pathlib.Path(args.save).unlink(missing_ok=True)
+        open_database(args.save).close()
+    if args.links:
+        check_links(db)
+
+    files = {}
+    projects = [app_project(db, row, files) for row in db.execute("SELECT * FROM project ORDER BY sort_order, title")]
+    if len(projects) > 128:
+        sys.exit("The Vita app can show 128 projects at most.")
+    files["store.json"] = (json.dumps({"posts": projects}, ensure_ascii=False, indent=1) + "\n").encode()
+    files["index.html"] = web_page(db, projects)
+    wanted = {PUBLIC / name: data for name, data in files.items()}
+    wanted[ROOT / "data" / "catalog.txt"] = offline_catalog(projects)
+
+    old = {path for path in PUBLIC.rglob("*") if path.is_file()}
+    # Pictures are named after their contents, so for those it is enough that the file is there.
+    changed = [path for path, data in wanted.items() if not path.exists() or (path.suffix != ".png" and path.read_bytes() != data)]
+    extra = old - set(wanted)
+    if args.check:
+        if changed or extra:
+            sys.exit("Out of date. Run: python3 tools/store_db.py\n" + "\n".join(str(x.relative_to(ROOT)) for x in [*changed, *extra]))
+    else:
+        for path in changed:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(wanted[path])
+        for path in extra:
+            path.unlink()
+    print(f"{len(projects)} projects, {sum(len(x['downloads']) for x in projects)} downloads, {len(changed)} files changed")
+
+
+if __name__ == "__main__":
+    main()

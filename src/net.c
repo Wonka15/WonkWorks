@@ -23,7 +23,7 @@
 #include <string.h>
 
 #define NET_POOL (1024 * 1024)
-#define UA "WolffsStore/" WS_VERSION_STR " (PS Vita)"
+#define UA "WonkasInc/" WS_VERSION_STR " (PS Vita)"
 
 #ifndef WS_VERSION
 #define WS_VERSION "0.2"
@@ -233,8 +233,8 @@ int net_json_verified(const char *url, const char *post_json, char *reply, int r
     PollCa trust={0};
     const char *ca_path="app0:data/certs/cacert.pem";
 #ifdef WS_BETA_TEST
-    if(!strncmp(url,"https://wolffs-store-beta.gabrielfwchaves.workers.dev/",sizeof("https://wolffs-store-beta.gabrielfwchaves.workers.dev/")-1)||
-       !strncmp(url,"https://downloads.wolffsroom.store/",sizeof("https://downloads.wolffsroom.store/")-1))
+    if(!strncmp(url,"https://unused.invalid/",sizeof("https://unused.invalid/")-1)||
+       !strncmp(url,"https://unused.invalid/",sizeof("https://unused.invalid/")-1))
         ca_path="app0:data/certs/r2-ca.pem";
 #endif
     if(!poll_ca_read(&trust,ca_path)) {free(m.buf);curl_easy_cleanup(c);return -1;}
@@ -252,7 +252,7 @@ int net_json_verified(const char *url, const char *post_json, char *reply, int r
     curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 0L);
     long timeout=20L;
 #ifdef WS_BETA_TEST
-    if(!strcmp(url,"https://wolffs-store-beta.gabrielfwchaves.workers.dev/v1/report"))timeout=90L;
+    if(!strcmp(url,"https://unused.invalid/v1/report"))timeout=90L;
 #endif
     curl_easy_setopt(c, CURLOPT_TIMEOUT, timeout);
     curl_easy_setopt(c, CURLOPT_FAILONERROR, 0L);
@@ -340,7 +340,8 @@ static int prog_cb(void *u, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ut,
 }
 
 #ifdef WS_R2_TEST
-#define R2_URL "https://downloads.wolffsroom.store/v1/download/re4gc.zip"
+/* 🔴 DEBUG: ".invalid" addresses can never exist. They replace the original store's private servers. */
+#define R2_URL "https://unused.invalid/v1/download/re4gc.zip"
 #define R2_SIZE 2511645092LL
 static size_t r2_header(char *data,size_t size,size_t n,void *u) {
     size_t len=size*n;
@@ -505,7 +506,7 @@ static int private_download(const char *url,const char *path,NetProgress *pr) {
 }
 #ifdef WS_BETA_TEST
 int net_nothuman_download(const char*url,const char*path,NetProgress*pr,long long size,const char*hash){
- static const char prefix[]="https://downloads.wolffsroom.store/v1/download/nothuman/";
+ static const char prefix[]="https://unused.invalid/v1/download/nothuman/";
  if(!url||strncmp(url,prefix,sizeof(prefix)-1)||strchr(url,'?')||strchr(url,'#')||strstr(url,"..")||size<=0||size>17179869184LL||!hash||strlen(hash)!=64||strspn(hash,"0123456789abcdef")!=64)return NET_ERR;
  return authorized_download(url,path,pr,NULL,size,hash);
 }

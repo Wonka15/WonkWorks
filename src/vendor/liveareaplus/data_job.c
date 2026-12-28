@@ -10,7 +10,7 @@ int lp_data_root_valid(const char*s){
  return 1;
 }
 int lp_data_is_diagnostic(const LpDataJob*j){
- return j&&j->reserved==0&&!strcmp(j->owner,"WFFS90042")&&!strcmp(j->slug,LP_DIAG_SLUG)
+ return j&&j->reserved==0&&!strcmp(j->owner,"WNKI00001")&&!strcmp(j->slug,LP_DIAG_SLUG)
  &&!strcmp(j->root,LP_DIAG_ROOT)&&!strcmp(j->url,LP_DIAG_URL)&&!strcmp(j->filename,LP_DIAG_FILE)
  &&!strcmp(j->sha256,LP_DIAG_HASH)&&(!j->total||j->total==LP_DIAG_SIZE);
 }
@@ -19,11 +19,11 @@ int lp_data_job_valid(const LpDataJob*j){
  if(j->owner[9]||j->slug[47]||j->release[23]||j->title[127]||j->url[2047]||j->root[95]||j->sha256[64]||j->filename[127])return 0;
  if(!j->title[0]||!j->slug[0]||strncmp(j->url,"https://",8))return 0;
  if(!lp_data_icon_title_valid(j->owner))return 0;
- if(strcmp(j->owner,"WFFS00042")&&strcmp(j->owner,"WFFS90042")&&
+ if(strcmp(j->owner,"WNKI00001")&&strcmp(j->owner,"WNKI00001")&&
     (j->reserved||!j->root[0]||!j->sha256[0]||!j->total))return 0;
  for(unsigned i=0;i<9;i++)if(!((j->owner[i]>='A'&&j->owner[i]<='Z')||(j->owner[i]>='0'&&j->owner[i]<='9')))return 0;
  if(j->reserved==LP_DATA_R2_RE4){
-  if(strcmp(j->owner,"WFFS90042")||strcmp(j->slug,"resident-evil-4-livearea-manual")||strcmp(j->url,LP_DATA_R2_URL)||strcmp(j->filename,LP_DATA_R2_FILE)||strcmp(j->sha256,LP_DATA_R2_HASH)||j->root[0]||j->total!=LP_DATA_R2_SIZE)return 0;
+  if(strcmp(j->owner,"WNKI00001")||strcmp(j->slug,"resident-evil-4-livearea-manual")||strcmp(j->url,LP_DATA_R2_URL)||strcmp(j->filename,LP_DATA_R2_FILE)||strcmp(j->sha256,LP_DATA_R2_HASH)||j->root[0]||j->total!=LP_DATA_R2_SIZE)return 0;
  }
  if(j->reserved==LP_DATA_VPK_FILE&&(!lp_vpk_name_valid(j->filename)||j->root[0]||j->unpacked||j->written))return 0;
  if(j->reserved2&&!lp_data_can_pause(j))return 0;

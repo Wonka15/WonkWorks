@@ -1,0 +1,44 @@
+# 🟢 HOW IT WORKS: when store/ changes, this checks the database, makes the store again and saves it to public/.
+# The Vita app reads public/ from GitHub, so new projects show up a few minutes later. No new VPK is needed.
+name: Update the store
+on:
+  push:
+    branches: [main]
+    paths: ['store/**', 'tools/store_db.py', 'tests/**', 'src/store.c', 'src/catalog.c', 'src/json.c', '.github/workflows/store.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: store
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    services:
+      # The big open source SQL database, to prove the same files work there too.
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q pillow
+      - name: Load the database in PostgreSQL
+        env:
+          PGPASSWORD: test-only
+        run: |
+          for file in store/schema.sql store/projects.sql; do psql -q -v ON_ERROR_STOP=1 -h localhost -U postgres -f "$file"; done
+          psql -h localhost -U postgres -c "SELECT * FROM ready_to_install"
+      - name: Make the store and check every download
+        run: python3 tools/store_db.py --links
+      - name: Read it with the app's own code
+        run: python3 tests/test_store_data.py
+      - name: Save public/
+        if: github.event_name != 'pull_request'
+        run: |
+          git add public data/catalog.txt
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git -c user.name="WonkasInc store" -c user.email="store@users.noreply.github.com" commit -qm "Update the store from the database"
+          git push

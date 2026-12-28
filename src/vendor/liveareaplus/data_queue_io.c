@@ -43,7 +43,7 @@ static int copy_icon(const LpDataJob*j,const char*icon){
 }
 int lp_data_submit_icon_file(LpDataJob*j,const char*titleid,const char*icon){
  submit_stage="queue-create";icon_status=0;
- sceIoMkdir("ux0:data",0777);sceIoMkdir("ux0:data/WolffsStoreService",0777);sceIoMkdir(LP_DATA_ROOT,0777);
+ sceIoMkdir("ux0:data",0777);sceIoMkdir("ux0:data/WonkasIncService",0777);sceIoMkdir(LP_DATA_ROOT,0777);
  j->magic=LP_DATA_MAGIC;j->version=1;j->state=LP_DATA_QUEUED;j->result=0;
  j->token=(uint32_t)sceKernelGetSystemTimeWide();if(!j->token)j->token=1;
  char p[192];int r=-1;for(unsigned i=0;i<64;i++,j->token++){lp_data_path(p,sizeof(p),j->token,"");r=sceIoMkdir(p,0777);if(r>=0||(uint32_t)r!=0x80010011u)break;}

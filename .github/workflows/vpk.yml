@@ -1,0 +1,48 @@
+# 🟢 HOW IT WORKS: builds WonkasInc.vpk on every change to the app. Download it from the run's page, under Artifacts.
+# 🟣 BEGINNER TIP: to publish a new version, raise WS_FILE_VERSION and WS_SFO_VERSION in CMakeLists.txt, then push a
+# tag with the same number, such as v1.0.1. Every installed store offers that update by itself.
+name: Build the Vita app
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['public/**', 'README.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # The exact VitaSDK the original store is built with.
+  VITA_IMAGE: vitasdk/vitasdk@sha256:4ff23c1861e2fc4ef05b0a6379337b5be262efaf72475f37885f4e18695a48b6
+jobs:
+  vpk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project "$VITA_IMAGE" sh -lc '
+            set -e
+            cmake -S . -B build-vita -DCMAKE_BUILD_TYPE=Release
+            cmake --build build-vita -j2
+            cp build-vita/WonkasInc build-vita/app.elf
+          '
+      - name: Check the package
+        run: python3 tests/check_vpk.py artifacts/current/WonkasInc.vpk build-vita/app.elf
+      - uses: actions/upload-artifact@v6
+        with:
+          name: WonkasInc-vpk
+          path: artifacts/current/WonkasInc.vpk
+          if-no-files-found: error
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: vpk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: WonkasInc-vpk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" WonkasInc.vpk --verify-tag --repo "$GITHUB_REPOSITORY" --title "WonkasInc $GITHUB_REF_NAME" --generate-notes

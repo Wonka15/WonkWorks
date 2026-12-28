@@ -227,11 +227,11 @@ void ws_log(const char *fmt, ...) {
     vsnprintf(line + n, sizeof(line) - n, fmt, ap);
     va_end(ap);
     fs_mkdir_p(WS_LOGS);
-    const char *path = WS_LOGS "/wolffsstore.log";
+    const char *path = WS_LOGS "/wonkasinc.log";
     SceIoStat st;
     if (sceIoGetstat(path, &st) >= 0 && st.st_size > 256 * 1024) {
-        sceIoRemove(WS_LOGS "/wolffsstore.old.log");
-        sceIoRename(path, WS_LOGS "/wolffsstore.old.log");
+        sceIoRemove(WS_LOGS "/wonkasinc.old.log");
+        sceIoRename(path, WS_LOGS "/wonkasinc.old.log");
     }
     SceUID fd = sceIoOpen(path, SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
     if (fd < 0) return;

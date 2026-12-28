@@ -1,7 +1,7 @@
 /*
- * Wolff's Store Updater (WFFS00043)
- * O app principal baixa a versão nova, extrai em ux0:data/WolffsStore/pkg (com head.bin),
- * instala este updater e o abre fechando a si mesmo. Aqui o Wolff's Store já está fechado,
+ * WonkasInc Updater (WNKI00002)
+ * O app principal baixa a versão nova, extrai em ux0:data/WonkasInc/pkg (com head.bin),
+ * instala este updater e o abre fechando a si mesmo. Aqui o WonkasInc já está fechado,
  * então dá para instalar por cima e reabrir. Mesmo esquema do updater do VitaShell (GPLv3).
  */
 #include <psp2/appmgr.h>
@@ -19,8 +19,8 @@
 #include <string.h>
 #include <math.h>
 
-#define PKG "ux0:data/WolffsStore/pkg"
-#define MAIN_TITLE "WFFS00042"
+#define PKG "ux0:data/WonkasInc/pkg"
+#define MAIN_TITLE "WNKI00001"
 
 static volatile int busy = 1;
 static vita2d_texture *brand_paw, *brand_font;
@@ -99,120 +99,7 @@ static int promote(const char *path) {
     return r;
 }
 
-/* One-time migration of WOLF00001 to WFFS00042, performed only by the
- * updater (the old Store must no longer be running). Check the installed
- * SFO itself; never erase an unrelated app that happens to reuse the ID. */
-#define LEGACY_APP "WOLF00001"
-#define LEGACY_MIGRATION_MARKER "ux0:data/WolffsStore/legacy_id_migration_v0992.done"
-
-static uint32_t sfo_u32(const unsigned char *p) {
-    return (uint32_t)p[0] | (uint32_t)p[1] << 8 |
-           (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
-}
-static unsigned sfo_u16(const unsigned char *p) {
-    return (unsigned)p[0] | (unsigned)p[1] << 8;
-}
-static int installed_sfo_value(const char *path, const char *field,
-                               char *out, size_t cap) {
-    unsigned char b[4096];
-    if (!cap) return -1;
-    out[0] = 0;
-    FILE *f = fopen(path, "rb");
-    if (!f) return -1;
-    size_t size = fread(b, 1, sizeof(b), f);
-    fclose(f);
-    if (size < 20 || sfo_u32(b) != 0x46535000U) return -1;
-    uint32_t key_base = sfo_u32(b + 8), value_base = sfo_u32(b + 12);
-    uint32_t count = sfo_u32(b + 16);
-    if (count > (size - 20) / 16) return -1;
-    for (uint32_t i = 0; i < count; ++i) {
-        const unsigned char *e = b + 20 + i * 16;
-        size_t k = (size_t)key_base + sfo_u16(e);
-        size_t v = (size_t)value_base + sfo_u32(e + 12);
-        size_t len = sfo_u32(e + 4);
-        if (k >= size || v >= size || len > size - v) continue;
-        const char *key = (const char *)b + k;
-        if (!memchr(key, '\0', size - k) || strcmp(key, field)) continue;
-        size_t n = 0;
-        while (n < len && b[v + n] && n + 1 < cap) ++n;
-        memcpy(out, b + v, n);
-        out[n] = '\0';
-        return 0;
-    }
-    return -1;
-}
-
-static void migration_log(const char *text) {
-    sceIoMkdir("ux0:data/WolffsStore/logs", 0777);
-    SceUID fd = sceIoOpen("ux0:data/WolffsStore/logs/wolffsstore.log",
-                         SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
-    if (fd >= 0) {
-        sceIoWrite(fd, text, (SceSize)strlen(text));
-        sceIoClose(fd);
-    }
-}
-
-static int valid_store_sfo(const char *path, const char *expected_id,
-                           int check_legacy_version) {
-    char id[32], title[96], version[32];
-    if (installed_sfo_value(path, "TITLE_ID", id, sizeof(id)) < 0 ||
-        installed_sfo_value(path, "TITLE", title, sizeof(title)) < 0 ||
-        installed_sfo_value(path, "APP_VER", version, sizeof(version)) < 0)
-        return 0;
-    if (strcmp(id, expected_id) || strcmp(title, "Wolff's Store")) return 0;
-    if (check_legacy_version) {
-        unsigned major = 999, minor = 999;
-        if (sscanf(version, "%u.%u", &major, &minor) != 2 ||
-            major != 0 || minor > 99)
-            return 0; /* never touch an unknown/future WOLF00001 install */
-    }
-    return 1;
-}
-
-static int delete_legacy_store(void) {
-    int r = load_paf();
-    if (r < 0) return r;
-    r = sceSysmoduleLoadModuleInternal(SCE_SYSMODULE_INTERNAL_PROMOTER_UTIL);
-    if (r >= 0) {
-        r = scePromoterUtilityInit();
-        if (r >= 0) {
-            r = scePromoterUtilityDeletePkg(LEGACY_APP);
-            scePromoterUtilityExit();
-        }
-        sceSysmoduleUnloadModuleInternal(SCE_SYSMODULE_INTERNAL_PROMOTER_UTIL);
-    }
-    unload_paf();
-    return r;
-}
-
-static void migrate_legacy_store_after_install(void) {
-    FILE *f = fopen(LEGACY_MIGRATION_MARKER, "rb");
-    if (f) { fclose(f); return; }
-    const char *new_sfo = "ux0:app/WFFS00042/sce_sys/param.sfo";
-    const char *old_sfo = "ux0:app/WOLF00001/sce_sys/param.sfo";
-    /* Require the newly installed Store to be registered and correctly
-     * identified before considering any removal of the previous bubble. */
-    if (!valid_store_sfo(new_sfo, "WFFS00042", 0)) {
-        migration_log("migration: new WFFS00042 identity not verified; preserving old app\r\n");
-        return;
-    }
-    int legacy_valid = valid_store_sfo(old_sfo, LEGACY_APP, 1);
-    if (legacy_valid) {
-        migration_log("migration: WOLF00001 TITLE/ID/APP_VER verified, deleting old Store\r\n");
-        int r = delete_legacy_store();
-        char msg[120];
-        snprintf(msg, sizeof(msg), "migration: DeletePkg(WOLF00001) -> 0x%08X\r\n", r);
-        migration_log(msg);
-        if (r < 0) return; /* retry only on a future updater run */
-    } else {
-        migration_log("migration: old WOLF00001 missing or identity/version mismatch; untouched\r\n");
-    }
-    f = fopen(LEGACY_MIGRATION_MARKER, "wb");
-    if (f) {
-        fputs("Migration checked for v0.99.2\r\n", f);
-        fclose(f);
-    }
-}
+/* The original updater removed an old Wolff's Store here. WonkasInc must never delete another app, so it is gone. */
 
 /* PromoterUtil não informa porcentagem: a barra é propositalmente indeterminada. */
 static int anim(SceSize a, void *b) {
@@ -230,7 +117,7 @@ static int anim(SceSize a, void *b) {
             draw_paw((960.f - w * scale) / 2.f,
                      40.f - 3.f * sinf(f * .045f), scale);
         }
-        const char *brand = "WOLFF'S ROOM";
+        const char *brand = "WONKASINC";
         int scale = 4;
         float bx = (960 - brand_width(brand, scale)) / 2;
         for (int i = 0; brand[i]; i++) {
@@ -274,8 +161,8 @@ int main(void) {
     {   /* registro no mesmo log do app */
         char line[96];
         int n = snprintf(line, sizeof(line), "updater: instalação da atualização -> 0x%08X\r\n", r);
-        sceIoMkdir("ux0:data/WolffsStore/logs", 0777);
-        SceUID fd = sceIoOpen("ux0:data/WolffsStore/logs/wolffsstore.log", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
+        sceIoMkdir("ux0:data/WonkasInc/logs", 0777);
+        SceUID fd = sceIoOpen("ux0:data/WonkasInc/logs/wonkasinc.log", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
         if (fd >= 0) {
             sceIoWrite(fd, line, n);
             sceIoClose(fd);
@@ -294,10 +181,6 @@ int main(void) {
         sceKernelDelayThread(3500 * 1000);
         sceKernelExitProcess(1);
     }
-    /* Migrate ONLY the positively identified old WOLF00001 installation
-     * after WFFS00042 has been promoted. The helper is separate so the
-     * Store never uninstalls the legacy app from its own first session. */
-    migrate_legacy_store_after_install();
 
     /* Keep this reusable updater installed, instead of asking Store to
      * delete it during its foreground session. The next upgrade overwrites
@@ -311,7 +194,7 @@ int main(void) {
         char line[112];
         int n = snprintf(line, sizeof(line),
                          "updater: handing off to Store with shell URI\r\n");
-        SceUID fd = sceIoOpen("ux0:data/WolffsStore/logs/wolffsstore.log",
+        SceUID fd = sceIoOpen("ux0:data/WonkasInc/logs/wonkasinc.log",
                             SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
         if (fd >= 0) { sceIoWrite(fd, line, n); sceIoClose(fd); }
     }
@@ -320,7 +203,7 @@ int main(void) {
         char line[120];
         int n = snprintf(line, sizeof(line),
                          "updater: direct Store launch returned 0x%08X\r\n", launched);
-        SceUID fd = sceIoOpen("ux0:data/WolffsStore/logs/wolffsstore.log",
+        SceUID fd = sceIoOpen("ux0:data/WonkasInc/logs/wonkasinc.log",
                              SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0777);
         if (fd >= 0) { sceIoWrite(fd, line, n); sceIoClose(fd); }
     }

@@ -1,6 +1,6 @@
 #ifndef WS_BETA_H
 #define WS_BETA_H
-#define BETA_API "https://wolffs-store-beta.gabrielfwchaves.workers.dev"
+#define BETA_API "https://unused.invalid"
 #define BETA_MAX_ASSETS 12
 #define BETA_MAX_ATTACHMENTS 12
 #define BETA_ATTACHMENT_LIMIT 2097152

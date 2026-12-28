@@ -232,7 +232,7 @@ int store_parse(const char *text, Post *out, int max, AppRelease *app) {
         memset(x,0,sizeof(*x));
         x->type=DL_FILE;
         x->name="R2 Private Download (Test)";
-        x->url="https://downloads.wolffsroom.store/v1/download/re4gc.zip";
+        x->url="https://unused.invalid/v1/download/re4gc.zip";
         x->version="R2 Beta";
         x->file="re4gc-r2-test.zip";
         x->instr="Private R2 test. Saves ZIP to ux0:Downloads only; does not modify installed game data.";
@@ -245,7 +245,7 @@ int store_parse(const char *text, Post *out, int max, AppRelease *app) {
 }
 
 void store_cache_path(const char *rel, char *out, int n) {
-    /* "store/pizza/capa-1a2b3c4d.png" -> ux0:data/WolffsStore/cache/pizza/capa-1a2b3c4d.png */
+    /* "store/pizza/capa-1a2b3c4d.png" -> ux0:data/WonkasInc/cache/pizza/capa-1a2b3c4d.png */
     const char *r = rel;
     if (!strncmp(r, "store/", 6)) r += 6;
     snprintf(out, n, WS_CACHE "/%s", r);

@@ -2,7 +2,7 @@
  * Instalação de VPKs e extração de zips.
  * O fluxo de instalação (head.bin + promoter) é adaptado do installer.c do VitaSeed,
  * que por sua vez vem do package_installer.c do VitaShell (Copyright (C) 2015-2018,
- * TheFloW, GPLv3). Por isso o Wolff's Store também é distribuído sob a GPLv3.
+ * TheFloW, GPLv3). Por isso o WonkasInc também é distribuído sob a GPLv3.
  */
 #include "install.h"
 #include "fsutil.h"
@@ -110,7 +110,7 @@ static int extract_zip_libzip(const char *path, const char *dst,
         zip_error_fini(&ze);
         return -1;
     }
-    const char *pass = (password && *password) ? password : "wolffsroom";
+    const char *pass = (password && *password) ? password : "wonkasinc";
     if (zip_set_default_password(za, pass) < 0) {
         snprintf(ierr, sizeof(ierr), "ZIP: senha nao aceita pelo leitor: %.110s", zip_strerror(za));
         zip_discard(za);
@@ -202,9 +202,9 @@ static int extract_zip_libzip(const char *path, const char *dst,
 
 int inst_extract_password(const char *zip, const char *dst, const char **strip, int nstrip,
                           const char *password, NetProgress *pr) {
-    /* Every protected translation distributed by Wolff's Room uses this
+    /* Every protected translation distributed by WonkasInc uses this
      * passphrase. Do not depend on a possibly missing catalog field. */
-    const char *pass = (password && *password) ? password : "wolffsroom";
+    const char *pass = (password && *password) ? password : "wonkasinc";
     unsigned char sig[4] = {0};
     SceUID magic_fd = sceIoOpen(zip, SCE_O_RDONLY, 0);
     if (magic_fd >= 0) { sceIoRead(magic_fd, sig, sizeof(sig)); sceIoClose(magic_fd); }

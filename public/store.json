@@ -1,0 +1,489 @@
+{
+ "posts": [
+  {
+   "slug": "gulch-knights",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-27",
+   "atualizado_em": "2026-12-28",
+   "destaque": true,
+   "autor": "Wonka15",
+   "pt": {
+    "titulo": "Gulch Knights",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Playable",
+    "resumo": "A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend.",
+    "chamada": "A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend.",
+    "sobre": "Red knights against blue knights in a canyon. Play against bots or with a friend online, drive and fly, and build your own maps in Forge. All art, maps and sounds are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "It needs the kubridge plugin. The help page shows how to add it, step by step."
+     ],
+     [
+      "sec",
+      "What is in it"
+     ],
+     [
+      "item",
+      "Slayer, Capture the Flag, King of the Hill, Free for All and Snipers"
+     ],
+     [
+      "item",
+      "Bots for both teams, and online play with a friend"
+     ],
+     [
+      "item",
+      "Forge: build, save and load your own maps"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Playable"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, or 2 online"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/bloodgulchvita"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Gulch Knights",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Playable",
+    "resumo": "A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend.",
+    "chamada": "A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend.",
+    "sobre": "Red knights against blue knights in a canyon. Play against bots or with a friend online, drive and fly, and build your own maps in Forge. All art, maps and sounds are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "It needs the kubridge plugin. The help page shows how to add it, step by step."
+     ],
+     [
+      "sec",
+      "What is in it"
+     ],
+     [
+      "item",
+      "Slayer, Capture the Flag, King of the Hill, Free for All and Snipers"
+     ],
+     [
+      "item",
+      "Bots for both teams, and online play with a friend"
+     ],
+     [
+      "item",
+      "Forge: build, save and load your own maps"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Playable"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, or 2 online"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/bloodgulchvita"
+     ]
+    ]
+   },
+   "capa": "store/gulch-knights/cover-b1c206c6.png",
+   "capturas": [
+    "store/gulch-knights/shot1-e64edd78.png",
+    "store/gulch-knights/shot2-a6b60778.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Gulch Knights 0.3.1",
+     "url": "https://github.com/Wonka15/bloodgulchvita/raw/downloads/GulchKnights.vpk",
+     "versao": "0.31",
+     "arquivo": "GulchKnights.vpk",
+     "instrucoes": "https://github.com/Wonka15/bloodgulchvita/tree/downloads",
+     "tamanho": 24417236,
+     "precisa_dados": false,
+     "titleids": [
+      "GLCHK0001"
+     ]
+    }
+   ],
+   "progresso": 70,
+   "novidade": "Update"
+  },
+  {
+   "slug": "sonic-cd-vita",
+   "cat": "ports",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-28",
+   "atualizado_em": "",
+   "destaque": false,
+   "autor": "RSDKModding, port by Wonka15",
+   "pt": {
+    "titulo": "Sonic CD for Vita (no OpenGL)",
+    "tag": "Port · Retro Engine · PS Vita",
+    "status": "Waiting for its first test",
+    "resumo": "The Sonic CD (2011) engine on the Vita, drawn through GXM instead of OpenGL. Needs your own Data.rsdk.",
+    "chamada": "The Sonic CD (2011) engine on the Vita, drawn through GXM instead of OpenGL. Needs your own Data.rsdk.",
+    "sobre": "A new build of the open Sonic CD engine that does not use OpenGL, so it does not need libshacccg. It has not been tested on a real Vita yet, so there is no download here for now. You will need Data.rsdk from your own copy of the game.",
+    "blocos": [
+     [
+      "sec",
+      "What you need"
+     ],
+     [
+      "item",
+      "Data.rsdk from your own copy of Sonic CD. It is never included"
+     ],
+     [
+      "sec",
+      "Credits"
+     ],
+     [
+      "para",
+      "Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×tic. Sonic belongs to Sega. This is a free fan project."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Waiting for its first test"
+     ],
+     [
+      "Graphics",
+      "CPU and GXM, no OpenGL"
+     ],
+     [
+      "Goal",
+      "60 frames a second"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Sonic CD for Vita (no OpenGL)",
+    "tag": "Port · Retro Engine · PS Vita",
+    "status": "Waiting for its first test",
+    "resumo": "The Sonic CD (2011) engine on the Vita, drawn through GXM instead of OpenGL. Needs your own Data.rsdk.",
+    "chamada": "The Sonic CD (2011) engine on the Vita, drawn through GXM instead of OpenGL. Needs your own Data.rsdk.",
+    "sobre": "A new build of the open Sonic CD engine that does not use OpenGL, so it does not need libshacccg. It has not been tested on a real Vita yet, so there is no download here for now. You will need Data.rsdk from your own copy of the game.",
+    "blocos": [
+     [
+      "sec",
+      "What you need"
+     ],
+     [
+      "item",
+      "Data.rsdk from your own copy of Sonic CD. It is never included"
+     ],
+     [
+      "sec",
+      "Credits"
+     ],
+     [
+      "para",
+      "Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×tic. Sonic belongs to Sega. This is a free fan project."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Waiting for its first test"
+     ],
+     [
+      "Graphics",
+      "CPU and GXM, no OpenGL"
+     ],
+     [
+      "Goal",
+      "60 frames a second"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/rsdkv3-decompilation/tree/vita-gxm"
+     ]
+    ]
+   },
+   "capa": "store/sonic-cd-vita/cover-df2f269c.png",
+   "capturas": [],
+   "downloads": [],
+   "progresso": 60
+  },
+  {
+   "slug": "big-bang-chess",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-18",
+   "atualizado_em": "2026-12-28",
+   "destaque": false,
+   "autor": "Wonka15",
+   "pt": {
+    "titulo": "Big Bang Chess Revival",
+    "tag": "Game · Browser and Mac",
+    "status": "Playable in a browser",
+    "resumo": "Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.",
+    "chamada": "Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.",
+    "sobre": "A chess game where the Sun and the Moon lead the two armies. When the Sun is ahead he throws sparks and it rains on the Moon. When she leads, shooting stars cross the sky. Three levels of computer opponent.",
+    "blocos": [
+     [
+      "para",
+      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Playable in a browser"
+     ],
+     [
+      "Made with",
+      "Rust and Three.js"
+     ]
+    ],
+    "links": [
+     [
+      "Play",
+      "https://wonka15.github.io/Big-Bang-Chess-Revival/"
+     ],
+     [
+      "GitHub",
+      "https://github.com/Wonka15/Big-Bang-Chess-Revival"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Big Bang Chess Revival",
+    "tag": "Game · Browser and Mac",
+    "status": "Playable in a browser",
+    "resumo": "Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.",
+    "chamada": "Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.",
+    "sobre": "A chess game where the Sun and the Moon lead the two armies. When the Sun is ahead he throws sparks and it rains on the Moon. When she leads, shooting stars cross the sky. Three levels of computer opponent.",
+    "blocos": [
+     [
+      "para",
+      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Playable in a browser"
+     ],
+     [
+      "Made with",
+      "Rust and Three.js"
+     ]
+    ],
+    "links": [
+     [
+      "Play",
+      "https://wonka15.github.io/Big-Bang-Chess-Revival/"
+     ],
+     [
+      "GitHub",
+      "https://github.com/Wonka15/Big-Bang-Chess-Revival"
+     ]
+    ]
+   },
+   "capa": "store/big-bang-chess/cover-4ecf2796.png",
+   "capturas": [
+    "store/big-bang-chess/shot1-e20c2c41.png"
+   ],
+   "downloads": [],
+   "progresso": 80
+  },
+  {
+   "slug": "same-speed",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 1,
+   "data": "2026-12-22",
+   "atualizado_em": "",
+   "destaque": false,
+   "autor": "LexZeon and Wonka15",
+   "pt": {
+    "titulo": "Same Speed",
+    "tag": "Game · Browser",
+    "status": "Playable in a browser",
+    "resumo": "A black and white runner. Your speed never changes. It only looks like it does.",
+    "chamada": "A black and white runner. Your speed never changes. It only looks like it does.",
+    "sobre": "The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.",
+    "blocos": [
+     [
+      "para",
+      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Playable in a browser"
+     ],
+     [
+      "Made with",
+      "JavaScript"
+     ]
+    ],
+    "links": [
+     [
+      "Play",
+      "https://wonka15.github.io/same-speed/"
+     ],
+     [
+      "GitHub",
+      "https://github.com/Wonka15/same-speed"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Same Speed",
+    "tag": "Game · Browser",
+    "status": "Playable in a browser",
+    "resumo": "A black and white runner. Your speed never changes. It only looks like it does.",
+    "chamada": "A black and white runner. Your speed never changes. It only looks like it does.",
+    "sobre": "The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races.",
+    "blocos": [
+     [
+      "para",
+      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Playable in a browser"
+     ],
+     [
+      "Made with",
+      "JavaScript"
+     ]
+    ],
+    "links": [
+     [
+      "Play",
+      "https://wonka15.github.io/same-speed/"
+     ],
+     [
+      "GitHub",
+      "https://github.com/Wonka15/same-speed"
+     ]
+    ]
+   },
+   "capa": "store/same-speed/cover-f0163f0e.png",
+   "capturas": [],
+   "downloads": [],
+   "progresso": 100
+  },
+  {
+   "slug": "welcome",
+   "cat": "journal",
+   "subcategoria": "news",
+   "grupo": 0,
+   "data": "2026-12-28",
+   "atualizado_em": "",
+   "destaque": false,
+   "autor": "Wonka15",
+   "pt": {
+    "titulo": "Welcome to WonkasInc",
+    "tag": "News · WonkasInc",
+    "status": "New store",
+    "resumo": "This is the new home for the ports, games and projects of Wonka15.",
+    "chamada": "This is the new home for the ports, games and projects of Wonka15.",
+    "sobre": "WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.",
+    "blocos": [
+     [
+      "sec",
+      "Thanks"
+     ],
+     [
+      "para",
+      "This store is built on Wolff's Store by WolffsRoom, which is free software (GPLv3)."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "New store"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/WonkasInc"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Welcome to WonkasInc",
+    "tag": "News · WonkasInc",
+    "status": "New store",
+    "resumo": "This is the new home for the ports, games and projects of Wonka15.",
+    "chamada": "This is the new home for the ports, games and projects of Wonka15.",
+    "sobre": "WonkasInc is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.",
+    "blocos": [
+     [
+      "sec",
+      "Thanks"
+     ],
+     [
+      "para",
+      "This store is built on Wolff's Store by WolffsRoom, which is free software (GPLv3)."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "New store"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/WonkasInc"
+     ]
+    ]
+   },
+   "capa": "store/welcome/cover-eaa2f8e7.png",
+   "capturas": [],
+   "downloads": []
+  }
+ ]
+}

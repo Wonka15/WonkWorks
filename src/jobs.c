@@ -146,14 +146,14 @@ static int jobs_add_mode(const Post *p, int dl, const char *title, int confirm_r
     j->nmirrors = d->nmirrors;
     for (int k = 0; k < j->nmirrors; k++)
         snprintf(j->mirrors[k], sizeof(j->mirrors[k]), "%s", d->mirrors[k]);
-    /* All Wolff's Room protected translation archives use one password.
+    /* All WonkasInc protected translation archives use one password.
      * Never rely on the downloaded catalog to provide it correctly. */
     const char *ext = strrchr(d->file, '.');
     int protected_translation = d->type == DL_TRANS || d->type == DL_APP_FILES ||
         (d->type == DL_VPK && ext &&
          (!strcasecmp(ext, ".zip") || !strcasecmp(ext, ".rar")));
     snprintf(j->password, sizeof(j->password), "%s",
-             protected_translation ? "wolffsroom" : (d->password ? d->password : ""));
+             protected_translation ? "wonkasinc" : (d->password ? d->password : ""));
     j->confirm_replace = confirm_replace && (d->type == DL_TRANS || d->type == DL_APP_FILES);
     snprintf(j->file, sizeof(j->file), "%s", d->file[0] ? d->file : d->type==DL_VPK ? "download.vpk" : "download.bin");
     snprintf(j->version, sizeof(j->version), "%s", d->version);
@@ -238,9 +238,9 @@ int jobs_add_self(const AppRelease *app) {
         return -1;
     }
     j->kind = JK_SELF;
-    snprintf(j->name, sizeof(j->name), "Wolff's Store v%s", app->version);
+    snprintf(j->name, sizeof(j->name), "WonkasInc v%s", app->version);
     snprintf(j->url, sizeof(j->url), "%s", app->url);
-    snprintf(j->file, sizeof(j->file), "WolffsStore-update.vpk");
+    snprintf(j->file, sizeof(j->file), "WonkasInc-update.vpk");
     snprintf(j->version, sizeof(j->version), "%s", app->version);
     j->size_hint = j->pr.total = app->size;
     j->dl = -1;
@@ -502,7 +502,7 @@ static void run_nothuman_install(Job*j,int public_download){
   if(j->dl<0||j->dl>2){fail(j,"Invalid game download selection.");return;}
   selected=&p.assets[j->dl==1?1:0];data=&p.assets[1];j->size_hint=selected->size;snprintf(j->version,sizeof(j->version),"%s",p.version);
  }else{
- if(!beta_project(j->slug,&p)){fail(j,"Refresh Wolff's Store beta access.");return;}
+ if(!beta_project(j->slug,&p)){fail(j,"Refresh WonkasInc beta access.");return;}
  for(int i=0;i<p.count;i++){
   const BetaAsset*a=&p.assets[i];snprintf(url,sizeof(url),BETA_API "/v1/download/%s/%s",p.slug,a->id);
   if(!strcmp(url,j->url)&&!strcmp(a->sha256,j->background_sha256)&&a->size==j->size_hint)selected=a;
@@ -671,7 +671,7 @@ static void run(Job *j) {
         fs_rm_rf(stage);
         sceIoRemove(path);
         if (r < 0) {
-            fail(j, "Falha na cópia; confira os backups em ux0:data/WolffsStore/backups.");
+            fail(j, "Falha na cópia; confira os backups em ux0:data/WonkasInc/backups.");
             return;
         }
         snprintf(j->msg, sizeof(j->msg), "%s", dst);
@@ -689,7 +689,7 @@ static void run(Job *j) {
             char dst[80], backup[96], stage[112], marker[32];
             snprintf(dst, sizeof(dst), "ux0:rePatch/%s", j->tids[i]);
             snprintf(backup, sizeof(backup), "%s_bkp", dst);
-            snprintf(stage, sizeof(stage), "ux0:rePatch/.WolffsStore-%s.tmp", j->tids[i]);
+            snprintf(stage, sizeof(stage), "ux0:rePatch/.WonkasInc-%s.tmp", j->tids[i]);
             snprintf(marker, sizeof(marker), "@%s/", j->tids[i]);
             const char *strip[1] = {marker};
             if (fs_is_dir(dst) && !j->confirm_replace) {

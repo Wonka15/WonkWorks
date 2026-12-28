@@ -3,12 +3,13 @@
 
 #include "catalog.h"
 
-#define STORE_BASE "https://wolffsroom.store/"
-#define STORE_JSON STORE_BASE "store-v134.json"
-#define STORE_LEGACY_JSON STORE_BASE "store-v115.json"
-#define STORE_CACHE_JSON WS_CACHE "/store-v134.json"
-#define RELEASE_API "https://api.github.com/repos/WolffsRoom/WolffsStore/releases/latest"
-#define RELEASE_ASSET "WolffsStore.vpk"
+/* 🟢 HOW IT WORKS: the store reads its catalog and pictures from the public/ folder of this repository.
+ * tools/store_db.py makes that folder from the database in store/. */
+#define STORE_BASE "https://raw.githubusercontent.com/Wonka15/WonkasInc/main/public/"
+#define STORE_JSON STORE_BASE "store.json"
+#define STORE_CACHE_JSON WS_CACHE "/store.json"
+#define RELEASE_API "https://api.github.com/repos/Wonka15/WonkasInc/releases/latest"
+#define RELEASE_ASSET "WonkasInc.vpk"
 
 enum { SYNC_IDLE, SYNC_RUNNING, SYNC_READY, SYNC_OFFLINE, SYNC_FAIL };
 
