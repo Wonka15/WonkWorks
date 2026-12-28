@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: messages for background downloads. Turned off in WonkWorks. */
 #ifndef WS_BG_MESSAGES_H
 #define WS_BG_MESSAGES_H
 #include <stdint.h>

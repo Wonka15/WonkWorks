@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: part of the original store's private tests. Never built into WonkWorks. */
 /* File-level update transaction. Only validated Media-relative paths are owned. */
 #include "media_install.h"
 #include <openssl/sha.h>

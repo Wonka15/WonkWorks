@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: the list of downloads, and every state a download can be in. */
 #ifndef WS_JOBS_H
 #define WS_JOBS_H
 
@@ -5,8 +6,7 @@
 #include "catalog.h"
 #include "net.h"
 
-/* Fila de downloads/instalações em segundo plano (estilo PKGj): um trabalho por vez,
- * a interface continua livre. */
+/* The list of downloads and installs. One runs at a time in the background, and the screen stays usable. */
 
 enum { J_QUEUED, J_RESOLVE, J_DOWNLOAD, J_EXTRACT, J_INSTALL, J_DONE, J_ERROR, J_CANCELED };
 enum { JK_VPK, JK_TRANS, JK_PLUGIN, JK_FILE, JK_SELF, JK_DATA, JK_APP_FILES, JK_TAI_PLUGIN, JK_BETA_FILE, JK_NH_PUBLIC };
@@ -32,7 +32,7 @@ typedef struct {
     char re4_hash[65];
     int confirm_replace;   /* explicit user approval required to back up an existing rePatch */
     char slug[48];
-    int dl;                 /* índice do download no post */
+    int dl;                 /* which download of the project */
     char tids[8][10];
     int ntids;
     long long size_hint;
@@ -41,7 +41,7 @@ typedef struct {
     volatile int phase;     /* VPK: 0 extraindo, 1 instalando */
     NetProgress pr;
     char msg[192];          /* erro, ou onde ficou o arquivo (Latin-1) */
-    int seen;               /* a interface já avisou do resultado */
+    int seen;               /* the screen has already shown the result */
 } Job;
 
 int jobs_vpk_ready(const Job *job);
@@ -55,14 +55,14 @@ int jobs_add_beta_mode(const char*slug,int asset_index,int background);
 #endif
 int jobs_add_background(const Post *p,int dl,const char *title);
 int jobs_add(const Post *p, int dl_index, const char *title, int confirm_replace); /* id ou -1 */
-int jobs_add_self(const AppRelease *app);                  /* atualização do app */
+int jobs_add_self(const AppRelease *app);                  /* an update of the store itself */
 int jobs_count(void);
 Job *jobs_get(int i);                                      /* 0 = mais antigo */
 Job *jobs_find(const char *slug, int dl_index);            /* trabalho mais recente desse download */
-int jobs_active(void);                                     /* na fila ou rodando */
+int jobs_active(void);                                     /* waiting or running */
 int jobs_toggle_pause(int id);
 void jobs_cancel(int id);
 void jobs_clear_finished(void);
-unsigned jobs_version(void);                               /* muda quando algum estado muda */
+unsigned jobs_version(void);                               /* changes whenever any state changes */
 
 #endif

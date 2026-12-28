@@ -1,5 +1,6 @@
-/* Rede: libcurl + OpenSSL sobre o SceNet, como no VitaSeed (src/http.c), que
- * explica por que o sceSsl nativo não serve para o GitHub. */
+/* 🟢 HOW IT WORKS: the internet: gets text, downloads files, continues broken downloads and checks certificates. */
+/* 🔴 DEBUG: Curl's own error text goes to the log. A wrong clock on the Vita makes every secure connection fail. */
+/* libcurl + OpenSSL, like VitaSeed (src/http.c). The Vita's own secure connection is too old for GitHub. */
 #include "net.h"
 #ifdef WS_BETA_TEST
 #include "beta.h"
@@ -125,7 +126,7 @@ char *net_fetch_timeout(const char *url, int *size, long seconds) {
     return m.buf;
 }
 
-/* Resolve o botão do MediaFire sem depender de links temporários. */
+/* Finds the file behind a MediaFire page. */
 int net_resolve_mediafire(const char *page_url, char *out, size_t cap) {
     int size = 0;
     /* The public MediaFire HTML can stall indefinitely on Vita TLS/CDN.
@@ -282,9 +283,9 @@ int net_json_verified(const char *url, const char *post_json, char *reply, int r
 }
 
 
-/* ------------------------------------------------------------------ download para arquivo */
+/* ------------------------------------------------------------------ downloading to a file */
 
-#define WBUF (512 * 1024) /* junta os pedaços antes de gravar no cartão */
+#define WBUF (512 * 1024) /* collects small pieces before writing them to the memory card */
 
 typedef struct {
     SceUID fd;

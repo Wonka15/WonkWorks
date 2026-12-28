@@ -1,3 +1,6 @@
+/* 🟢 HOW IT WORKS: every sound in the store, made with math while it plays, plus the music loops from data/music. */
+/* 🟣 BEGINNER TIP: the lists of numbers near the top are the sound effects: frequency, start, length, wave,
+ * loudness. */
 #include "audio.h"
 
 #include <psp2/audioout.h>
@@ -12,39 +15,37 @@
 #define RATE 48000
 #define GRAIN 1024
 #define VOICES 48
-#define ECHO_LEN (RATE * 11 / 100) /* 0,11 s, como o delay do site */
+#define ECHO_LEN (RATE * 11 / 100) /* 0.11 s */
 
 enum { W_P12, W_P25, W_P50, W_TRI, W_NOISE };
 
 typedef struct {
-    volatile int state; /* 0 livre, 1 pronto para tocar, 2 tocando */
+    volatile int state; /* 0 free, 1 ready to play, 2 playing */
     float f0, f1, vol;
-    int wait, len, t;   /* em amostras */
+    int wait, len, t;   /* in samples */
     int wave;
     float phase;
     unsigned rng;
 } Voice;
 
-/* [freqInicial, freqFinal, início(s), duração(s), onda, volume] */
+/* [start frequency, end frequency, start (s), length (s), wave, volume] */
 typedef struct { float f0, f1, st, dur; int wave; float vol; } Note;
 
 static Voice voices[VOICES];
 static volatile int enabled = 1;
 static volatile int music_on = 1;
-/* Música só pode ser ouvida depois da primeira apresentação da tela inicial. */
+/* Music stays silent until the home screen has been shown for the first time. */
 static volatile int music_screen_ready = 0;
 
-/* ------------------------------------------------------------------ música de fundo
- * Misteriosa, em lá menor, 72 BPM, 16 compassos (~53 s): Am F Dm E | Am Bb Dm E, duas vezes.
- * Baixo em triângulo bem grave, arpejo lento e abafado (pulso 12,5%) e melodia esparsa em
- * triângulo com o sol# (sensível) e o si bemol (napolitano) para dar o clima sombrio. Na segunda
- * volta a melodia some nos 4 primeiros compassos. O E do fim puxa de volta para o Am do começo e
- * o sequenciador é contínuo (posição em amostras), então o loop não tem emenda. */
+/* ------------------------------------------------------------------
+ * background music made by the app itself. A minor, 72 beats a minute, 16 bars (about 53 s): Am F Dm E, Am Bb Dm E,
+ * twice. A deep triangle bass, a slow soft arpeggio and a few melody notes. The melody rests at the start of the
+ * second round. The position is counted in samples, so the loop has no gap. */
 #define M_STEP (RATE * 60 / 72 / 4)   /* semicolcheia */
 #define M_STEPS (16 * 16)
 #define M_VOICES 12
 static Voice mvoices[M_VOICES];
-static unsigned mpos;                 /* amostra dentro do loop */
+static unsigned mpos;                 /* sample inside the loop */
 
 typedef struct { short step; signed char note, len, wave; float vol; } MEv;
 static MEv mev[400];
@@ -61,7 +62,7 @@ static void music_build(void) {
     static const int bass[8] = {33, 29, 38, 40, 33, 34, 38, 40};
     static const int chord[8][3] = {{57, 60, 64}, {53, 57, 60}, {50, 53, 57}, {52, 56, 59},
                                     {57, 60, 64}, {53, 58, 62}, {50, 53, 57}, {52, 56, 59}};
-    /* melodia: {compasso, passo, nota, duração} */
+    /* melody: {bar, step, note, length} */
     static const int mel[][4] = {
         {0, 0, 72, 6}, {0, 6, 71, 2}, {0, 8, 69, 8},
         {1, 0, 69, 4}, {1, 4, 72, 4}, {1, 8, 77, 8},
@@ -78,12 +79,12 @@ static void music_build(void) {
         for (int b = 0; b < 8; b++) {
             int base = (rep * 8 + b) * 16;
             mev_add(base, bass[b], 15, W_TRI, .70f);          /* nota longa, o compasso todo */
-            mev_add(base + 12, bass[b] + 12, 3, W_TRI, .22f);  /* eco da oitava no fim do compasso */
+            mev_add(base + 12, bass[b] + 12, 3, W_TRI, .22f);  /* the octave again at the end of the bar */
             for (int s = 0; s < 8; s++) mev_add(base + s * 2, chord[b][arp[s]], 2, W_P12, .07f);
         }
     for (int rep = 0; rep < 2; rep++)
         for (unsigned i = 0; i < sizeof(mel) / sizeof(mel[0]); i++) {
-            if (rep == 1 && mel[i][0] < 4) continue; /* respiro na segunda volta */
+            if (rep == 1 && mel[i][0] < 4) continue; /* a rest in the second round */
             mev_add((rep * 8 + mel[i][0]) * 16 + mel[i][1], mel[i][2], mel[i][3], W_TRI, .42f);
         }
 }
@@ -97,7 +98,7 @@ static void music_step(int step) {
             v->f0 = v->f1 = mtof(mev[e].note);
             v->vol = mev[e].vol;
             v->wait = 0;
-            v->len = mev[e].len * M_STEP - M_STEP / 4; /* solta antes da próxima nota */
+            v->len = mev[e].len * M_STEP - M_STEP / 4; /* let go before the next note */
             v->t = 0;
             v->wave = mev[e].wave;
             v->phase = 0;
@@ -314,7 +315,7 @@ static float osc(Voice *v) {
     }
     v->phase += f / RATE;
     if (v->phase >= 1.f) v->phase -= floorf(v->phase);
-    /* envelope: ataque de 4 ms, sustenta até 60%, solta até o fim */
+    /* loudness: rises in 4 ms, holds until 60%, then fades out */
     float a = (float)v->t / RATE, d = (float)v->len / RATE, g;
     if (a < .004f) g = a / .004f;
     else if (a < d * .6f) g = 1.f;
@@ -363,7 +364,7 @@ static int audio_thread(SceSize args, void *argp) {
             }
             float dry = mix * .16f;                  /* ganho geral */
             float wet = echo[echo_pos];
-            echo[echo_pos] = dry + wet * .28f;       /* realimentação do eco */
+            echo[echo_pos] = dry + wet * .28f;       /* feeds the echo back */
             echo_pos = (echo_pos + 1) % ECHO_LEN;
             float s = dry + wet * .35f;
             if (s > 1.f) s = 1.f;
@@ -377,7 +378,7 @@ static int audio_thread(SceSize args, void *argp) {
 }
 
 void audio_set_music(int on) {
-    if (on && !music_on) mpos = 0; /* volta do começo da música */
+    if (on && !music_on) mpos = 0; /* back to the start of the song */
     if (!on)
         for (int k = 0; k < M_VOICES; k++) mvoices[k].state = 0;
     music_on = on;
@@ -385,8 +386,8 @@ void audio_set_music(int on) {
 }
 int audio_music(void) { return music_on; }
 
-/* Chamar somente após vita2d_swap_buffers() apresentar a tela inicial.
- * A configuração de música permanece intacta; o sequenciador parte do início. */
+/* Call this only after vita2d_swap_buffers() has shown the home screen. The music setting stays as it was. The
+ * song starts from the beginning. */
 void audio_start_music_after_first_frame(void) {
     if (music_screen_ready) return;
     mpos = 0;
@@ -471,7 +472,7 @@ void sfx(const char *k) {
     else if (!strcmp(k, "on")) {
         static const Note s[] = {N(C5, C5, 0, .06f, W_P25, 1), N(E5, E5, .06f, .06f, W_P25, 1), N(G5, G5, .12f, .06f, W_P25, 1),
                                  N(C6, G6, .18f, .14f, W_P25, 1), N(131, 131, 0, .3f, W_TRI, 1.6f)};
-        play(s, 5, 1); /* toca mesmo com o som acabando de ligar */
+        play(s, 5, 1); /* also plays when sound was only just turned on */
     } else if (!strcmp(k, "boot")) PLAY(N(262, 262, 0, .06f, W_TRI, 1.6f), N(0, 0, 0, .03f, W_NOISE, .35f));
     else if (!strcmp(k, "off")) PLAY(N(1047, 131, 0, .24f, W_P50, .8f), N(0, 0, .02f, .14f, W_NOISE, .3f));
     else if (!strcmp(k, "tvon")) PLAY(N(0, 0, 0, .28f, W_NOISE, .6f), N(60, 1200, 0, .36f, W_P50, .8f), N(55, 55, 0, .45f, W_TRI, 1.5f));
@@ -480,14 +481,14 @@ void sfx(const char *k) {
         float f = r[rand() % 3];
         Note n = {f, f, 0, .028f, W_P12, .6f};
         play(&n, 1, 0);
-    } else if (!strcmp(k, "home")) /* volta ao início: chiado de TV, varredura e arpejo subindo */
+    } else if (!strcmp(k, "home")) /* back to the start: TV hiss, a sweep and rising notes */
         PLAY(N(0, 0, 0, .12f, W_NOISE, .45f), N(80, 900, 0, .16f, W_P50, .6f), N(98, 98, 0, .2f, W_TRI, 1.3f),
              N(G5, G5, .16f, .05f, W_P25, .9f), N(C6, C6, .21f, .05f, W_P25, .9f), N(E6, E6, .26f, .05f, W_P25, .9f),
              N(G6, G6, .31f, .14f, W_P25, .9f), N(131, 262, .16f, .3f, W_TRI, 1.3f));
     else if (!strcmp(k, "ready")) PLAY(N(E5, E5, 0, .08f, W_P25, 1), N(G5, G5, .08f, .08f, W_P25, 1), N(C6, C6, .16f, .08f, W_P25, 1),
                                          N(E6, E6, .24f, .22f, W_P25, 1), N(165, 165, 0, .18f, W_TRI, 1.5f),
                                          N(131, 131, .24f, .3f, W_TRI, 1.5f), N(0, 0, .24f, .05f, W_NOISE, .4f));
-    else if (!strcmp(k, "bark")) /* latido: dois "wuf" (ruído curto + pulso caindo de tom + grave) */
+    else if (!strcmp(k, "bark")) /* bark: two short "woofs" (noise, a falling tone and a deep one) */
         PLAY(N(0, 0, 0, .05f, W_NOISE, .9f), N(620, 230, 0, .13f, W_P50, 1.1f), N(180, 110, 0, .14f, W_TRI, 1.6f),
              N(0, 0, .2f, .05f, W_NOISE, .8f), N(560, 200, .2f, .16f, W_P50, 1), N(165, 100, .2f, .17f, W_TRI, 1.6f));
     else PLAY(N(988, 988, 0, .05f, W_P25, 1), N(1319, 1319, .05f, .12f, W_P25, 1));

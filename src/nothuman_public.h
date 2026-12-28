@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: an installer for one game in the original store. Never built into WonkWorks. */
 #ifndef WS_NOTHUMAN_PUBLIC_H
 #define WS_NOTHUMAN_PUBLIC_H
 #include "beta.h"

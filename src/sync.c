@@ -1,3 +1,5 @@
+/* 🟢 HOW IT WORKS: gets the newest catalog and pictures in the background, and looks for a new version of the
+ * store. */
 #include "sync.h"
 #include "fsutil.h"
 #include "net.h"
@@ -19,9 +21,7 @@ static AppRelease staged_app;
 static AppRelease latest_release;
 static double latest_release_at = -1000;
 
-/* A partir da v0.42, a release do próprio repositório é a fonte primária da
- * atualização. O campo app do store.json continua como fallback para levar a
- * v0.41 até esta versão. */
+/* The newest release of this repository is where updates come from. store.json's "app" is only a fallback. */
 static void fetch_latest_release(AppRelease *app) {
     double now = sceKernelGetProcessTimeWide() / 1000000.0;
     if (latest_release.url[0] && now - latest_release_at < 300) {
@@ -77,7 +77,7 @@ int store_load_cache(Post *dst, int max, AppRelease *app) {
     return n;
 }
 
-/* baixa a imagem se ainda não estiver no cache (o nome tem o hash, então nunca fica velha) */
+/* Downloads a picture if it isn't on the card yet. Its name holds a fingerprint, so it is never an old one. */
 static int fetch_image(const char *rel) {
     if (!rel || !rel[0]) return 0;
     char path[256];

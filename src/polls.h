@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: polls in the journal. Not used by WonkWorks. */
 #ifndef WS_POLLS_H
 #define WS_POLLS_H
 #define MAX_POLL_CHOICES 8

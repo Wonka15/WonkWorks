@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: a safety check for background downloads. Turned off in WonkWorks. */
 #ifndef WS_LOADER_GUARD_H
 #define WS_LOADER_GUARD_H
 #include <stdint.h>

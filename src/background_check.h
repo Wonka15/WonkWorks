@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: a test download from the original store. WonkWorks doesn't use it. */
 #ifndef WS_BACKGROUND_CHECK_H
 #define WS_BACKGROUND_CHECK_H
 #include "catalog.h"

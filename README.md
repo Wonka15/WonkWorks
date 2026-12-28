@@ -2,7 +2,7 @@
 
 <p align="center"><b>My games, ports and projects for the PS Vita, in one store.</b><br>Free, open source, and made by <a href="https://github.com/Wonka15">Wonka15</a>.</p>
 
-<p align="center"><a href="https://wonka15.github.io/WonkWorks/">Website</a> · <a href="#get-it-on-your-vita">Install</a> · <a href="docs/GUIDE.md">How it works</a> · <a href="#credits">Credits</a></p>
+<p align="center"><a href="https://wonka15.github.io/WonkWorks/">Website</a> · <a href="#get-it-on-your-vita">Install</a> · <a href="docs/EDIT-BY-HAND.md">Edit it</a> · <a href="docs/GUIDE.md">How it works</a> · <a href="#credits">Credits</a></p>
 
 ## What's in the store
 
@@ -23,10 +23,15 @@
 You need a Vita or PS TV that can run homebrew. This is an early version that **has not been confirmed on a real Vita yet**, so
 if something breaks, please [open an issue](../../issues).
 
-## Want to look inside?
+## Want to change something?
 
-The projects live in a small SQL database, the website and the Vita app both read from it, and GitHub builds everything.
-[How WonkWorks works](docs/GUIDE.md) explains it in plain words.
+| | |
+| --- | --- |
+| **[By hand](docs/EDIT-BY-HAND.md)** | What to open for each change, and a ready-made block for a new project. Works from a phone |
+| **[With any AI](docs/ASK-AN-AI.md)** | A text to paste into the free ChatGPT, Claude, Qwen or Gemini, so it knows this project |
+| **[How it works](docs/GUIDE.md)** | The database, the website and the Vita app, in plain words |
+
+The code is labeled: 🟢 how it works, 🟣 safe for a beginner to change, 🔴 where to look when something breaks.
 
 ## Credits
 

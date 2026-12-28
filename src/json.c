@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: reads JSON, the text format of public/store.json. */
 #include "json.h"
 
 #include <stdlib.h>

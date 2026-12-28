@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: an installer for one game in the original store. Never built into WonkWorks. */
 #include "nothuman_public.h"
 #include "json.h"
 #include "net.h"

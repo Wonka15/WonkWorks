@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: the store's colors, and the functions that write text and draw pictures. */
 #ifndef WS_GFX_H
 #define WS_GFX_H
 
@@ -45,7 +46,7 @@ int gfx_init(void);
 /* Titles, in Inter SemiBold: scale 1 is 11 dots high, 2 is 18, 3 is 27 and 4 is 36. */
 int title_width(const char *s, int scale);
 void title_draw(const char *s, float x, float y, int scale, unsigned color);
-/* Escala livre (efeito de TV desligando), a partir do canto (x, y) */
+/* Any size (for the TV turning off effect), from the corner (x, y) */
 void title_draw_f(const char *s, float x, float y, float sx, float sy, unsigned color);
 void title_draw_shadow(const char *s, float x, float y, int scale, unsigned color, unsigned shadow);
 /* Everything else, in Inter Medium 17 */
@@ -54,8 +55,8 @@ int body_width(const char *s);
 void body_draw(const char *s, float x, float y, unsigned color);
 void body_draw_bold(const char *s, float x, float y, unsigned color);
 
-/* Quebra em linhas que cabem em maxw. Devolve o número de linhas;
- * cada linha vai para out[i] (ponteiro para buf). */
+/* Breaks text into lines that fit in maxw. Gives back the number of lines. Each line goes to out[i], which points
+ * into buf. */
 int wrap_body(const char *s, int maxw, char **out, int maxlines, char *buf, int bufsz);
 int wrap_title(const char *s, int scale, int maxw, char **out, int maxlines, char *buf, int bufsz);
 void upper_latin1(char *s);

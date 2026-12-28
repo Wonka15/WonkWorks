@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: loads pictures, writes text, and breaks long text into lines. The glass is in glass.c. */
 #include "gfx.h"
 #include "glass.h"
 
@@ -92,7 +93,7 @@ int gfx_init(void) {
     return t_body ? glass_init() : -1;
 }
 
-/* ------------------------------------------------------------ texto */
+/* ------------------------------------------------------------ text */
 
 static int glyph(unsigned char c) { return c < 32 ? 0 : c - 32; }
 
@@ -188,7 +189,7 @@ static int wrap(const char *s, int maxw, char **out, int maxlines, char *buf, in
             q = e + 1;
         }
         int len = (int)(best - p);
-        /* palavra sozinha maior que a linha: corta por letra */
+        /* one word that is wider than the line: cut it by letter */
         if (len > 0 && len < 512) {
             char tmp[512];
             memcpy(tmp, p, len);
@@ -204,7 +205,7 @@ static int wrap(const char *s, int maxw, char **out, int maxlines, char *buf, in
         p = best;
         while (*p == ' ') p++;
     }
-    /* sobrou texto: reticências na última linha */
+    /* text left over: dots at the end of the last line */
     if (*p && n > 0) {
         char *last = out[n - 1];
         int len = (int)strlen(last);
@@ -217,7 +218,7 @@ static int wrap(const char *s, int maxw, char **out, int maxlines, char *buf, in
         }
         if (last + strlen(tmp) < buf + bufsz) {
             memcpy(last, tmp, strlen(tmp) + 1);
-            /* a linha cresceu: só é seguro porque é a última escrita no buffer */
+            /* the line got longer. That is safe only because it is the last one written to the buffer */
         }
     }
     return n;

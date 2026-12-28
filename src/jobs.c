@@ -1,3 +1,5 @@
+/* 🟢 HOW IT WORKS: the list of downloads. One worker takes the next one, downloads it, checks it and installs it. */
+/* 🔴 DEBUG: A job moves through the J_ states in jobs.h. The log shows each step, so you can see where one stopped. */
 #ifdef WS_BETA_TEST
 #include "beta.h"
 #include "media_install.h"
@@ -21,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static Job jobs[MAX_JOBS]; /* posições fixas: o trabalhador guarda ponteiros para elas */
+static Job jobs[MAX_JOBS]; /* These never move, because the worker thread keeps pointers to them. */
 static int next_id = 1;
 static volatile unsigned version;
 static int background_resume_needed;
@@ -42,7 +44,7 @@ int jobs_count(void) {
     return n;
 }
 
-/* i-ésimo trabalho por ordem de criação */
+/* job number i, in the order they were made */
 Job *jobs_get(int i) {
     int last = 0;
     for (int k = 0; k <= i; k++) {
@@ -98,7 +100,7 @@ void jobs_clear_finished(void) {
     unlock();
 }
 
-/* posição livre; se não houver, reaproveita o concluído mais antigo */
+/* a free place. If there is none, reuse the oldest finished one */
 static Job *slot(void) {
     Job *j = NULL;
     for (int i = 0; i < MAX_JOBS && !j; i++)
@@ -118,7 +120,7 @@ static int jobs_add_mode(const Post *p, int dl, const char *title, int confirm_r
     const Download *d = &p->dls[dl];
     if(background && !ws_bg_supported(d))return -1;
     Job *old = jobs_find(p->slug, dl);
-    if (old && old->state < J_DONE) return old->id; /* já está na fila */
+    if (old && old->state < J_DONE) return old->id; /* already waiting */
     lock();
     Job *j = slot();
     if (!j) {
@@ -283,7 +285,7 @@ static int download(Job *j, const char *dst) {
         char resolved[640];
         snprintf(resolved, sizeof(resolved), "%s", candidate);
         if (strstr(candidate, "mega.nz/file/")) {
-            /* Mega usa chave de criptografia e API própria: não é URL de arquivo direto. */
+            /* Mega uses its own encryption: its links are not direct files. */
             ws_log("download: espelho MEGA não suporta acesso direto no Vita: %s", candidate);
             snprintf(error, sizeof(error), "MEGA requer download manual no navegador.");
             continue;
@@ -338,7 +340,7 @@ static int download(Job *j, const char *dst) {
     return -1;
 }
 
-/* Busca um VPK dentro do ZIP: até 4 níveis, sem instalar arquivos estranhos. */
+/* Looks for a VPK inside a ZIP, up to 4 folders deep, without installing anything else. */
 static int find_nested_vpk(const char *dir, char *out, size_t cap, int depth) {
     if (depth > 4) return 0;
     SceUID d = sceIoDopen(dir);
@@ -365,7 +367,7 @@ static int find_nested_vpk(const char *dir, char *out, size_t cap, int depth) {
     return found;
 }
 
-/* Arquivos de transporte não pertencem à pasta ux0:app do jogo. */
+/* Files that only came along in the package don't belong in the game's ux0:app folder. */
 static int app_skip_aux(const char *name) {
     const char *ext = strrchr(name, '.');
     return !strcasecmp(name, ".DS_Store") ||
@@ -374,8 +376,8 @@ static int app_skip_aux(const char *name) {
                     !strcasecmp(ext, ".md") || !strcasecmp(ext, ".txt")));
 }
 
-/* Pré-valida a pasta PCSF00007 antes de tocar no jogo instalado.
- * Um RAR que só contém um .torrent não é um pacote instalável. */
+/* Checks the PCSF00007 folder before touching the installed game. A RAR that only holds a .torrent can't be
+ * installed. */
 static int app_payload_valid(const char *dir, int depth, int *files) {
     if (depth > 12) return -1;
     SceUID d = sceIoDopen(dir);
@@ -399,7 +401,7 @@ static int app_payload_valid(const char *dir, int depth, int *files) {
     return result;
 }
 
-/* Primeira passagem: identifica conflitos com backups já existentes antes de copiar. */
+/* First pass: find clashes with older backups before copying anything. */
 static int app_preflight(const char *src, const char *dst, const char *bak, int depth) {
     if (depth > 12) return -1;
     SceUID d = sceIoDopen(src);
@@ -426,8 +428,8 @@ static int app_preflight(const char *src, const char *dst, const char *bak, int 
     return result;
 }
 
-/* Mescla arquivos com cópia de segurança dos originais.
- * Cada arquivo novo é gravado antes em .wsnew, nunca truncando o original. */
+/* Adds files and keeps a copy of the originals. Each new file is written as .wsnew first, so the original is never
+ * half overwritten. */
 static int app_apply_files(const char *src, const char *dst, const char *bak,
                            int depth, volatile int *cancel) {
     if (depth > 12) return -1;
@@ -577,7 +579,7 @@ static void run(Job *j) {
                  j->kind == JK_SELF ? "self.vpk" : wrapped ? "wrapped-app.zip" : "app.vpk");
         if (download(j, path) < 0) return;
         if (j->kind == JK_SELF) {
-            /* só prepara; quem instala é o updater, com o app fechado */
+            /* only prepares: the updater installs it when this app is closed */
             set_state(j, J_EXTRACT);
             fs_rm_rf(WS_PKG_SELF);
             fs_mkdir_p(WS_PKG_SELF);
@@ -610,9 +612,9 @@ static void run(Job *j) {
             to_install = inner;
         }
         set_state(j, J_EXTRACT);
-        sceShellUtilLock(SCE_SHELL_UTIL_LOCK_TYPE_PS_BTN); /* não sair no meio da instalação */
+        sceShellUtilLock(SCE_SHELL_UTIL_LOCK_TYPE_PS_BTN); /* don't leave in the middle of an install */
         j->pr.done = 0;
-        int r = inst_install_vpk(to_install, &j->pr, &j->phase); /* promoter nativo do app */
+        int r = inst_install_vpk(to_install, &j->pr, &j->phase); /* the Vita's own installer */
         sceShellUtilUnlock(SCE_SHELL_UTIL_LOCK_TYPE_PS_BTN);
         if (wrapped) fs_rm_rf(stage);
         sceIoRemove(path);
@@ -625,7 +627,7 @@ static void run(Job *j) {
         return;
     }
     case JK_APP_FILES: {
-        /* Arquivos de tradução do jogo base: nunca instala um torrent ou RAR vazio. */
+        /* Translation files for a game: never installs a torrent or an empty RAR. */
         if (j->ntids != 1 || strcmp(j->tids[0], "PCSF00007")) {
             fail(j, "Pacote app_arquivos sem TitleID WipEout válido."); return;
         }
@@ -702,7 +704,7 @@ static void run(Job *j) {
                 fail(j, "Backup _bkp já existe. Renomeie-o no VitaShell antes de substituir.");
                 return;
             }
-            /* Prepara fora da pasta ativa; falha de ZIP/senha não altera o mod instalado. */
+            /* Prepares outside the real folder, so a broken ZIP or password never changes the installed mod. */
             if (fs_exists(stage)) fs_rm_rf(stage);
             fs_mkdir_p(stage);
             j->pr.done = 0;
@@ -743,7 +745,7 @@ static void run(Job *j) {
         set_state(j, J_DONE);
         return;
     }
-    case JK_DATA: { /* dados do jogo: zip extraído em ux0:data/ */
+    case JK_DATA: { /* game data: a zip unpacked into ux0:data/ */
         if (j->re4_mode) {
             if (j->re4_mode != 3 && !check_space(j, j->re4_mode == 1 ? 1.65 : 3.0)) return;
             char err[192] = "";
@@ -961,7 +963,7 @@ static int worker(SceSize args, void *argp) {
     return 0;
 }
 
-/* mantém o Vita acordado enquanto houver download */
+/* keeps the Vita awake while something downloads */
 static int ticker(SceSize args, void *argp) {
     (void)args;
     (void)argp;

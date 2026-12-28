@@ -1,9 +1,8 @@
-/*
- * Instalação de VPKs e extração de zips.
- * O fluxo de instalação (head.bin + promoter) é adaptado do installer.c do VitaSeed,
- * que por sua vez vem do package_installer.c do VitaShell (Copyright (C) 2015-2018,
- * TheFloW, GPLv3). Por isso o WonkWorks também é distribuído sob a GPLv3.
- */
+/* 🟢 HOW IT WORKS: unpacks a VPK and gives it to the Vita to install. */
+/* 🔴 DEBUG: Every error has its own number in the log. 0x80... numbers come from the Vita itself. */
+/* Installs VPKs and unpacks zips. The way it installs (head.bin + promoter) is adapted from installer.c of
+ * VitaSeed, which comes from package_installer.c of VitaShell (Copyright (C) 2015-2018, TheFloW, GPLv3). That is
+ * why WonkWorks is GPLv3 too. */
 #include "install.h"
 #include "fsutil.h"
 #include "vendor/sha1.h"
@@ -363,8 +362,8 @@ int inst_make_head_bin(const char *pkg) {
 /* ------------------------------------------------------------------ promoter */
 
 static int load_paf(void) {
-    /* igual ao VitaShell: o 4º argumento é {tamanho da estrutura, &resultado, -1, -1}.
-     * Antes ia {1, &resultado, 0, 0} e o sistema recusava com 0x805A10FE (erro do sysmodule). */
+    /* Like VitaShell: the fourth value is {size of the struct, &result, -1, -1}. With {1, &result, 0, 0} the
+     * system refuses with 0x805A10FE. */
     static uint32_t argp[] = {0x180000, -1, -1, 1, -1, -1};
     int result = -1;
     uint32_t buf[4];
@@ -393,8 +392,8 @@ int inst_promote(const char *pkg) {
     r = scePromoterUtilityInit();
     ws_log("install: PromoterUtilityInit -> 0x%08X", r);
     if (r >= 0) {
-        /* igual ao VitaShell: com Rif (licença gerada a partir do head.bin). Sem isso o
-         * sistema recusava alguns VPKs (ex.: o Showcase da Godot 4 Vita). */
+        /* Like VitaShell: with Rif (a license made from head.bin). Without it the system refuses some VPKs, such
+         * as Godot 4 ones. */
         r = scePromoterUtilityPromotePkgWithRif(pkg, 1);
         ws_log("install: PromotePkgWithRif(%s) -> 0x%08X", pkg, r);
         scePromoterUtilityExit();

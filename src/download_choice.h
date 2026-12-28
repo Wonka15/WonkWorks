@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: which answer was touched in the "game files or VPK" question. */
 #ifndef WS_DOWNLOAD_CHOICE_H
 #define WS_DOWNLOAD_CHOICE_H
 typedef struct {float x,y,w,h;} WsDownloadChoiceRect;

@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: the list of pictures that still have to be downloaded. */
 #include "image_queue.h"
 #include <string.h>
 

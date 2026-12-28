@@ -1,11 +1,31 @@
+/* 🟢 HOW IT WORKS: the store app itself. It is one long file, in this order. Search for a name to jump there:
+ *
+ *   words on the screen          every fixed word, in English and Portuguese
+ *   what the app remembers       which page is open and what is selected
+ *   the drawing list             how a page is stored
+ *   building blocks              rect, title, para, button...
+ *   what is installed            installed, old or missing
+ *   a project card               the small card with a cover
+ *   top and bottom of a page     logo, icons and footer
+ *   the pages                    home, tabs, project, downloads
+ *   search                       finding projects
+ *   drawing                      icons, bars, opening, page
+ *   moving around                direction pad, back, opening things
+ *   short messages, settings, the sound menu, full screen video
+ *   the opening                  falling logo and the typed question
+ *   pictures                     loading covers
+ *   store: sync, downloads and its own updates
+ *   main                         start, buttons, touch and drawing, 60 times a second
+ *
+ * 🟣 BEGINNER TIP: you rarely need this file. Projects are in store/projects.sql, colors in src/gfx.h and the glass in
+ * src/glass.c. docs/EDIT-BY-HAND.md lists the common changes. */
 #include <psp2/power.h>
 #ifdef WS_UNIFIED_SERVICE
 #include "liveareaplus/vdb_guard.h"
 #endif
 #include "download_choice.h"
-/* WonkWorks - Wonka15's own store for the PS Vita.
- * Based on the store by WolffsRoom (GPLv3): https://github.com/WolffsRoom/WolffsStore
- * Mesmo visual, fontes, animações e sons do site (repo WolffsRoom.github.io). */
+/* WonkWorks - Wonka15's own store for the PS Vita. Based on the store by WolffsRoom (GPLv3):
+ * https://github.com/WolffsRoom/WolffsStore */
 #include <psp2/appmgr.h>
 #include <psp2/common_dialog.h>
 #include <psp2/ctrl.h>
@@ -52,7 +72,10 @@ static void open_beta_key(void);
 #define WS_VERSION "1.3.36"
 #endif
 
-/* ================================================================ textos */
+/* ================================================================ words on the screen */
+/* 🟢 HOW IT WORKS: every fixed word in the app. The names (S_...) and the words below are in the same order.
+ * 🟣 BEGINNER TIP: change the words between "..." freely. English comes first, Portuguese second.
+ * 🔴 DEBUG: never remove or add a line in only one list, or every word after it moves to the wrong place. */
 
 enum {
     S_CAT0, S_CAT1, S_CAT2, S_CAT3,
@@ -159,10 +182,11 @@ static char UI[2][S_COUNT][128];
 static int lang = LANG_EN;
 #define TXT(k) (UI[lang][k])
 
-/* ================================================================ estado */
+/* ================================================================ what the app remembers */
+/* 🟢 HOW IT WORKS: which page is open, what is selected, how far it is scrolled, and the loaded pictures. */
 
 enum { V_HOME, V_CAT, V_POST, V_DLS, V_SEARCH };
-#define BADGE 52 /* botões do topo */
+#define BADGE 52 /* the buttons at the top */
 static int view = V_HOME, view_cat = 0, view_post = -1, from_view = V_HOME, peek = -1;
 /* -1 means All; filters belong to each category and survive post navigation. */
 static int cat_filter[CAT_COUNT] = {-1, -1, -1, -1};
@@ -176,7 +200,7 @@ static double deck_access_t0 = 1e9; /* prevent clicks and D-pad before intro */
 static double deck_moved_t0 = -100;
 static int deck_direction = 0;
 static int dls_from = V_HOME, dls_from_arg = 0;
-static float hint_h = 36; /* barra de dicas (+ faixa de status quando aparece) */
+static float hint_h = 36; /* the button bar at the bottom */
 static int brightness = 100;  /* % (escurece a imagem do app; 40..100) */
 /* Preference only controls whether new jobs may be offered/submitted. Jobs
  * already handed to the resident keep running when this is turned off. */
@@ -220,7 +244,7 @@ static char report_slug[64],report_version[41],report_name[160],report_title[121
 #endif
 static int sync_manual = 0, sync_reported = 1;
 static AppRelease app_rel;
-static int upd_job = -1, upd_skipped = 0; /* atualização do próprio app */
+static int upd_job = -1, upd_skipped = 0; /* an update of the store itself */
 static int update_notes_pending = 0, update_notes_visible = 0;
 static double update_notes_t0 = -100;
 static double letter_hop[16] = {-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100};
@@ -236,7 +260,7 @@ static unsigned startup_sfx_mask = 0;
 #define STARTUP_NOTICE_MIN .85
 
 static double app_clock_t0 = 0; /* monotonic origin for post-sync typewriter */
-static double home_t0 = -100; /* animação de volta ao início */
+static double home_t0 = -100; /* the animation when you come back home */
 static int feat = 0;
 /* Track the latest news post by ID, not just date: two posts may share a day. */
 static char journal_seen_slug[48] = "";
@@ -267,20 +291,22 @@ static int viewer_full_index=-1, viewer_full_failed=-1;
 static int shot_count = 0, viewer = -1;
 static unsigned char cover_loaded[MAX_POSTS], icon_loaded[MAX_POSTS], shot_loaded[16];
 
-/* Linha do tempo da intro, em segundos depois do toque/START */
-#define T_TV    .30   /* TV liga com a capa do projeto atual, grande no centro */
-#define T_MOS   .58   /* depixelização: 8 camadas, uma a cada .13 s */
-#define T_HALO  1.60  /* halo de pixels em volta */
-#define T_MOVE  2.20  /* a capa encaixa no lugar dela na página (.5 s) */
+/* The opening, in seconds after START or a touch. */
+#define T_TV    .30   /* the cover of the big project turns on, large in the middle */
+#define T_MOS   .58   /* it gets sharp: 8 steps, one every .13 s */
+#define T_HALO  1.60  /* the glow around it */
+#define T_MOVE  2.20  /* the cover slides to its place on the page (.5 s) */
 #define T_HEAD  2.50  /* topo com a pata e o logo */
-#define T_INFO  2.80  /* textos do destaque */
-#define T_NAV   3.20  /* categorias, uma a cada .1 s */
-#define T_UI    3.70  /* barra de dicas e botões de idioma/som */
+#define T_INFO  2.80  /* its texts */
+#define T_NAV   3.20  /* the tabs, one every .1 s */
+#define T_UI    3.70  /* the button bar */
 #define T_DONE  4.30
 
 static double clock_s(void) { return sceKernelGetProcessTimeWide() / 1000000.0; }
 
-/* ================================================================ lista de desenho */
+/* ================================================================ the drawing list */
+/* 🟢 HOW IT WORKS: a page is a list of small orders (Op): a box here, a text there. It is made once, when you open
+ * the page, and drawn every frame. Things you can select are kept in a second list (Item). */
 
 enum { OP_RECT, OP_FRAME, OP_TITLE, OP_BODY, OP_TEX, OP_HALO, OP_BAR, OP_STAGE, OP_LOGO, OP_PLAY, OP_TRI,
        OP_BADGE, OP_DLJOB, OP_JOBROW, OP_WARN, OP_HLABEL, OP_ICON, OP_TROPHY, OP_DECK_CARD };
@@ -292,12 +318,12 @@ typedef struct {
     int type, item, scale, bold;
     int image_kind, image_index; /* 1 cover, 2 screenshot, 3 download icon */
     float x, y, w, h;
-    unsigned c, cf;        /* cor normal / com foco */
-    unsigned shadow;       /* sombra do título (0 = nenhuma) */
-    float a, af;           /* halo: opacidade normal / com foco */
+    unsigned c, cf;        /* normal color, and when selected */
+    unsigned shadow;       /* the title's shadow (0 = none) */
+    float a, af;           /* glow: normally, and when selected */
     const char *s;
     vita2d_texture *tex;
-    double pop;            /* início da animação "pop" (<0 = sem) */
+    double pop;            /* when it pops in (<0 = it doesn't) */
 } Op;
 
 typedef struct {
@@ -366,7 +392,9 @@ static int item(float x, float y, float w, float h, int act, int arg, const char
 }
 
 
-/* ---------------------------------------------------------------- peças */
+/* ---------------------------------------------------------------- building blocks */
+/* 🟢 HOW IT WORKS: short names to build pages with: rect, frame, title, body, para, heading, button.
+ * 🟣 BEGINNER TIP: the screen is 960 wide and 544 high. x counts from the left, y from the top. */
 
 static Op *rect(float x, float y, float w, float h, unsigned c) {
     Op *o = op(OP_RECT, x, y, w, h);
@@ -409,7 +437,7 @@ static Op *halo(float x, float y, float w, float h, int big, float a, float af, 
     return o;
 }
 
-/* Texto corrido com quebra de linha; align: 0 esquerda, 1 centro, 2 direita. Devolve a altura. */
+/* Text that breaks into lines. align: 0 left, 1 center, 2 right. Gives back its height. */
 static float para(const char *s, float x, float y, float w, unsigned c, int align, int maxlines, int bold) {
     char *lines[64];
     static char buf[8192];
@@ -430,7 +458,7 @@ static int para_lines(const char *s, float w, int maxlines) {
     return wrap_body(s, (int)w, lines, maxlines > 64 ? 64 : maxlines, buf, sizeof(buf));
 }
 
-/* Título em Press Start 2P com quebra; line = altura da linha. */
+/* A title that breaks into lines. line = the height of one line. */
 static float heading(const char *s, float x, float y, float w, int scale, unsigned c, unsigned shadow, int align, int upper, float line) {
     char *lines[16];
     static char buf[2048];
@@ -453,8 +481,7 @@ static int heading_lines(const char *s, int scale, float w) {
     return wrap_title(up, scale, (int)w, lines, 16, buf, sizeof(buf));
 }
 
-/* Botão do site: borda 4px, Press Start 16px em maiúsculas.
- * filled: fundo branco e texto escuro (botão principal, com sombra 4px). */
+/* A button. filled: white with dark text (the main button). Otherwise clear glass. */
 static int button(const char *label, float x, float y, float w, int filled, int act, int arg, const char *url, double pop) {
     const char *s = keep_upper(label);
     float tw = title_width(s, 2);
@@ -509,12 +536,13 @@ static int deck_arrow(float x, float y, int direction, double pop) {
     return it;
 }
 
-/* ---------------------------------------------------------------- estado dos downloads */
+/* ---------------------------------------------------------------- what is installed */
+/* 🟢 HOW IT WORKS: finds out if a download is installed, old or missing. */
 
 typedef struct {
     int installed, update;
     char inst_ver[24];
-    char tid[16]; /* VPK instalado: TitleID para o botão Abrir */
+    char tid[16]; /* an installed VPK: its TitleID, for the Open button */
 } DlStatus;
 
 /* Identify the active pack on disk, even if installed outside the Store or
@@ -555,8 +583,8 @@ static int re4_texture_installed(int level) {
     return re4_texture_matches(level, ps, ss, ms, hex);
 }
 
-/* Estado de um download: o registro do que o app instalou (installed.txt) + o que existe no cartão.
- * Instalado por fora do app (VPK com o mesmo TitleID) também conta. */
+/* The state of a download: what the app wrote down (installed.txt) plus what is really on the memory card.
+ * Something installed without this app (a VPK with the same TitleID) counts too. */
 static void dl_status(const Post *p, int idx, DlStatus *s) {
     const Download *d = &p->dls[idx];
     RegEntry *r = reg_find(p->slug, idx);
@@ -603,7 +631,7 @@ static void dl_status(const Post *p, int idx, DlStatus *s) {
         s->installed=fs_exists("ur0:tai/DDTouchUI.suprx");
         if(s->installed && r)snprintf(s->inst_ver,sizeof(s->inst_ver),"%s",r->version);
     } else if (d->type == DL_APP_FILES) {
-        /* O jogo base instalado não equivale à tradução aplicada. */
+        /* Having the game is not the same as having its translation. */
         if (r && d->ntids > 0 && fs_is_dir(r->path)) {
             char sfo[96];
             snprintf(sfo, sizeof(sfo), "ux0:app/%s/sce_sys/param.sfo", d->tids[0]);
@@ -620,7 +648,7 @@ static void dl_status(const Post *p, int idx, DlStatus *s) {
     if (s->installed && d->version[0] && s->inst_ver[0]) s->update = version_cmp(s->inst_ver, d->version) < 0;
 }
 
-/* plugin rePatch listado no config do taiHEN */
+/* the rePatch plugin is in taiHEN's config */
 static int repatch_from_config(const char *config) {
     char *text = fs_read(config, NULL);
     if (!text) return 0;
@@ -693,7 +721,9 @@ static void fmt_size(long long b, char *out, int n) {
     else snprintf(out, n, "%lld KB", (b + 1023) / 1024);
 }
 
-/* ---------------------------------------------------------------- card */
+/* ---------------------------------------------------------------- a project card */
+/* 🟢 HOW IT WORKS: the small card with a cover. card_height must add up to the same as card draws.
+ * 🟣 BEGINNER TIP: CARD_W and COVER_H are the size of a card. */
 
 #define CARD_W 288
 #define COVER_W 280
@@ -754,7 +784,7 @@ static float card_height(int pi) {
         snprintf(by, sizeof(by), "by: %s", g_posts[pi].author);
         h += para_lines(by, CARD_W - 56, 2) * BODY_LINE + 12 + 10;
     }
-    h += heading_lines(t->title, 2, CARD_W - 40) * 24 + 10; /* título */
+    h += heading_lines(t->title, 2, CARD_W - 40) * 24 + 10; /* title */
     h += para_lines(t->desc, CARD_W - 40, 6) * BODY_LINE + 10;
     h += BODY_LINE + 16 + 4;                               /* status */
     return h;
@@ -785,7 +815,7 @@ static void card(int pi, float x, float y, float h, double pop) {
         body(chip,x+23,y+13,C_WHITE)->bold=1;
     }
     if (p->ndls) {
-        /* etiqueta no canto da capa: atualização disponível ou o tipo do download */
+        /* the label on the cover: an update, or the kind of download */
         const char *chip = p->dls[0].type == DL_TRANS ? TXT(S_CHIP_TRANS) : (p->dls[0].type == DL_PLUGIN || p->dls[0].type == DL_TAI_PLUGIN) ? "Plugin" : "VPK";
         for (int i = 0; i < p->ndls; i++) {
             DlStatus s;
@@ -800,7 +830,7 @@ static void card(int pi, float x, float y, float h, double pop) {
         Op *t = body(c, x + 22, y + 13, C_WHITE);
         t->bold = 1;
     }
-    if (p->trophies) { /* só o troféu em pixel art no canto da capa (troféus nativos, NoTrpDrm) */
+    if (p->trophies) { /* a trophy in the corner of the cover */
         Op *o = op(OP_TROPHY, x + 4 + COVER_W - 12 - 30, y + 12, 30, 30);
         o->scale = 3;
     }
@@ -846,13 +876,14 @@ static float grid(const int *ids, int n, float y, double pop0, double step) {
     return yy - y - (n ? 36 : 0);
 }
 
-/* ---------------------------------------------------------------- topo e rodapé */
+/* ---------------------------------------------------------------- top and bottom of a page */
+/* 🟣 BEGINNER TIP: LOGO is the name at the top, and LOGO_SC is its size. */
 
 static const char *LOGO = "WonkWorks";
-#define LOGO_SC 3                 /* letras do logo: 24 px (abre espaço para os nomes dos botões do topo) */
-#define LOGO_X 112                /* x da primeira letra */
+#define LOGO_SC 3                 /* size of the logo's letters */
+#define LOGO_X 112                /* x of the first letter */
 
-/* colunas dos botões do topo (ícone com o nome embaixo), calculadas em header() */
+/* the buttons at the top (an icon with its name below). header() works out where they are */
 static float hdr_x[5], hdr_w[5];
 static const int HDR_ACTS[5] = {A_SYNC, A_DLS, A_SOUND, A_SETTINGS, A_SEARCH};
 #define HDR_COL_W 72
@@ -872,7 +903,7 @@ static void hdr_label(int act, char *t, int n) {
 }
 
 static double intro_pop(double k) { return started ? intro_t0 + k : 1e9; }
-/* Na volta ao início os elementos entram de novo, mais rápido que na intro */
+/* Coming back home, things appear faster than in the opening */
 static double home_pop(double k_intro, double k_home) {
     if (started && home_t0 >= intro_t0 + T_DONE) return home_t0 + k_home;
     return intro_pop(k_intro);
@@ -883,8 +914,8 @@ static float header(void) {
     o->pop = intro_pop(T_HEAD);
     o = rect(24, 108, 912, 4, C_LINE);
     o->pop = intro_pop(T_HEAD + .08);
-    /* botões do topo: sincronizar, downloads, áudio (abre Música/Efeitos), configurações, pesquisa.
-     * Cada um é uma coluna com o ícone e o nome centralizado embaixo; as colunas vêm da direita. */
+    /* The buttons at the top: sync, downloads, sound, settings, search. Each is a column with an icon and its name
+     * in the middle. They are placed from right to left. */
     float right = 936;
     for (int i = 4; i >= 0; i--) {
         hdr_w[i] = HDR_COL_W;
@@ -916,16 +947,18 @@ static float footer(float y) {
     int it = item(SCR_W / 2 - w / 2 - 8, y - 8, w + 24, 48, A_TOP, 0, NULL);
     Op *o = title(name, SCR_W / 2 - w / 2, y, 4, C_WHITE, 0);
     o->item = it;
-    o->bold = 2; /* sombra dupla do logo: 4px #3a3a3a e 8px #1a1a1a */
+    o->bold = 2; /* the logo's shadow */
     halo(SCR_W / 2 - w / 2 - 8, y - 8, w + 24, 48, 0, 0, 1, it);
     y += 56;
     y += para(TXT(S_SUBTITLE), 24, y, 912, C_MUTED, 1, 2, 0) + 8;
     y += para(TXT(S_COPY), 24, y, 912, C_MUTED, 1, 2, 0);
     y += 8 + para("WonkWorks v" WS_VERSION, 24, y + 8, 912, C_MUTED, 1, 1, 0);
-    return y + 64; /* espaço para a barra de dicas */
+    return y + 64; /* room for the button bar */
 }
 
-/* ================================================================ telas */
+/* ================================================================ the pages */
+/* 🟢 HOW IT WORKS: each build_ function makes one page: build_home, build_cat (a tab), build_post (a project), and
+ * so on. */
 
 static void layout_begin(void) {
     nops = 0;
@@ -933,7 +966,7 @@ static void layout_begin(void) {
     arena_used = 0;
 }
 
-/* Anima (pop) tudo o que foi criado desde 'first' que ainda não tem animação própria */
+/* Pops in everything made since 'first' that has no animation of its own */
 static void pop_range(int first, double at) {
     for (int i = first; i < nops; i++)
         if (ops[i].pop < 0) ops[i].pop = at;
@@ -946,7 +979,7 @@ static int find_item(int act, int arg) {
 }
 
 static double nav_pop(int i) {
-    /* .wr-cat aparece em 4,7 / 4,8 / 4,9 / 5,0 s depois do start */
+    /* the tabs appear 4.7, 4.8, 4.9 and 5.0 s after start */
     return home_pop(T_NAV + i * 0.1, .42 + i * .06);
 }
 
@@ -971,19 +1004,19 @@ static void build_home(void) {
     Post *p = &g_posts[feat];
     PostText *t = &p->t[lang];
 
-    /* palco: capa do destaque com TV, mosaico e texto digitado */
+    /* the big project: its cover and texts */
     float sx = 40, sw = 448, sh = 252, sy = y;
     op(OP_STAGE, sx, sy, sw, sh);
     int st = item(sx, sy, sw, sh, started ? A_POST : A_START, feat, NULL);
     (void)st;
 
-    /* informações à direita */
+    /* the texts on the right */
     float ix = 528, iw = 408;
     double ip = home_pop(T_INFO, .3);
     char line[512];
     snprintf(line, sizeof(line), "%s \xb7 %s", t->tag, t->status);
     upper_latin1(line);
-    /* a coluna precisa caber na altura do palco (o resto fica longe das categorias) */
+    /* this column has to fit beside the cover */
     int tsc = feature_title_rows(t->title, 3, iw, p->news_kind) <= 2 ? 3 : 2, fl = 5;
     float th, total;
     for (;;) {
@@ -1164,12 +1197,12 @@ static void build_home(void) {
             ops[i].item = it;
             ops[i].pop = nav_pop(c);
         }
-        o = halo(bx, y, bw, 56, 0, .75f, 1, it); /* .wr-sh-s: 75% parado, 100% com foco */
+        o = halo(bx, y, bw, 56, 0, .75f, 1, it); /* glow: only when selected */
         o->pop = nav_pop(c);
     }
     y += 56;
 
-    /* "Últimos em ..." */
+    /* "Latest in ..." */
     if (peek >= 0) {
         y += 48;
         char h[128];
@@ -1195,7 +1228,7 @@ static void build_home(void) {
     page_h = footer(y);
 }
 
-/* Barra de navegação das páginas internas: botão voltar à esquerda e o caminho (migalhas) ao lado. */
+/* The bar on inner pages: a back button, and the way you came beside it. */
 static float page_bar(float y, int act, const char *c1, const char *c2) {
     const char *lbl = keep_upper(TXT(S_BACK));
     float tw = title_width(lbl, 2), w = 20 + 16 + 12 + tw + 20, h = 48;
@@ -1209,7 +1242,7 @@ static float page_bar(float y, int act, const char *c1, const char *c2) {
     title(lbl, 24 + 20 + 16 + 12, y + 16, 2, C_WHITE, 0);
     for (int i = first; i < nops; i++) ops[i].item = it;
     halo(24, y, w, h, 0, 0, 1, it);
-    /* migalhas: Início » categoria » projeto */
+    /* the way you came: Home, tab, project */
     char crumb[256];
     snprintf(crumb, sizeof(crumb), "%s \xbb %s%s%s", TXT(S_HOME), c1, c2 ? " \xbb " : "", c2 ? c2 : "");
     para(crumb, 24 + w + 24, y + 11, 936 - (24 + w + 24), C_MUTED, 0, 1, 0);
@@ -1356,7 +1389,7 @@ static void build_cat(int c) {
     page_h = footer(y);
 }
 
-/* Caixa da coluna lateral (.wr-sh-s com borda #5a5a5a). Desenha o fundo antes do conteúdo. */
+/* A box in the side column. Its background is made before what is in it. */
 static int box_begin(float x, float y, float w) {
     Op *o = rect(x, y, w, 10, C_PANEL);
     (void)o;
@@ -1876,7 +1909,7 @@ static void build_post(int pi) {
     }
 
     pop_range(first_left, view_t0 + .15);
-    /* coluna lateral: cada caixa entra um pouco depois da outra */
+    /* side column: each box appears a little after the one before */
     double box_pop = view_t0 + .25;
     float rx = 616, rw = 320, ry = y, in = 20;
     if (p->ndls) {
@@ -1908,7 +1941,7 @@ static void build_post(int pi) {
             snprintf(meta, sizeof(meta), "%s%s%s%s", d->version[0] ? "v" : "", d->version, d->version[0] && sz[0] ? " \xb7 " : "", sz);
             if (meta[0]) yy += para(meta, rx + in, yy, iw, C_MUTED, 0, 1, 0);
             if (st.installed) {
-                /* Instalado v1.3 · Atualizado  /  Instalado v1.3 · Nova versão: v1.4 */
+                /* Installed v1.3, Up to date  /  Installed v1.3, New version: v1.4 */
                 char iv[128];
                 if (st.inst_ver[0]) snprintf(iv, sizeof(iv), "%s%s", TXT(S_INSTALLED_V), st.inst_ver);
                 else if (texture_level >= 0)
@@ -2074,7 +2107,7 @@ static void build_post(int pi) {
             float kw = body_width(t->info[i].a), full = rw - 2 * in;
             if (kw > 120) kw = 120;
             float vw = full - kw - 16;
-            /* valor com palavra comprida demais para o lado da chave: vai para a linha de baixo */
+            /* a word too long to sit beside its label goes on the line below */
             int fits = 1;
             const char *v = t->info[i].b;
             while (*v) {
@@ -2125,8 +2158,7 @@ static void build_post(int pi) {
         pop_range(bg, box_pop);
         box_pop += .1;
     }
-    /* Downloads (links do site) só quando o post não tem downloads do app, que já fazem o mesmo aqui dentro;
-     * depois a caixa Source e o Clock recomendado, na ordem do site */
+    /* The links box, only when there is nothing to install here. Then the source and the recommended clock. */
     for (int b = 0; b < 2; b++) {
         int n = b ? t->nsrcs : 0; /* manual Downloads was shown above Details */
         if (!n) continue;
@@ -2142,7 +2174,7 @@ static void build_post(int pi) {
         pop_range(bg, box_pop);
         box_pop += .1;
     }
-    if (p->trophies) { /* troféus nativos: abaixo da caixa Source, só o ícone e o texto */
+    if (p->trophies) { /* trophies: an icon and a text below the source box */
         const char *tl = keep_upper(TXT(S_TROPHIES));
         float tw = title_width(tl, 2), bw = 30 + 14 + tw, bx = rx + rw / 2 - bw / 2;
         int f0 = nops;
@@ -2231,7 +2263,7 @@ static void build_dls(void) {
         Job *j = jobs_get(i);
         if (j && j->state >= J_DONE) finished = 1;
     }
-    if (finished) { /* "Limpar concluídos" na linha do título */
+    if (finished) { /* "Clear finished", on the title's line */
         float w = title_width(keep_upper(TXT(S_CLEAR)), 2) + 48;
         button(TXT(S_CLEAR), 936 - w, y - 8, w, 0, A_CLEAR, 0, NULL, -1);
     }
@@ -2281,7 +2313,7 @@ static void build_dls(void) {
         pop_range(first, view_t0 + .08 + (n - 1 - i) * .05);
         y += rh + 20;
     }
-    /* o que já foi instalado pelo app, com o estado de cada um */
+    /* everything this app installed, and its state */
     int shown = 0;
     for (int r = reg_count() - 1; r >= 0; r--) {
         RegEntry *e = reg_get(r);
@@ -2320,7 +2352,7 @@ static void build_dls(void) {
         para(s, tx, y + 50, 642-tx+48, st.update ? C_WHITE : C_MUTED, 0, 1, st.update);
         if (st.update) button(TXT(S_DL_UPDATE), 936 - 24 - 220, y + 24, 220, 1, A_REGUPD, r, NULL, -1);
         else if (st.tid[0]) {
-            static char tids[MAX_REG][16]; /* o botão guarda o ponteiro */
+            static char tids[MAX_REG][16]; /* the button keeps the pointer */
             snprintf(tids[r], sizeof(tids[r]), "%s", st.tid);
             button(TXT(S_OPEN_APP), 936 - 24 - 220, y + 24, 220, 1, A_LAUNCH, -1, tids[r], -1);
         } else button(TXT(S_OPEN_PROJECT), 936 - 24 - 220, y + 24, 220, 0, A_POST, pi, NULL, -1);
@@ -2330,9 +2362,10 @@ static void build_dls(void) {
     page_h = footer(y);
 }
 
-/* ---------------------------------------------------------------- pesquisa */
+/* ---------------------------------------------------------------- search */
+/* 🟢 HOW IT WORKS: finds projects that have every word you typed. */
 
-/* minúsculas e sem acento (Latin-1) para comparar */
+/* small letters without accents, to compare */
 static void fold(const char *in, char *out, int n) {
     static const char *from = "\xe0\xe1\xe2\xe3\xe4\xe7\xe8\xe9\xea\xeb\xec\xed\xee\xef\xf1\xf2\xf3\xf4\xf5\xf6\xf9\xfa\xfb\xfc";
     static const char *to = "aaaaaceeeeiiiinooooouuuu";
@@ -2358,7 +2391,7 @@ static int post_matches(const Post *p, const char *query) {
     fold(hay, hay, sizeof(hay));
     fold(query, q, sizeof(q));
     int any = 0;
-    for (char *s = q; *s;) { /* todas as palavras precisam aparecer */
+    for (char *s = q; *s;) { /* every word has to be found */
         while (*s == ' ') s++;
         int n = 0;
         while (s[n] && s[n] != ' ' && n < 63) n++;
@@ -2382,7 +2415,7 @@ static void build_search(void) {
     y += 56;
     rect(24, y, 912, 4, C_LINE);
     y += 4 + 28;
-    /* campo de busca: abre o teclado do Vita */
+    /* the search box: opens the Vita's keyboard */
     int it = item(24, y, 912, 64, A_SEARCHBOX, 0, NULL);
     int first = nops;
     rect(24, y, 912, 64, C_DARK);
@@ -2417,7 +2450,8 @@ static void rebuild(void) {
     if (focus >= nitems) focus = nitems - 1;
 }
 
-/* ================================================================ desenho */
+/* ================================================================ drawing */
+/* 🟢 HOW IT WORKS: draws the orders from the list. The look of the boxes themselves is in glass.c. */
 
 static void draw_image_placeholder(float x, float y, float w, float h, float alpha) {
     glass_rect(x, y, w, h, col_alpha(C_PANEL, alpha));
@@ -2427,7 +2461,7 @@ static void draw_image_placeholder(float x, float y, float w, float h, float alp
     glass_rect(x + w * .12f, y + h * .40f + bar * 2, w * .42f, bar, shade);
 }
 
-/* wr-pop: translateY(16px) e opacidade 0 -> normal em .32s, 4 passos */
+/* popping in: from 16 dots lower and invisible to its place, in .32 s */
 static int pop_state(double pop, float *dy, float *alpha) {
     *dy = 0;
     *alpha = 1;
@@ -2458,7 +2492,7 @@ static void draw_bar(float x, float y, float w, int pct) {
 }
 
 static void draw_logo(float x, float y) {
-    /* latido: a pata pula em 6 passos (como o wr-bark do site) e aparece o balão */
+    /* bark: the logo hops and a balloon appears */
     double be = now_s - bark_t0;
     float pdy = 0, pdx = 0;
     if (be >= 0 && be < .6) {
@@ -2490,7 +2524,7 @@ static void draw_logo(float x, float y) {
     }
 }
 
-/* Botões do topo: ícones de pixel 8x8 (ampliados 4x), no estilo da pata */
+/* The icons at the top */
 static const char *ICON_SYNC[8] = {"..####..", ".#....##", "#....###", "#.......", "#......#", ".#....#.", "..####..", "........"};
 static const char *ICON_DL[8] = {"...##...", "...##...", "...##...", ".######.", "..####..", "...##...", "#......#", "########"};
 static const char *ICON_SND_ON[8] = {"...#....", "..##..#.", "####...#", "####.#.#", "####.#.#", "####...#", "..##..#.", "...#...."};
@@ -2508,8 +2542,7 @@ static void icon8(const char **ic, float x, float y, int s, unsigned c) {
 }
 
 static void draw_badge(int kind, float x, float y, int f, float al) {
-    /* sem moldura nem halo: só o ícone (com sombra de 4 px, como o texto do site);
-     * com foco ele fica branco e ganha um traço embaixo */
+    /* only the icon, no box. When selected it turns white */
     unsigned W = col_alpha(C_WHITE, al);
     unsigned ic = f ? W : col_alpha(C_MUTED, al);
     float ix = x + (BADGE - 32) / 2, iy = y + (BADGE - 32) / 2 - 4;
@@ -2527,7 +2560,7 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
         const char *l = lang == LANG_EN ? "EN" : "PT";
         title_draw(l, x + (BADGE - title_width(l, 2)) / 2, y + 18, 2, ic);
     } else if (kind == A_SYNC && (sync_state() == SYNC_RUNNING || now_s - sync_done_t < 1.2)) {
-        /* sincronizando: o percentual no lugar do ícone ("Sincron..." fica no nome embaixo) */
+        /* while syncing, the percentage takes the place of the icon */
         char pc[8];
         snprintf(pc, sizeof(pc), "%d%%", sync_state() == SYNC_RUNNING ? (int)(sync_progress() * 100) : 100);
         float tw = title_width(pc, 2);
@@ -2535,7 +2568,7 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
         title_draw(pc, x + (BADGE - tw) / 2, iy + 12, 2, W);
     } else if (kind == A_SYNC) {
         if (sync_state() == SYNC_RUNNING) {
-            /* gira em 4 passos enquanto sincroniza */
+            /* spins while syncing */
             glass_icon(ICO_SYNC + (int)(now_s * 16) % 8, ix, iy, 32, ic);
         } else {
             icon8(ICON_SYNC, ix, iy, 4, ic);
@@ -2549,7 +2582,7 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
                 Job *k = jobs_get(i);
                 if (k && k->state > J_QUEUED && k->state < J_DONE) j = k;
             }
-            /* barrinha do download atual na borda de baixo e a contagem no canto */
+            /* a small bar for the download, and how many there are in the corner */
             if (j && j->pr.total > 0) {
                 float k = (float)j->pr.done / j->pr.total;
                 if (!f) {
@@ -2565,10 +2598,9 @@ static void draw_badge(int kind, float x, float y, int f, float al) {
     }
 }
 
-/* Texto à esquerda dos botões: o nome do botão com foco, ou o estado da sincronização */
+/* The name under a button, or how the sync is going */
 static void draw_header_label(int act, float cx, float y, int f, float al) {
-    /* O nome aparece apenas no botão selecionado; os ícones sem foco ficam
-     * limpos e ocupam menos atenção no topo. */
+    /* Only the selected button shows its name, so the top stays calm. */
     static int was_running;
     if (act == A_SYNC) {
         int running = sync_state() == SYNC_RUNNING;
@@ -2578,11 +2610,11 @@ static void draw_header_label(int act, float cx, float y, int f, float al) {
     if (!f) return;
     char t[48];
     hdr_label(act, t, sizeof(t));
-    /* Press Start 8 px: cabe ao lado do logo e continua nítido no Vita */
+    /* the smallest title size */
     title_draw(t, cx - title_width(t, 1) / 2, y + 6, 1, col_alpha(f || (act == A_SOUND && snd_menu) ? C_WHITE : C_MUTED, al));
 }
 
-/* ---------------------------------------------------------------- intro */
+/* ---------------------------------------------------------------- drawing the opening */
 
 #define KICK_SCALE 4
 #define KICK_LINE 56
@@ -2593,10 +2625,10 @@ static int kicker_layout(char **lines, char *buf, int bufsz) {
 
 static float kicker_top(int n) { return (SCR_H - n * KICK_LINE) / 2.f - 40; }
 
-/* Tempo em que a letra idx aparece (0,3 s + 45 ms por letra, o espaço também conta) */
+/* When letter idx appears (0.3 s + 45 ms for each letter, spaces too) */
 static double kick_char_t(int idx) { return .3 + idx * .045; }
 
-/* Tela preta com a pergunta digitada no centro. crt: 0 normal, >0 progresso da TV desligando. */
+/* The first screen, with the question being typed. crt: 0 normal, >0 how far the TV has turned off. */
 static void draw_title_screen(double tt, float crt) {
     char *lines[6];
     static char buf[512];
@@ -2642,7 +2674,7 @@ static void draw_title_screen(double tt, float crt) {
     }
 done:
     if (crt > 0) {
-        /* linha branca da TV desligando */
+        /* the white line of a TV turning off */
         if (crt > .2f) glass_rect(ccx - 440 * sx, ccy - 2, 880 * sx, 4, col_alpha(C_WHITE, .9f));
         return;
     }
@@ -2650,7 +2682,7 @@ done:
     int vis = fmod(tt, .5) < .25;
     if (vis && caret_x > 0) glass_rect(caret_x + 5, caret_y + 1, 3, 32, C_GOLD);
     if (!typed_all) return;
-    /* convite: aparece depois da digitação e pisca (como o .wr-start do site) */
+    /* "Press start" appears when the typing is done, and blinks */
     double since = tt - kick_char_t(idx);
     if (since < .3) return;
     static char a[96];
@@ -2667,13 +2699,13 @@ done:
     body_draw(b, (SCR_W - body_width(b)) / 2, py + 32, col_alpha(C_MUTED, pa));
 }
 
-/* Capa do projeto atual: liga a TV grande no centro, depixeliza e encaixa no palco da página. */
+/* The big project's cover: turns on in the middle, gets sharp, and slides to its place. */
 static void draw_stage(const Op *o, float oy) {
     float x = o->x, y = o->y - oy, w = o->w, h = o->h;
     vita2d_texture *cov = cover_tex[feat];
     if (!started) return;
     if (!cov) { draw_image_placeholder(x, y, w, h, 1); return; }
-    /* duas linhas do tempo: a intro completa e a volta para o início (mais curta, sem deslizar) */
+    /* two versions: the whole opening, and a shorter one for coming back home */
     double t = now_s - intro_t0, t_tv = T_TV, tv_step = .075, t_mos = T_MOS, mos_step = .13, t_halo = T_HALO, halo_d = .48;
     int mos_first = 0, intro = t < T_DONE, done;
     if (intro) {
@@ -2691,14 +2723,14 @@ static void draw_stage(const Op *o, float oy) {
     }
     if (t < t_tv) return;
 
-    /* retângulo: grande no centro, depois desliza para o lugar em 8 passos (só na intro) */
+    /* its box: large in the middle first, then it slides to its place (only in the opening) */
     float bw = 720, bh = 405, bx = (SCR_W - bw) / 2, by = (SCR_H - bh) / 2;
     float k = (done || !intro) ? 1 : t < T_MOVE ? 0 : (int)((t - T_MOVE) / (.5 / 8) + 1) / 8.f;
     if (k > 1) k = 1;
     float ease = k * k * (3 - 2 * k);
     float rx = bx + (x - bx) * ease, ry = by + (y - by) * ease, rw = bw + (w - bw) * ease, rh = bh + (h - bh) * ease;
 
-    /* TV ligando: linha horizontal cresce, depois abre na vertical, com brilho */
+    /* turning on: a line grows wide, then tall, and shines */
     float p = done ? 1 : (int)((t - t_tv) / tv_step + 1) / 8.f;
     if (p > 1) p = 1;
     float cw, ch, br;
@@ -2745,7 +2777,8 @@ static void draw_stage(const Op *o, float oy) {
     vita2d_disable_clipping();
 }
 
-/* ---------------------------------------------------------------- página */
+/* ---------------------------------------------------------------- drawing a page */
+/* 🟢 HOW IT WORKS: draw_page goes through the list and draws what is on the screen. */
 
 static Job *job_by_id(int id) {
     for (int i = 0; i < jobs_count(); i++) {
@@ -2762,16 +2795,16 @@ static float job_frac(const Job *j) {
     return k < 0 ? 0 : k > 1 ? 1 : k;
 }
 
-/* barra em blocos de 8 px a cada 12 px, como a .wr-pb do site */
+/* a progress bar */
 static void seg_bar(float x, float y, float w, float h, float k, unsigned on, unsigned off) {
     (void)off;
     glass_bar(x, y, w, h, k, on);
 }
 
-/* ícone de aviso em pixels (triângulo com "!") */
+/* warning icon */
 static void draw_warn(float x, float y, float al) { glass_icon(ICO_WARN, x - 2, y - 2, 26, col_alpha(C_GOLD, al)); }
 
-/* por cima do botão de download: progresso do trabalho desse download */
+/* on top of the download button: how far this download is */
 static void draw_dljob(const Op *o, float x, float y, float al) {
     Job *j = jobs_find(o->s, o->scale);
     if (!j || j->state >= J_DONE) return;
@@ -2785,7 +2818,7 @@ static void draw_dljob(const Op *o, float x, float y, float al) {
                j->state == J_QUEUED || j->state == J_RESOLVE ||
                (j->state == J_DOWNLOAD && j->pr.done <= 0);
     if (busy && (j->state != J_EXTRACT || j->phase)) {
-        /* instalando/na fila: listras andando */
+        /* waiting or installing: a light slides back and forth */
         float room = w - 48 - 60, at = room * (.5f - .5f * cosf((float)now_s * 2.4f));
         glass_rect(x + 24 + at, y + h - 11, 60, 3, col_alpha(C_GOLD, al));
     } else {
@@ -2800,7 +2833,7 @@ static void draw_dljob(const Op *o, float x, float y, float al) {
     title_draw(t, x + (w - title_width(t, 2)) / 2, y + 12, 2, col_alpha(C_WHITE, al));
 }
 
-/* linha da tela de downloads: estado, barra, velocidade, mensagem */
+/* one line of the downloads page: state, bar, speed, message */
 static void draw_jobrow(const Op *o, float x, float y, float al) {
     Job *j = job_by_id(o->scale);
     if (!j) return;
@@ -2959,7 +2992,7 @@ static void draw_page(void) {
             float a = f ? o->af : 0; /* only the selected thing glows: panes have their own rim and shadow */
             float d = 0;
             if (f && now_s - focus_t0 < .12) {
-                /* o halo "abre" ao receber o foco, em 3 passos */
+                /* the glow opens up when something is selected */
                 int st = (int)((now_s - focus_t0) / .04) + 1;
                 d = 8 * (1 - st / 3.f);
                 if (o->a <= 0) a *= st / 3.f;
@@ -2994,7 +3027,8 @@ static void draw_page(void) {
     }
 }
 
-/* ---------------------------------------------------------------- dicas */
+/* ---------------------------------------------------------------- the button bar */
+/* 🟢 HOW IT WORKS: the bar at the bottom that shows which button does what. */
 
 static void btn_icon(int kind, float x, float y) {
     /* cross, circle, triangle, square and direction pad */
@@ -3052,7 +3086,7 @@ static float draw_hints_row(void) {
     return x;
 }
 
-/* barra de rolagem em pixels, na borda direita */
+/* the scroll bar on the right */
 static double scroll_t = -10;
 static void draw_scrollbar(float alpha) {
     float viewh = SCR_H - hint_h;
@@ -3102,7 +3136,8 @@ static void draw_viewer(void) {
     title_draw(n, SCR_W - 24 - title_width(n, 2), SCR_H - 28, 2, C_WHITE);
 }
 
-/* ================================================================ navegação */
+/* ================================================================ moving around */
+/* 🟢 HOW IT WORKS: opening pages, going back, and moving from one thing to the next with the direction pad. */
 
 static void settings_save(void) {
     sceIoMkdir(WS_DATA, 0777);
@@ -3192,7 +3227,7 @@ static void go(int v, int arg) {
     focus = -1;
     cam = cam_target = 0;
     rebuild();
-    if (!anim_home) wipe(); /* no início a própria capa faz a transição */
+    if (!anim_home) wipe(); /* on the home screen the cover itself is the transition */
     /* foco inicial */
     if (v == V_POST) focus = find_item(A_BACK, 0);
     else if (v == V_SEARCH) focus = find_item(A_SEARCHBOX, 0);
@@ -3207,11 +3242,11 @@ static void go(int v, int arg) {
         if (focus < 0) focus = find_item(A_HOME, 0);
     } else {
         focus = find_item(A_POST, feat);
-        /* o palco também é A_POST; prefira o botão "Ver detalhes" */
+        /* the cover opens the project too, but the "See details" button is the better one to select */
         for (int i = 0; i < nitems; i++)
             if (items[i].act == A_POST && items[i].arg == feat && items[i].h <= 96) focus = i;
     }
-    if (v == V_HOME) cam = cam_target = 0; /* o início abre sempre no topo */
+    if (v == V_HOME) cam = cam_target = 0; /* home always opens at the top */
     else cam_follow();
     cam_clamp();
 }
@@ -3230,7 +3265,8 @@ static void open_url(const char *url) {
     sceAppMgrLaunchAppByUri(0xFFFFF, uri);
 }
 
-/* ---------------------------------------------------------------- avisos (toasts) */
+/* ---------------------------------------------------------------- short messages */
+/* 🟢 HOW IT WORKS: toast("...") shows a message for four seconds. */
 
 typedef struct { char text[192]; double t0; } Toast;
 static Toast toasts[4];
@@ -3318,7 +3354,7 @@ static void close_translation_confirm(int install) {
     if (install && (trans_confirm_backup || trans_confirm_base_missing ||
                     (!trans_confirm_app && !trans_confirm_plugin))) {
         sfx("back");
-        return; /* backup existente ou jogo base ausente: não instalar */
+        return; /* there is already a backup, or the game is missing: don't install */
     }
     trans_confirm_post = trans_confirm_dl = -1;
     if (install) {
@@ -3364,7 +3400,8 @@ static void start_sync(int manual) {
     }
 }
 
-/* ---------------------------------------------------------------- janela de configurações */
+/* ---------------------------------------------------------------- settings */
+/* 🟢 HOW IT WORKS: the settings window. Choices are saved in ux0:data/WonkWorks/settings.txt. */
 
 enum { SET_SFX, SET_MUSIC, SET_OST, SET_LANG, SET_BRIGHT, SET_BACKGROUND, SET_COUNT };
 enum { SETTINGS_ROOT, SETTINGS_AUDIO, SETTINGS_VISUAL, SETTINGS_GENERAL, SETTINGS_BETA, SETTINGS_BETA_PROJECTS };
@@ -3703,7 +3740,7 @@ static void draw_settings(void) {
     body_draw(TXT(S_H_BACK), cx + 22, fy + 18, col_alpha(C_SOFT, k));
 }
 
-/* ---------------------------------------------------------------- menu de áudio (como o do site) */
+/* ---------------------------------------------------------------- the sound menu */
 
 
 static void snd_menu_geom(float *x0, float *y0) {
@@ -3737,7 +3774,7 @@ static void draw_snd_menu(void) {
         frame_rect(x, y, 64, 64, 4, f ? C_WHITE : C_BTNBRD);
         unsigned ic = f ? C_DARK : (on ? C_WHITE : C_MUTED);
         icon8(r == 0 ? ICON_NOTE : ICON_SPARK, x + 16, y + 16, 4, ic);
-        if (!on) /* desligado: traço na diagonal */
+        if (!on) /* off: a line across it */
             for (int k = 0; k < 38; k++) glass_rect(x + 12 + k, y + 49 - k, 3, 3, f ? C_DARK : C_WHITE);
     }
     const char *lab = TXT(snd_row == 0 ? S_MUSIC : S_SFX);
@@ -3745,7 +3782,8 @@ static void draw_snd_menu(void) {
     body_draw_bold(lab, lx, y0 + 64 + 13, C_WHITE);
 }
 
-/* toque com o menu aberto: liga/desliga o quadrado tocado; fora dele fecha. Devolve 1 se usou o toque. */
+/* A touch while the menu is open: switches the square you touch, and closes when you touch elsewhere. Gives back 1
+ * if it used the touch. */
 static int snd_menu_touch(float tx, float ty) {
     if (!snd_menu) return 0;
     float x0, y0;
@@ -3758,13 +3796,13 @@ static int snd_menu_touch(float tx, float ty) {
             return 1;
         }
     }
-    if (tx >= hdr_x[2] && tx < hdr_x[2] + hdr_w[2] && ty + cam >= 18 && ty + cam < 18 + BADGE + 26) return 0; /* o próprio botão fecha */
+    if (tx >= hdr_x[2] && tx < hdr_x[2] + hdr_w[2] && ty + cam >= 18 && ty + cam < 18 + BADGE + 26) return 0; /* the button itself closes it */
     snd_menu = 0;
     sfx("back");
     return 1;
 }
 
-/* ---------------------------------------------------------------- vídeo em tela cheia */
+/* ---------------------------------------------------------------- full screen video */
 
 static void close_video(void) {
     if (!vid_open) return;
@@ -3797,7 +3835,7 @@ static void draw_video(void) {
         glass_rect(SCR_W / 2 - 28, SCR_H / 2 - 32, 20, 64, C_WHITE);
         glass_rect(SCR_W / 2 + 8, SCR_H / 2 - 32, 20, 64, C_WHITE);
     }
-    /* dica e tempo no rodapé */
+    /* buttons and time at the bottom */
     glass_rect(12, SCR_H - 38, SCR_W - 24, 34, C_NIGHT);
     body_draw(TXT(S_VID_HINT), 24, SCR_H - 30, C_SOFT);
     unsigned long long ms = video_time_ms();
@@ -3806,7 +3844,7 @@ static void draw_video(void) {
     title_draw(tm, SCR_W - 24 - title_width(tm, 2), SCR_H - 26, 2, C_WHITE);
 }
 
-/* ---------------------------------------------------------------- teclado do Vita (pesquisa) */
+/* ---------------------------------------------------------------- the Vita's keyboard (search) */
 
 static SceWChar16 ime_title[32], ime_init[128], ime_buf[128];
 #ifdef WS_BETA_TEST
@@ -3973,7 +4011,7 @@ static void open_search(void) {
     if (view != V_SEARCH) go(V_SEARCH, 0);
     const char *t = TXT(S_TIP_SEARCH);
     int i = 0;
-    for (; t[i] && i < 31; i++) ime_title[i] = (unsigned char)t[i]; /* Latin-1 = primeiros 256 do Unicode */
+    for (; t[i] && i < 31; i++) ime_title[i] = (unsigned char)t[i]; /* Latin-1 is the first 256 of Unicode */
     ime_title[i] = 0;
     for (i = 0; search_q[i] && i < 127; i++) ime_init[i] = (unsigned char)search_q[i];
     ime_init[i] = 0;
@@ -4026,7 +4064,7 @@ static void poll_ime(void) {
         view_t0 = now_s;
         rebuild();
         focus = find_item(A_SEARCHBOX, 0);
-        for (int k = 0; k < nitems; k++) /* foco no primeiro resultado */
+        for (int k = 0; k < nitems; k++) /* select the first result */
             if (items[k].act == A_POST) {
                 focus = k;
                 break;
@@ -4142,7 +4180,7 @@ static void activate(int it) {
             break;
         }
         Job *j = jobs_find(p->slug, x->arg);
-        if (j && j->state < J_DONE) { /* já está baixando: mostra a fila */
+        if (j && j->state < J_DONE) { /* already downloading: show the list */
             sfx("open");
             go(V_DLS, 0);
             break;
@@ -4271,7 +4309,7 @@ static void activate(int it) {
             peek_t0 = now_s;
             sfx("peek");
             rebuild();
-            /* desce até os cards */
+            /* go down to the cards */
             int f = -1;
             for (int i = 0; i < nitems; i++)
                 if (items[i].act == A_POST && items[i].y > items[it].y) {
@@ -4326,7 +4364,7 @@ static void activate(int it) {
         } else {
             go(V_HOME, 0);
         }
-        /* categoria: volta com o foco no card de onde saiu; início: sempre no topo */
+        /* a tab: select the card you came from. Home: always the top */
         if (view == V_CAT) {
             for (int i = 0; i < nitems; i++)
                 if (items[i].act == A_POST && items[i].arg == pi && items[i].h > 96) {
@@ -4366,7 +4404,7 @@ static void back(void) {
         int it = find_item(A_BACK, 0);
         activate(it);
     } else if (view == V_CAT) {
-        go(V_HOME, 0); /* volta ao início sempre no topo */
+        go(V_HOME, 0); /* coming back home always shows the top */
     } else if (peek >= 0) {
         int c = peek;
         peek = -1;
@@ -4399,7 +4437,7 @@ static void move(int dir) {
         return;
     }
     if (focus < 0 || !visible(&items[focus])) {
-        /* o foco saiu da tela (rolagem manual): pega o item visível mais próximo do centro */
+        /* the selected thing scrolled off the screen: take the nearest one you can see */
         int best = -1;
         float bd = 1e9f;
         for (int i = 0; i < nitems; i++) {
@@ -4439,7 +4477,7 @@ static void move(int dir) {
                 if (b->x < a->x + a->w - 2 || b->y > a->y + a->h || b->y + b->h < a->y) continue;
                 s = dx + fabsf(dy) * 3;
             }
-            /* não pula itens ainda escondidos (intro) */
+            /* don't jump over things that are still hidden (opening) */
             if (b->pop > now_s) continue;
             if (s < bs) {
                 bs = s;
@@ -4448,7 +4486,7 @@ static void move(int dir) {
         }
     }
     if (best >= 0) {
-        /* para baixo/cima com texto longo no meio: rola antes de pular */
+        /* up or down with a long text between: scroll before jumping */
         Item *b = &items[best];
         float viewh = SCR_H - hint_h;
         if (dir == 1 && b->y > cam_target + viewh + 120) {
@@ -4472,7 +4510,9 @@ static void move(int dir) {
     }
 }
 
-/* ================================================================ intro */
+/* ================================================================ the opening */
+/* 🟢 HOW IT WORKS: the falling logo, the typed question, and the sounds that go with them.
+ * 🟣 BEGINNER TIP: the question is in the list of words at the top of this file. Search for: building next */
 
 typedef struct { double t; int kind, arg; } Cue; /* t: tempo absoluto (now_s) */
 static Cue cues[128];
@@ -4484,7 +4524,7 @@ static int cue_cmp(const void *a, const void *b) {
 }
 
 static void cue(double t, int kind, int arg) {
-    /* descarta os já tocados para abrir espaço */
+    /* throw away the ones already played to make room */
     if (cue_next > 0) {
         memmove(cues, cues + cue_next, (ncues - cue_next) * sizeof(Cue));
         ncues -= cue_next;
@@ -4495,7 +4535,7 @@ static void cue(double t, int kind, int arg) {
     qsort(cues, ncues, sizeof(Cue), cue_cmp);
 }
 
-/* Ao abrir o app: boot e a digitação da pergunta */
+/* when the app opens: the boot sound and the typing */
 static void title_cues(void) {
     ncues = cue_next = 0;
     cue(title_t0 + .12, 0, 0);
@@ -4626,12 +4666,12 @@ static void start_intro(void) {
     if (started) return;
     started = 1;
     intro_t0 = now_s;
-    ncues = cue_next = 0; /* para a digitação, se ainda estiver rolando */
+    ncues = cue_next = 0; /* stops the typing, if it is still going */
     cue(now_s, 2, 0);                                   /* TV desligando */
     cue(now_s + T_TV, 3, 0);                            /* TV ligando */
     for (int m = 0; m < 8; m++) cue(now_s + T_MOS + m * .13, 4, m);
     cue(now_s + T_MOVE, 7, 0);                          /* capa encaixa */
-    letters_wave(now_s + T_HEAD + .1, 1);               /* letras do logo */
+    letters_wave(now_s + T_HEAD + .1, 1);               /* the logo's letters */
     cue(now_s + T_NAV + .3, 5, 0);                      /* ready */
     rebuild();
     focus = -1;
@@ -4659,7 +4699,8 @@ static void run_cues(void) {
     }
 }
 
-/* ================================================================ recursos */
+/* ================================================================ pictures */
+/* 🟢 HOW IT WORKS: loads covers when they are needed, and forgets the ones far away so memory never fills up. */
 
 static void free_mosaic(void) {
     for (int m = 0; m < 8; m++)
@@ -4670,7 +4711,7 @@ static void free_mosaic(void) {
 }
 
 static void make_mosaic(void) {
-    /* as 8 camadas da depixelização (larguras 12..288), por média de blocos, lidas da própria capa */
+    /* the 8 blurry versions of the cover (12 to 288 wide), made by averaging blocks of it */
     vita2d_texture *c = cover_tex[feat];
     free_mosaic();
     if (!c) return;
@@ -4784,7 +4825,8 @@ static void prepare_visible_images(void) {
     if (mosaic) make_mosaic();
 }
 
-/* ================================================================ loja: sync, fila e auto-atualização */
+/* ================================================================ store: sync, downloads and its own updates */
+/* 🟢 HOW IT WORKS: starts a sync, shows the result, and installs a new version of the store. */
 
 /* Verify the installed helper artwork byte-for-byte, not only filenames. */
 static int updater_asset_matches(const char *relative) {
@@ -5023,7 +5065,7 @@ static void tick_store(void) {
         title_cues();
         return;
     }
-    /* resultado da sincronização: só troca o catálogo com a intro terminada */
+    /* the sync is done: only change the catalog when the opening is over */
     if (st == SYNC_READY && intro_done && viewer < 0) apply_sync();
     if ((st == SYNC_OFFLINE || st == SYNC_FAIL) && !sync_reported && intro_done) {
         sync_reported = 1;
@@ -5038,7 +5080,7 @@ static void tick_store(void) {
         update_notes_t0 = now_s;
         sfx("updates");
     }
-    /* trabalhos que terminaram */
+    /* finished jobs */
     if (jobs_version() != jobs_seen_version) {
         jobs_seen_version = jobs_version();
         int touched = 0;
@@ -5061,7 +5103,7 @@ static void tick_store(void) {
             char t[256];
             if (j->state == J_DONE) {
                 if(j->background&&j->bg_fileonly==LP_DATA_VPK_FILE){sfx("complete");snprintf(t,sizeof(t),"%s: %s",j->name,lang==LANG_PT?"download concluído, pronto para instalar":"download complete, ready to install");toast(t);continue;}
-                /* guarda o que foi instalado e em qual versão */
+                /* writes down what was installed, and which version */
                 int kind = j->kind == JK_TRANS ? DL_TRANS : j->kind == JK_APP_FILES ? DL_APP_FILES
                          : j->kind == JK_TAI_PLUGIN ? DL_TAI_PLUGIN
                          : j->kind == JK_PLUGIN ? DL_PLUGIN : j->kind == JK_FILE ? DL_FILE
@@ -5088,7 +5130,7 @@ static void tick_store(void) {
             }
             toast(t);
         }
-        /* telas que mostram estado de downloads se refazem */
+        /* pages that show downloads are made again */
         if (view == V_DLS || (touched && view == V_POST)) {
             int f = focus;
             rebuild();
@@ -5099,9 +5141,7 @@ static void tick_store(void) {
     }
 }
 
-/* Faixa de status logo acima da barra de dicas (como as notificações do PKGj):
- * mostra o download atual ou o último aviso. O conteúdo da página nunca fica por baixo dela,
- * porque a área útil da tela diminui enquanto ela aparece. */
+/* The status beside the button bar: the download that is running, or the last message. */
 static Job *current_job(void) {
     Job *j = NULL;
     for (int i = 0; i < jobs_count(); i++) {
@@ -5174,7 +5214,7 @@ static void draw_strip(float hint_right) {
     body_draw(visible, x, y, C_SOFT);
 }
 
-/* tela da atualização do próprio app */
+/* the screen for an update of the store itself */
 static void draw_update(void) {
     Job *j = upd_job >= 0 ? job_by_id(upd_job) : NULL;
     if (!j || j->state >= J_DONE) return;
@@ -5421,6 +5461,10 @@ static void draw_update_notes(void) {
 }
 
 /* ================================================================ main */
+/* 🟢 HOW IT WORKS: the app starts here. It loads everything, then repeats: read buttons, update, draw, 60 times a
+ * second.
+ * 🔴 DEBUG: if the app closes by itself on the Vita, look at the last line of
+ * ux0:data/WonkWorks/logs/wonkworks.log. */
 
 int main(void) {
     for (int l = 0; l < 2; l++)
@@ -5448,7 +5492,7 @@ int main(void) {
     SceCommonDialogConfigParam cdc;
     sceCommonDialogConfigParamInit(&cdc);
     sceCommonDialogSetConfigParam(&cdc);
-    /* catálogo: o último sincronizado (cartão) ou o que veio no VPK */
+    /* the catalog: the last one synced, or the one in the VPK */
     int cached = store_load_cache(g_posts, MAX_POSTS, &app_rel);
     /* Refresh in background. A slow connection never blocks the local catalog. */
     first_sync = 1;
@@ -5485,7 +5529,7 @@ int main(void) {
      * Do not remove its LiveArea title from the foreground Store process. */
     updater_retire_marker_at_startup();
 
-    /* sobras de uma atualização do próprio app */
+    /* leftovers from an update of the store itself */
     fs_rm_rf(WS_PKG_SELF);
     fs_rm_rf(WS_PKG_UPD);
     net_init(); /* Initialize once before any network worker can run. */
@@ -5529,7 +5573,7 @@ int main(void) {
         unsigned b = pad.buttons, down = b & ~prev;
         prev = b;
 
-        /* analógico esquerdo funciona como direcional */
+        /* the left stick works like the direction pad */
         if (pad.ly < 40) b |= SCE_CTRL_UP;
         if (pad.ly > 216) b |= SCE_CTRL_DOWN;
         if (pad.lx < 40) b |= SCE_CTRL_LEFT;
@@ -5557,7 +5601,7 @@ int main(void) {
             if((down&SCE_CTRL_CROSS)&&now_s-vdb_opened>=0.15)ws_vdb_select(vdb_modal==3?0:vdb_row);
             else if(down&SCE_CTRL_CIRCLE)ws_vdb_select(1);
         } else if (ime_open) {
-            /* o teclado do sistema cuida da entrada */
+            /* the Vita's keyboard takes the buttons now */
 #ifdef WS_BETA_TEST
         } else if(report_open){
             BetaReportResult rs;beta_report_result(&rs);
@@ -5616,7 +5660,7 @@ int main(void) {
             if (down & SCE_CTRL_CIRCLE) settings_back();
             if (down & SCE_CTRL_START) close_settings();
         } else if (upd_job >= 0 && job_by_id(upd_job) && job_by_id(upd_job)->state < J_DONE) {
-            /* atualização do app na tela: ○ deixa para depois */
+            /* an update is on screen: circle leaves it for later */
             if (down & SCE_CTRL_CIRCLE) {
                 jobs_cancel(upd_job);
                 upd_job = -1;
@@ -5649,7 +5693,7 @@ int main(void) {
             }
             if (down & SCE_CTRL_CROSS) activate(focus);
             if (down & SCE_CTRL_CIRCLE) back();
-            if (down & SCE_CTRL_TRIANGLE) start_sync(1);      /* sincronizar com o repo */
+            if (down & SCE_CTRL_TRIANGLE) start_sync(1);      /* sync now */
             if (down & SCE_CTRL_SQUARE) {                       /* downloads */
                 if (view == V_DLS) back();
                 else {
@@ -5658,7 +5702,7 @@ int main(void) {
                 }
             }
             if (down & SCE_CTRL_SELECT) open_search();          /* pesquisa */
-            if (down & SCE_CTRL_START) open_settings();         /* configurações */
+            if (down & SCE_CTRL_START) open_settings();         /* settings */
             if (down & SCE_CTRL_LTRIGGER) {
                 cam_target -= SCR_H - 120;
                 cam_clamp();
@@ -5667,7 +5711,7 @@ int main(void) {
                 cam_target += SCR_H - 120;
                 cam_clamp();
             }
-            /* analógico direito rola a página */
+            /* the right stick scrolls */
             int ry = pad.ry - 128;
             if (ry > 24 || ry < -24) {
                 cam_target += ry / 10.f;
@@ -5693,7 +5737,7 @@ int main(void) {
             } else if (fabsf(ty - t_y0) > 16 || fabsf(tx - t_x0) > 16) {
                 dragged = 1;
             }
-            /* passar o dedo no logo: as letras pulam com a nota (como o hover no PC) */
+            /* a finger over the logo: its letters hop and play a note */
             if (started && !first_sync && !vid_open && !settings_open && !report_open && trans_confirm_post < 0 && plugin_advice_post < 0 && data_choice_post < 0 && !vdb_modal && !vdb_touch_generation) {
                 float wy = ty + cam;
                 float logo_x = LOGO_X, logo_y = 30;
@@ -5745,7 +5789,7 @@ int main(void) {
                 } else if (t_x0 >= 24 && t_x0 < 24 + 72 && t_y0 + cam >= 12 && t_y0 + cam < 12 + 76 && !settings_open) {
                     if (view != V_HOME) go(V_HOME, 0);
                     else {
-                        bark_t0 = now_s; /* na Home, tocar na pata: latido */
+                        bark_t0 = now_s; /* on the home screen, touching the logo barks */
                         sfx("bark");
                     }
                 } else if (ime_open) {
@@ -5822,7 +5866,7 @@ int main(void) {
             glass_layer(GLASS_OVER);
             cam = save;
             draw_poll_vote_animation();
-            /* a pergunta some com o efeito de TV desligando (.3 s, 5 passos) */
+            /* the question disappears like a TV turning off (.3 s) */
             if (t < .3) draw_title_screen(now_s - title_t0, ((int)(t / .06) + 1) / 5.f);
             if (viewer >= 0) draw_viewer();
             if (now_s - intro_t0 >= T_DONE) {
@@ -5850,10 +5894,10 @@ int main(void) {
         /* A new page fades in from the wallpaper. */
         double we = now_s - wipe_t0;
         if (we < .3) glass_wallpaper(cam, 1 - (float)(we / .3));
-        /* brilho do app: escurece tudo por cima */
+        /* the brightness setting: darkens everything */
         if (brightness < 100) vita2d_draw_rectangle(0, 0, SCR_W, SCR_H, RGBA8(0, 0, 0, (100 - brightness) * 0xC0 / 60));
         vita2d_end_drawing();
-        if (ime_open) vita2d_common_dialog_update(); /* teclado do sistema por cima */
+        if (ime_open) vita2d_common_dialog_update(); /* the Vita's keyboard goes on top */
         vita2d_swap_buffers();
         /* Start BGM only AFTER the fully loaded main Home has been drawn.
          * No music while loading, on the title/intro, or during handoff. */

@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: reads JSON, the text format of public/store.json. */
 #ifndef VITASEED_JSON_H
 #define VITASEED_JSON_H
 

@@ -1,4 +1,6 @@
-/* store.json (gerado pelo site, tools/store.py) -> Post[] */
+/* 🟢 HOW IT WORKS: reads public/store.json, the catalog from the internet, into a list of projects. */
+/* 🔴 DEBUG: A new kind of information needs three changes: store/schema.sql, tools/store_db.py and here. */
+/* store.json (made by tools/store_db.py) -> Post[] */
 #include "catalog.h"
 #include "vendor/liveareaplus/data_job.h"
 #include "fsutil.h"
@@ -165,7 +167,7 @@ int store_parse(const char *text, Post *out, int max, AppRelease *app) {
         const char *vf = json_string(json_object_get(o, "video_arquivo"), "");
         p->video_file = vf[0] ? dup_latin1(vf) : NULL;
         p->trophies = json_bool(json_object_get(o, "trofeus"), 0);
-        p->author = S(o, "autor"); /* ausente em posts antigos: string vazia */
+        p->author = S(o, "autor"); /* missing in older catalogs: empty text */
     const char *kind = json_string(json_object_get(o, "novidade"), "");
     p->news_kind = !strcmp(kind, "Release") ? 1 : !strcmp(kind, "Update") ? 2 : 0;
         texts(json_object_get(o, "pt"), &p->t[LANG_PT]);

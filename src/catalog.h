@@ -1,8 +1,8 @@
+/* 🟢 HOW IT WORKS: what the app knows about one project (Post) and one download (Download). */
 #ifndef WS_CATALOG_H
 #define WS_CATALOG_H
 
-/* Catálogo gerado por tools/gen_data.py a partir dos posts do site.
- * Textos em Latin-1 (a fonte em bitmap cobre 32..255). */
+/* One struct for every project in the store. Text is Latin-1: the letter pictures have characters 32 to 255. */
 
 enum { LANG_EN = 0, LANG_PT = 1 };
 enum { CAT_PORTS, CAT_TOOLS, CAT_TRANS, CAT_REVIEWS, CAT_COUNT };
@@ -27,7 +27,7 @@ typedef struct {
     Pair clock[MAX_PAIRS]; int nclock;  /* caixa Clock recomendado */
 } PostText;
 
-enum { DL_VPK, DL_TRANS, DL_PLUGIN, DL_FILE, DL_DATA, DL_APP_FILES, DL_TAI_PLUGIN }; /* DL_DATA: zip extraído em ux0:data/ */
+enum { DL_VPK, DL_TRANS, DL_PLUGIN, DL_FILE, DL_DATA, DL_APP_FILES, DL_TAI_PLUGIN }; /* DL_DATA: a zip that is unpacked into ux0:data/ */
 #define MAX_DLS 8
 #define MAX_MIRRORS 3
 #define MAX_SHOTS 16
@@ -55,15 +55,15 @@ typedef struct {
     int poll_count;
     int poll_closed, poll_has_counts, poll_total, poll_votes[8];
     long long github_downloads_total; /* -1: GitHub total not available */
-    char date[16];       /* publicação ISO YYYY-MM-DD */
-    char updated[16];    /* última alteração do post; vazio se não houver */
+    char date[16];       /* published on, YYYY-MM-DD */
+    char updated[16];    /* last change, empty when there is none */
     char *video;
-    int trophies;     /* troféus nativos (NoTrpDrm) */
-    char *author;     /* crédito opcional: autor do port externo */
+    int trophies;     /* has trophies */
+    char *author;     /* who made it (can be empty) */
     int news_kind;    /* 0=none, 1=Release, 2=Update (not an install status) */
-    char *video_file; /* .mp4 que o app toca dentro dele (vazio = abre o YouTube) */
+    char *video_file; /* an .mp4 that plays inside the app (empty: opens YouTube) */
     PostText t[2];
-    /* v2 (store.json): imagens no cache do cartão; vazio = usa as do VPK (data/posts) */
+    /* pictures in the memory card's cache. Empty: use the ones in the VPK */
     char *cover_url, *download_icon_url, *shot_url[MAX_SHOTS];
     char *shot_full_url[MAX_SHOTS]; /* optional screen-resolution screenshot */
     char notification_titleid[10];
@@ -75,13 +75,13 @@ extern Post g_posts[MAX_POSTS];
 extern int g_nposts;
 
 int catalog_load(const char *path);
-/* store.json (v2): preenche out[] e o app; devolve o número de posts ou -1 */
+/* Reads store.json into out[] and app. Gives back how many projects there are, or -1. */
 typedef struct {
     char version[24], url[512], notes[512];
     long long size;
 } AppRelease;
 int store_parse(const char *json_text, Post *out, int max, AppRelease *app);
-/* caminho local de uma imagem do store.json ("store/pizza/capa-1a2b.png" -> ux0:data/.../cache/...) */
+/* where a picture from store.json is on the memory card ("store/name/cover-1a2b.png" -> ux0:data/.../cache/...) */
 void store_cache_path(const char *rel, char *out, int n);
 int catalog_featured(void);
 

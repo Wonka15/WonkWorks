@@ -1,21 +1,8 @@
 # How WonkWorks works
 
-This page is for adding projects and changing the store. [Back to the front page](../README.md).
+How the parts of the store fit together. [Back to the front page](../README.md).
 
-## Add a project (works from a phone)
-
-Everything in the store is in **[store/projects.sql](../store/projects.sql)**.
-
-1. Upload a cover picture to [store/images](../store/images). Wide ones work best, such as 1024 x 576.
-2. Open [store/projects.sql](../store/projects.sql) and press the pencil.
-3. Copy a project's rows, give them a new `slug`, and change the text.
-4. Commit to `main`. The **Update the store** run then updates the catalog. No new VPK is needed.
-
-If something is wrong, that run turns red, says what to fix, and the store stays as it was.
-
-**For something the Vita installs**, add a `download` row. The link has to start the download directly, such as a file in
-a GitHub release. `size_bytes` must match the file, and `title_id` is the game's 9-character ID. **Only share files you
-are allowed to share, and never a game's own data.**
+To add or change a project, see [Change it by hand](EDIT-BY-HAND.md). To get help from a chat, see [Ask any AI](ASK-AN-AI.md).
 
 ## The database
 

@@ -1,11 +1,11 @@
+/* 🟢 HOW IT WORKS: the sound functions the rest of the app can call. */
 #ifndef WS_AUDIO_H
 #define WS_AUDIO_H
 
-/* Sintetizador chiptune com os mesmos sons do site (pulso 12,5/25/50%,
- * triângulo, ruído e eco). Os nomes são os mesmos do template do site. */
+/* Makes every sound effect with math while it plays: pulse, triangle, noise and echo. No sound files are needed. */
 
 void audio_init(void);
-void audio_start_music_after_first_frame(void); /* libera a música só após o primeiro frame da tela inicial */
+void audio_start_music_after_first_frame(void); /* lets music start after the first picture of the home screen */
 void audio_set_enabled(int on);   /* efeitos sonoros */
 int audio_enabled(void);
 /* IDs 0..4 retain saved preferences; 5 Darkness (default), 6 Dawn. */
@@ -13,10 +13,10 @@ int audio_enabled(void);
 void audio_set_ost_mode(int mode);
 int audio_ost_mode(void);
 void audio_ost_refresh_clock(void);
-void audio_set_music(int on);     /* música de fundo (chiptune em loop) */
+void audio_set_music(int on);     /* background music (loops) */
 int audio_music(void);
 void sfx(const char *name);
-void sfx_letter(int i);  /* notas das letras do logo (hovL) */
-void sfx_mos(int k);     /* depixelização da capa (mos0..7) */
+void sfx_letter(int i);  /* the notes of the logo's letters */
+void sfx_mos(int k);     /* the cover getting sharp (mos0..7) */
 
 #endif

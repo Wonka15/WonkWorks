@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: remembers what the store installed, in ux0:data/WonkWorks/installed.txt. */
 #include "registry.h"
 #include "fsutil.h"
 

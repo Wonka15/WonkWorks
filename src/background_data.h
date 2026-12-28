@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: downloads that go on after you close the app. Turned off in WonkWorks. */
 #ifndef WS_BACKGROUND_DATA_H
 #define WS_BACKGROUND_DATA_H
 #include "catalog.h"

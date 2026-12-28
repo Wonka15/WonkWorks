@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: plays a video full screen with the Vita's own video chip. */
 /*
  * Cached MP4 playback through the PS Vita hardware decoder (SceAvPlayer).
  *

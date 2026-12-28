@@ -1,3 +1,5 @@
+/* 🟢 HOW IT WORKS: draws the see-through boxes, the glow, the bars and the icons. glass.h explains the idea. */
+/* 🟣 BEGINNER TIP: to make the glass clearer or stronger, change the last numbers in glass_rect. */
 #include "glass.h"
 
 #include <math.h>

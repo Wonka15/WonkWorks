@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: an installer for one game in the original store. Not used by WonkWorks. */
 #ifndef WS_RE4_INSTALL_H
 #define WS_RE4_INSTALL_H
 #include <stddef.h>

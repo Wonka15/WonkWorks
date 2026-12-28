@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: the list of pictures that still have to be downloaded. */
 #ifndef WS_IMAGE_QUEUE_H
 #define WS_IMAGE_QUEUE_H
 

@@ -1,15 +1,23 @@
 -- 🟢 HOW IT WORKS: everything in the store. Change this file, save it to main, and the store updates by itself.
+--    Each project has one name without spaces, its slug. The lists below use the slug to know what belongs to whom.
 --
--- 🟣 BEGINNER TIP: to add a project, copy one block, give it a new slug, and put its cover in store/images.
---   Text goes between '...'. To write an apostrophe, type it twice: 'Knight''s Quest'.
---   Every row ends with a comma, except the last one, which ends with a semicolon.
+-- 🟣 BEGINNER TIP: safe to change: every text between '...'. Easiest way to add a project: go to the very end of
+--    this file and paste the block from docs/EDIT-BY-HAND.md.
+--
+-- 🔴 DEBUG: the four usual mistakes are: a curly quote from a phone keyboard, an apostrophe typed once instead of
+--    twice ('Knight''s Quest'), a missing comma, and a list that doesn't end with ;
+--    The "Update the store" run on GitHub tells you the line. Until it is fixed, the store stays as it was.
 
+-- 🟢 The tabs. Change a name on the right, never the word on the left.
 INSERT INTO category (id, name) VALUES
   ('ports',   'Ports'),
   ('apps',    'Apps/Mods'),
   ('games',   'Games'),
   ('journal', 'Journal');
 
+-- 🟢 The projects: card, page and order.
+-- 🟣 stage: doing, done, next or others. progress: 0 to 100, or NULL for no bar. featured: 1 for the big one on the home
+--    screen (exactly one project). updated_on: a date, or NULL. sort_order: small numbers come first.
 INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
@@ -43,6 +51,8 @@ VALUES
    'WonkWorks is a free, open source store for the PS Vita. Press Triangle at any time to check for new things.',
    NULL, 'Wonka15', 0, '2026-12-28', NULL, 50);
 
+-- 🟢 What the Vita can install. A project without a row here has no download button.
+-- 🔴 size_bytes must be the exact size of the file, and title_id must be the game's own 9 characters.
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
@@ -51,6 +61,7 @@ VALUES
    'GulchKnights.vpk', 24417236, 'GLCHK0001', 0,
    'https://github.com/Wonka15/bloodgulchvita/tree/downloads');
 
+-- 🟢 The text on a project's page. section is a heading, text a paragraph, bullet a list item.
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('gulch-knights', 1, 'section', 'Before you install'),
   ('gulch-knights', 2, 'text',    'It needs the kubridge plugin. The help page shows how to add it, step by step.'),
@@ -70,6 +81,7 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('welcome', 1, 'section', 'Thanks'),
   ('welcome', 2, 'text',    'This store is built on Wolff''s Store by WolffsRoom, which is free software (GPLv3).');
 
+-- 🟢 The small box with details, such as Engine and Players.
 INSERT INTO fact (project, position, label, detail) VALUES
   ('gulch-knights',  1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('gulch-knights',  2, 'Players', '1, or 2 online'),
@@ -78,6 +90,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('big-bang-chess', 1, 'Made with', 'Rust and Three.js'),
   ('same-speed',     1, 'Made with', 'JavaScript');
 
+-- 🟢 The buttons that open a website.
 INSERT INTO link (project, position, label, url) VALUES
   ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/bloodgulchvita'),
   ('sonic-cd-vita',  1, 'My Vita port', 'https://github.com/Wonka15/SonicCD-Vita'),
@@ -87,6 +100,7 @@ INSERT INTO link (project, position, label, url) VALUES
   ('same-speed',     2, 'GitHub', 'https://github.com/Wonka15/same-speed'),
   ('welcome',        1, 'GitHub', 'https://github.com/Wonka15/WonkWorks');
 
+-- 🟢 Pictures from store/images. Number 0 is the cover, the others are screenshots.
 INSERT INTO picture (project, position, file_name) VALUES
   ('gulch-knights',  0, 'gulch-knights.png'),
   ('gulch-knights',  1, 'gulch-knights-1.png'),
@@ -96,3 +110,5 @@ INSERT INTO picture (project, position, file_name) VALUES
   ('big-bang-chess', 1, 'big-bang-chess-1.png'),
   ('same-speed',     0, 'same-speed.png'),
   ('welcome',        0, 'welcome.png');
+
+-- 🟣 New projects can go below this line. Paste the block from docs/EDIT-BY-HAND.md.

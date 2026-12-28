@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: an installer for one plugin in the original store. No WonkWorks project uses it. */
 /*
  * TouchOnVita installer, PCSE00919 / release v0.59 only.
  * Modifies taiHEN only after explicit store confirmation. Each existing

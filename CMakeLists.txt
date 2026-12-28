@@ -1,3 +1,6 @@
+# 🟢 HOW IT WORKS: tells GitHub how to turn the C files into WonkWorks.vpk, and which pictures and sounds go inside.
+# 🟣 BEGINNER TIP: for a new version, raise WS_FILE_VERSION and WS_SFO_VERSION below. Both must go up together.
+# 🔴 DEBUG: a new .c file only counts after you add it to the list under add_executable.
 cmake_minimum_required(VERSION 3.14)
 
 if(NOT DEFINED ENV{VITASDK})
@@ -28,8 +31,8 @@ set(WS_BACKGROUND_DATA OFF)
 set(WS_BETA_TEST OFF)
 set(WS_R2_TEST OFF)
 
-# Embute um arquivo binário como objeto ELF (ld -b binary), gerando os símbolos
-# _binary_<caminho>_start/_end. Mesmo esquema do VitaSeed/VitaShell.
+# Puts any file inside the program itself (ld -b binary). It can then be read through the names
+# _binary_<path>_start and _end. VitaSeed and VitaShell do the same.
 function(add_resources out_var)
   set(result)
   foreach(ref_f ${ARGN})
@@ -107,7 +110,7 @@ endif()
 if(WS_BACKGROUND_TEST)
   target_compile_definitions(${PROJECT_NAME} PRIVATE WS_BACKGROUND_TEST=1 WS_DATA="ux0:data/WolffsStoreBgTest")
 endif()
-# mesmas bibliotecas de rede/zip do VitaSeed (curl + OpenSSL + libarchive)
+# The same network and zip libraries as VitaSeed (curl + OpenSSL + libarchive).
 target_link_libraries(${PROJECT_NAME}
   vita2d
   freetype
@@ -152,7 +155,7 @@ target_link_libraries(${PROJECT_NAME}
   c
 )
 
-# UNSAFE: o promoter (instalar VPKs) precisa de permissões estendidas, como no VitaShell/VitaSeed
+# UNSAFE: installing VPKs needs extended permissions, like VitaShell and VitaSeed.
 vita_create_self(eboot.bin ${PROJECT_NAME} UNSAFE)
 
 # ------------------------------------------------------------------ updater (WNKI00002)
@@ -186,9 +189,9 @@ add_custom_target(ws_updater_sfo ALL DEPENDS ${WS_UPDATER_SFO})
 
 # ------------------------------------------------------------------ VPK
 
-# O catálogo textual garante uma tela útil sem rede e data/tex contém os
-# recursos da interface. Capas e capturas de data/posts não entram no VPK:
-# são baixadas do site para o cache na primeira sincronização.
+# The text catalog makes sure there is something to see without internet, and data/tex holds the
+# pictures of the app itself. Covers and screenshots are not in the VPK:
+# the first sync downloads them to the memory card.
 file(GLOB_RECURSE ws_data RELATIVE ${CMAKE_SOURCE_DIR}
   ${CMAKE_SOURCE_DIR}/data/certs/cacert.pem
   ${CMAKE_SOURCE_DIR}/data/tex/*

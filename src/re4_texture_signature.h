@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: file fingerprints for one game in the original store. Not used by WonkWorks. */
 #ifndef WS_RE4_TEXTURE_SIGNATURE_H
 #define WS_RE4_TEXTURE_SIGNATURE_H
 

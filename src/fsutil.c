@@ -1,3 +1,5 @@
+/* 🟢 HOW IT WORKS: files and folders on the memory card: read, write, copy, delete, free space, and the log. */
+/* 🔴 DEBUG: The log is ux0:data/WonkWorks/logs/wonkworks.log. Look there first when something fails on the Vita. */
 #include "fsutil.h"
 
 #include <psp2/io/devctl.h>
@@ -112,7 +114,7 @@ int fs_copy(const char *src, const char *dst) {
 }
 
 long long fs_free_space(const char *dev) {
-    /* mesmo pedido que o VitaShell/PKGj usam (devctl 0x3001) */
+    /* the same request that VitaShell and PKGj use (devctl 0x3001) */
     struct {
         uint64_t max_size;
         uint64_t free_size;
@@ -176,9 +178,8 @@ int version_cmp(const char *a, const char *b) {
         while (*b && !isdigit((unsigned char)*b)) b++;
         const char *as = a, *bs = b;
         long x = strtol(a, (char **)&a, 10), y = strtol(b, (char **)&b, 10);
-        /* O histórico usa 0.41, 0.42... mas a versão pública seguinte é 0.5.
-         * No componente menor, um único dígito representa a dezena:
-         * 0.5 == 0.50, permitindo que 0.42 < 0.5 sem loops de update. */
+        /* In versions, a single last digit counts as tens: 0.5 is 0.50. That makes 0.42 older than 0.5, so the
+         * store does not offer the same update forever. */
         if (part == 1) {
             if (a - as == 1) x *= 10;
             if (b - bs == 1) y *= 10;
@@ -197,7 +198,7 @@ void utf8_to_latin1(const char *in, char *out, int n) {
         unsigned c = *p++;
         if (c >= 0xC0 && (*p & 0xC0) == 0x80) {
             unsigned d = ((c & 0x1F) << 6) | (*p++ & 0x3F);
-            if (c >= 0xE0) { /* 3 bytes: fora do Latin-1 */
+            if (c >= 0xE0) { /* 3 bytes: not in Latin-1 */
                 if ((*p & 0xC0) == 0x80) p++;
                 d = '?';
             }

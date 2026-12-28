@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: polls in the journal. No WonkWorks project uses one, so this never runs. */
 /* Vita polls: background HTTPS, pseudonymous device deduplication.
  * The raw SceKernelOpenPsId is never transmitted nor stored.
  */

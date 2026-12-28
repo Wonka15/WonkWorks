@@ -1,10 +1,10 @@
+/* 🟢 HOW IT WORKS: the internet functions the rest of the app can call. */
 #ifndef WS_NET_H
 #define WS_NET_H
 
 #include <stddef.h>
 
-/* Rede via libcurl + OpenSSL (o SSL nativo do Vita não fecha TLS com o GitHub);
- * baseado no http.c do VitaSeed. */
+/* Internet through libcurl + OpenSSL (the Vita's own is too old for GitHub). Based on http.c of VitaSeed. */
 
 typedef struct {
     volatile long long done, total;  /* bytes */
@@ -16,8 +16,8 @@ enum { NET_OK = 0, NET_ERR = -1, NET_CANCELED = -2, NET_HTTP = -3, NET_DISK = -4
 
 void net_init(void);
 int net_online(int wait_ms);                       /* 1 se conectado */
-char *net_fetch(const char *url, int *size);      /* corpo inteiro (malloc, termina em \0) ou NULL */
-char *net_fetch_timeout(const char *url, int *size, long seconds); /* resolução rápida de espelhos */
+char *net_fetch(const char *url, int *size);      /* the whole answer (malloc, ends in \0), or NULL */
+char *net_fetch_timeout(const char *url, int *size, long seconds); /* quickly finds the real address of a file */
 int net_resolve_mediafire(const char *page_url, char *out, size_t cap);
 int net_download(const char *url, const char *path, NetProgress *pr); /* NET_* */
 /* Polls only: verified HTTPS, unlike legacy compatibility downloads. */
@@ -27,6 +27,6 @@ int net_beta_download(const char*url,const char*path,NetProgress*pr,long long si
 int net_nothuman_download(const char*url,const char*path,NetProgress*pr,long long size,const char*hash);
 void net_beta_complete(const char*url,const char*hash,const char*transfer);
 #endif
-const char *net_error(void);                      /* texto do último erro */
+const char *net_error(void);                      /* the text of the last error */
 
 #endif

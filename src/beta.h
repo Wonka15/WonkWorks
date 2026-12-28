@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: private test versions of the original store. Never built into WonkWorks. */
 #ifndef WS_BETA_H
 #define WS_BETA_H
 #define BETA_API "https://unused.invalid"

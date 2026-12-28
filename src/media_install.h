@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: part of the original store's private tests. Never built into WonkWorks. */
 #ifndef WS_MEDIA_INSTALL_H
 #define WS_MEDIA_INSTALL_H
 #include <stdint.h>

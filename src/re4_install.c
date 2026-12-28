@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: an installer for one game in the original store. No WonkWorks project uses it. */
 #include "re4_install.h"
 #include "fsutil.h"
 #include "install.h"

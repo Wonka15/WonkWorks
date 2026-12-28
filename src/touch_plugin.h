@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: an installer for one plugin in the original store. Not used by WonkWorks. */
 #ifndef WS_TOUCH_PLUGIN_H
 #define WS_TOUCH_PLUGIN_H
 #include "net.h"

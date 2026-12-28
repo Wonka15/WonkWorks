@@ -1,9 +1,9 @@
-/*
- * WonkWorks Updater (WNKI00002)
- * O app principal baixa a versão nova, extrai em ux0:data/WonkWorks/pkg (com head.bin),
- * instala este updater e o abre fechando a si mesmo. Aqui o WonkWorks já está fechado,
- * então dá para instalar por cima e reabrir. Mesmo esquema do updater do VitaShell (GPLv3).
- */
+/* 🟢 HOW IT WORKS: a tiny second app that installs a new version of the store while the store is closed, then opens
+ * it again. */
+/* 🔴 DEBUG: It must stay small and only ever replace WonkWorks itself. */
+/* WonkWorks Updater (WNKI00002). The store downloads its new version, unpacks it in ux0:data/WonkWorks/pkg (with
+ * head.bin), installs this updater and opens it, which closes the store. Now the store is closed, so it can be
+ * installed over and opened again. The updater of VitaShell (GPLv3) works the same way. */
 #include <psp2/appmgr.h>
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
@@ -86,8 +86,8 @@ static void draw_paw(float x, float y, float scale) {
 }
 
 static int load_paf(void) {
-    /* igual ao VitaShell: o 4º argumento é {tamanho da estrutura, &resultado, -1, -1}.
-     * Antes ia {1, &resultado, 0, 0} e o sistema recusava com 0x805A10FE (erro do sysmodule). */
+    /* Like VitaShell: the fourth value is {size of the struct, &result, -1, -1}. With {1, &result, 0, 0} the
+     * system refuses with 0x805A10FE. */
     static uint32_t argp[] = {0x180000, -1, -1, 1, -1, -1};
     int result = -1;
     uint32_t buf[4];
@@ -110,7 +110,7 @@ static int promote(const char *path) {
     if (r >= 0) {
         r = scePromoterUtilityInit();
         if (r >= 0) {
-            r = scePromoterUtilityPromotePkgWithRif(path, 1); /* igual ao VitaShell */
+            r = scePromoterUtilityPromotePkgWithRif(path, 1); /* like VitaShell */
             scePromoterUtilityExit();
         }
         sceSysmoduleUnloadModuleInternal(SCE_SYSMODULE_INTERNAL_PROMOTER_UTIL);
@@ -121,7 +121,7 @@ static int promote(const char *path) {
 
 /* The original updater removed an old Wolff's Store here. WonkWorks must never delete another app, so it is gone. */
 
-/* PromoterUtil não informa porcentagem: a barra é propositalmente indeterminada. */
+/* The Vita doesn't say how far an install is, so the bar only shows that something is happening. */
 static int anim(SceSize a, void *b) {
     (void)a;
     (void)b;
@@ -169,7 +169,7 @@ int main(void) {
     if (th >= 0) sceKernelStartThread(th, 0, NULL);
     sceKernelDelayThread(300 * 1000);
     int r = promote(PKG);
-    {   /* registro no mesmo log do app */
+    {   /* writes to the same log as the store */
         char line[96];
         int n = snprintf(line, sizeof(line), "updater: instalação da atualização -> 0x%08X\r\n", r);
         sceIoMkdir("ux0:data/WonkWorks/logs", 0777);

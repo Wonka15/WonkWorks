@@ -1,3 +1,5 @@
+/* 🟢 HOW IT WORKS: downloads that go on after you close the app. Turned off in WonkWorks (WS_BACKGROUND_DATA in
+ * CMakeLists.txt). */
 /* Independent resident client; never hot-reload an existing SceShell module. */
 #include "background_data.h"
 #include "fsutil.h"

@@ -9,18 +9,21 @@
   python3 tools/store_db.py --ask "SELECT title, status FROM project"     ask the database a question
 
 🟣 BEGINNER TIP: you never edit public/ by hand. Edit store/projects.sql, and GitHub runs this for you.
-🔴 DEBUG: a message such as "CHECK constraint failed: stage" means one value in projects.sql is not allowed there."""
+🔴 DEBUG: a mistake in projects.sql is shown with its line number. sql_help.py finds the common typing mistakes."""
 import argparse
 import hashlib
 import html
 import io
 import json
+import os
 import pathlib
 import sqlite3
 import sys
 import urllib.request
 
 from PIL import Image
+
+import sql_help
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STORE, PUBLIC = ROOT / "store", ROOT / "public"
@@ -33,21 +36,51 @@ STAGE = {"doing": 0, "done": 1, "next": 2, "others": 3}
 TEXT = {"section": "sec", "text": "para", "bullet": "item"}
 
 
+def stop(message, line=None):
+    """Shows a mistake and stops. On GitHub it also marks the line in store/projects.sql in red."""
+    where = f"store/projects.sql, line {line}: " if line else ""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::error file=store/projects.sql,line={line or 1}::{message}")
+    sys.exit(where + message)
+
+
 def open_database(path=":memory:"):
     """Loads both SQL files into a fresh database. Any rule that is broken stops here."""
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
-    db.execute("PRAGMA foreign_keys = ON")
-    for name in ("schema.sql", "projects.sql"):
-        try:
-            db.executescript((STORE / name).read_text(encoding="utf-8"))
-        except sqlite3.Error as error:
-            sys.exit(f"store/{name}: {error}")
-    broken = db.execute("PRAGMA foreign_key_check").fetchall()
-    if broken:
-        sys.exit("A row points at a project or category that doesn't exist: " + ", ".join(row[0] for row in broken))
+    db.executescript((STORE / "schema.sql").read_text(encoding="utf-8"))
+    sql = (STORE / "projects.sql").read_text(encoding="utf-8")
+    mistakes = sql_help.typing_mistakes(sql)
+    if mistakes:
+        stop(mistakes[0][1], mistakes[0][0])
+    # One order at a time, so a mistake can be pinned to the list it is in.
+    part, start = "", 1
+    for number, line in enumerate(sql.splitlines(True), 1):
+        if not part.strip():
+            part, start = "", number
+        part += line
+        if sqlite3.complete_statement(part):
+            try:
+                db.execute(part)
+            except sqlite3.Error as error:
+                first = next((start + i for i, text in enumerate(part.splitlines()) if text.startswith("INSERT")), start)
+                stop(f"in the list that starts here: {sql_help.rule(error)}", first)
+            part = ""
+    if [piece for text in part.splitlines() for piece in sql_help.pieces(text)[0]]:
+        stop("the last row of the file must end with ;", number)
+    db.commit()
+    for table, row_id, parent, _ in db.execute("PRAGMA foreign_key_check").fetchall():
+        column = "category" if parent == "category" else "project"
+        name = db.execute(f"SELECT {column} FROM {table} WHERE rowid = ?", (row_id,)).fetchone()[0]
+        known = ", ".join(row[0] for row in db.execute(f"SELECT {'id' if parent == 'category' else 'slug'} FROM {parent}"))
+        stop(f"there is no {parent} called '{name}'. These exist: {known}", sql_help.line_of(sql, name))
     if db.execute("SELECT count(*) FROM project WHERE featured = 1").fetchone()[0] != 1:
-        sys.exit("Exactly one project must have featured = 1. It is the big one on the home screen.")
+        stop("exactly one project must have featured = 1. It is the big one on the home screen")
+    for name, slug in db.execute("SELECT file_name, project FROM picture").fetchall():
+        if not (STORE / "images" / name).is_file():
+            stop(f"the picture '{name}' is not in store/images. Upload it there, or check the spelling (capitals count)", sql_help.line_of(sql, name))
+    for (slug,) in db.execute("SELECT slug FROM project WHERE slug NOT IN (SELECT project FROM picture WHERE position = 0)").fetchall():
+        stop(f"'{slug}' has no cover. Add a row to the picture list with number 0", sql_help.line_of(sql, slug))
     return db
 
 

@@ -1,19 +1,20 @@
+/* 🟢 HOW IT WORKS: remembers what the store installed. */
 #ifndef WS_REGISTRY_H
 #define WS_REGISTRY_H
 
-/* O que o WonkWorks já instalou/baixou, salvo em ux0:data/WonkWorks/installed.txt.
- * Serve para dizer se cada download está instalado, atualizado ou desatualizado. */
+/* What WonkWorks installed or downloaded, saved in ux0:data/WonkWorks/installed.txt. It tells if something is
+ * installed, up to date or old. */
 
 #define MAX_REG 128
 
 typedef struct {
     char slug[48];
-    int dl;              /* índice do download no post */
+    int dl;              /* which download of the project */
     int kind;            /* DL_VPK, DL_TRANS, DL_PLUGIN, DL_FILE */
-    char version[24];    /* versão instalada (a do store.json na hora) */
+    char version[24];    /* the installed version (what store.json said at that time) */
     char name[96];
     char path[160];      /* onde ficou: ux0:app/TID, ux0:rePatch/TID, ux0:Downloads/arquivo */
-    long long when;      /* segundos desde 2000, só para ordenar */
+    long long when;      /* seconds since 2000, only for sorting */
 } RegEntry;
 
 void reg_load(void);

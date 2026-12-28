@@ -20,9 +20,9 @@ void sync_request_image(const char *rel);
 int sync_state(void);
 /* Metadata progress (0..1). */
 float sync_progress(void);
-/* Se terminou com dados novos, copia para dst (e app) e devolve o número de posts; senão -1. */
+/* If it finished with new data, copies it to dst (and app) and gives back how many projects. Otherwise -1. */
 int sync_take(Post *dst, int max, AppRelease *app);
-/* Lê o store.json do cache do cartão (abrir rápido / sem internet). */
+/* Reads store.json from the memory card (opens fast, works without internet). */
 int store_load_cache(Post *dst, int max, AppRelease *app);
 
 #endif

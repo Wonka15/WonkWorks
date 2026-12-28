@@ -1,3 +1,5 @@
+/* 🟢 HOW IT WORKS: reads data/catalog.txt, the small catalog inside the VPK, for the first start without internet. */
+/* 🔴 DEBUG: If a project is wrong only on the very first start, run python3 tools/store_db.py and build a new VPK. */
 #include "catalog.h"
 
 #include <stdio.h>
@@ -14,7 +16,7 @@ static char *dup(const char *s) {
     return d;
 }
 
-/* Divide "a|b|c" em até três partes (o texto original é copiado). */
+/* Splits "a|b|c" into up to three parts. The original text is copied. */
 static Pair split(const char *v) {
     Pair p = {0};
     char *s = dup(v), *x = strchr(s, '|');
@@ -113,7 +115,7 @@ int catalog_load(const char *path) {
         else if (!strcmp(k, "shots")) p->shots = atoi(v);
         else if (!strcmp(k, "video")) p->video = dup(v);
         else {
-            /* chaves com idioma: campo.pt / campo.en */
+            /* keys with a language: field.pt or field.en */
             char *dot = strrchr(line, '.');
             if (!dot) continue;
             *dot = 0;
@@ -142,7 +144,7 @@ int catalog_load(const char *path) {
         }
     }
     fclose(f);
-    /* Campos vazios caem no outro idioma, como no site. */
+    /* An empty text uses the other language. */
     for (int i = 0; i < g_nposts; i++) {
         PostText *a = &g_posts[i].t[0], *b = &g_posts[i].t[1];
         for (int r = 0; r < 2; r++) {

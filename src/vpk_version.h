@@ -1,3 +1,4 @@
+/* 🟢 HOW IT WORKS: compares two version numbers, to know if a download is newer than what is installed. */
 #ifndef WS_VPK_VERSION_H
 #define WS_VPK_VERSION_H
 
