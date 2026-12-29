@@ -19,8 +19,8 @@
 2. Copy it to your Vita and install it with VitaShell. It asks for extended permissions, because a store installs apps.
 3. Open WonkWorks and press **Triangle** to load the newest projects.
 
-You need a Vita or PS TV that can run homebrew. This is an early version that **has not been confirmed on a real Vita yet**, so
-if something breaks, please [open an issue](../../issues).
+You need a Vita or PS TV that can run homebrew. Version 1.2.0 runs on a real Vita, music included. It is still young, so if
+something breaks, please [open an issue](../../issues).
 
 ## Want to change something?
 
