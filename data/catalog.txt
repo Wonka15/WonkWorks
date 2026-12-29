@@ -45,6 +45,46 @@ info.pt	Players|1, or 2 online
 link.pt	GitHub|https://github.com/Wonka15/gultchknights1
 shots	0
 end	
+post	gravity-bunny-blitz
+cat	traducoes
+subcat	
+group	0
+date	2026-12-29
+progress	30
+title.en	Gravity Bunny Blitz
+tag.en	Game · Godot 4 · PS Vita
+status.en	First test version
+desc.en	A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.
+feature_text.en	A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.
+about.en	Captain Grumble, a very grumpy astronaut, has taken over the space station. Run, jump and float through it, collect carrots, and get it back. Early version 0.1 with two levels and a boss. All art and sounds are original.
+sec.en	Before you install
+para.en	This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.
+sec.en	How to play
+item.en	Cross jumps. Press it again in the air and hold it to float
+item.en	Square shoots. Hold it until it glows for a Blitz shot
+item.en	Floating uses energy. It comes back on the ground
+info.en	Status|First test version
+info.en	Engine|Godot 4, Vita port by WolffsRoom
+info.en	Players|1
+link.en	GitHub|https://github.com/Wonka15/Gravity-Bunny-Blitz-
+title.pt	Gravity Bunny Blitz
+tag.pt	Game · Godot 4 · PS Vita
+status.pt	First test version
+desc.pt	A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.
+feature_text.pt	A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.
+about.pt	Captain Grumble, a very grumpy astronaut, has taken over the space station. Run, jump and float through it, collect carrots, and get it back. Early version 0.1 with two levels and a boss. All art and sounds are original.
+sec.pt	Before you install
+para.pt	This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.
+sec.pt	How to play
+item.pt	Cross jumps. Press it again in the air and hold it to float
+item.pt	Square shoots. Hold it until it glows for a Blitz shot
+item.pt	Floating uses energy. It comes back on the ground
+info.pt	Status|First test version
+info.pt	Engine|Godot 4, Vita port by WolffsRoom
+info.pt	Players|1
+link.pt	GitHub|https://github.com/Wonka15/Gravity-Bunny-Blitz-
+shots	0
+end	
 post	sonic-cd-vita
 cat	ports
 subcat	
