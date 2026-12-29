@@ -121,30 +121,32 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('gravity-bunny-blitz', 'Gravity Bunny Blitz', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'First test version',
-   'A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.',
-   'Captain Grumble, a very grumpy astronaut, has taken over the space station. Run, jump and float through it, collect carrots, and get it back. Early version 0.1 with two levels and a boss. All art and sounds are original.',
-   30, 'Wonka15', 0, '2026-12-29', NULL, 15);
+   'Game · Godot 4 · PS Vita', 'Test version 0.2',
+   'A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.',
+   'Captain Grumble, a very grumpy astronaut, has taken over the space station. Six levels, each with its own world and song: low gravity, skunks with gas guns, dark tunnels with night goggles, and a street behind the street. Dress up your rabbit, and play Bubble Battle against the computer or friends over Wi-Fi. All art and sounds are original.',
+   55, 'Wonka15', 0, '2026-12-29', '2026-12-29', 15);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('gravity-bunny-blitz', 1, 'vpk', 'Gravity Bunny Blitz 0.1', '0.10',
-   'https://github.com/Wonka15/Gravity-Bunny-Blitz-/releases/download/v0.1.0/GravityBunnyBlitz.vpk',
-   'GravityBunnyBlitz.vpk', 25741761, 'GBBLZ0001', 0,
+  ('gravity-bunny-blitz', 1, 'vpk', 'Gravity Bunny Blitz 0.2', '0.20',
+   'https://github.com/Wonka15/Gravity-Bunny-Blitz-/raw/downloads/GravityBunnyBlitz.vpk',
+   'GravityBunnyBlitz.vpk', 35609899, 'GBBLZ0001', 0,
    'https://github.com/Wonka15/Gravity-Bunny-Blitz-#readme');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('gravity-bunny-blitz', 1, 'section', 'Before you install'),
-  ('gravity-bunny-blitz', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
+  ('gravity-bunny-blitz', 2, 'text',    'This is a test version. 0.1 runs on a real Vita. Nobody has tried 0.2 on one yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
   ('gravity-bunny-blitz', 3, 'section', 'How to play'),
   ('gravity-bunny-blitz', 4, 'bullet',  'Cross jumps. Press it again in the air and hold it to float'),
   ('gravity-bunny-blitz', 5, 'bullet',  'Square shoots. Hold it until it glows for a Blitz shot'),
-  ('gravity-bunny-blitz', 6, 'bullet',  'Floating uses energy. It comes back on the ground');
+  ('gravity-bunny-blitz', 6, 'bullet',  'Floating uses energy. It comes back on the ground'),
+  ('gravity-bunny-blitz', 7, 'bullet',  'Triangle switches the night goggles on, or throws a friend');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('gravity-bunny-blitz', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
-  ('gravity-bunny-blitz', 2, 'Players', '1');
+  ('gravity-bunny-blitz', 2, 'Players', '1 to 4 over Wi-Fi');
 INSERT INTO link (project, position, label, url) VALUES
   ('gravity-bunny-blitz', 1, 'GitHub', 'https://github.com/Wonka15/Gravity-Bunny-Blitz-');
 INSERT INTO picture (project, position, file_name) VALUES
   ('gravity-bunny-blitz', 0, 'gravity-bunny-blitz.png'),
   ('gravity-bunny-blitz', 1, 'gravity-bunny-blitz-1.png'),
-  ('gravity-bunny-blitz', 2, 'gravity-bunny-blitz-2.png');
+  ('gravity-bunny-blitz', 2, 'gravity-bunny-blitz-2.png'),
+  ('gravity-bunny-blitz', 3, 'gravity-bunny-blitz-3.png');

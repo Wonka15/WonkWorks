@@ -170,16 +170,16 @@
    "subcategoria": "",
    "grupo": 0,
    "data": "2026-12-29",
-   "atualizado_em": "",
+   "atualizado_em": "2026-12-29",
    "destaque": false,
    "autor": "Wonka15",
    "pt": {
     "titulo": "Gravity Bunny Blitz",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "First test version",
-    "resumo": "A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.",
-    "chamada": "A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.",
-    "sobre": "Captain Grumble, a very grumpy astronaut, has taken over the space station. Run, jump and float through it, collect carrots, and get it back. Early version 0.1 with two levels and a boss. All art and sounds are original.",
+    "status": "Test version 0.2",
+    "resumo": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
+    "chamada": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
+    "sobre": "Captain Grumble, a very grumpy astronaut, has taken over the space station. Six levels, each with its own world and song: low gravity, skunks with gas guns, dark tunnels with night goggles, and a street behind the street. Dress up your rabbit, and play Bubble Battle against the computer or friends over Wi-Fi. All art and sounds are original.",
     "blocos": [
      [
       "sec",
@@ -187,7 +187,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.1 runs on a real Vita. Nobody has tried 0.2 on one yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -204,12 +204,16 @@
      [
       "item",
       "Floating uses energy. It comes back on the ground"
+     ],
+     [
+      "item",
+      "Triangle switches the night goggles on, or throws a friend"
      ]
     ],
     "ficha": [
      [
       "Status",
-      "First test version"
+      "Test version 0.2"
      ],
      [
       "Engine",
@@ -217,7 +221,7 @@
      ],
      [
       "Players",
-      "1"
+      "1 to 4 over Wi-Fi"
      ]
     ],
     "links": [
@@ -230,10 +234,10 @@
    "en": {
     "titulo": "Gravity Bunny Blitz",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "First test version",
-    "resumo": "A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.",
-    "chamada": "A 2D space platformer. You are a bunny with a neon blaster and an antigravity bubble.",
-    "sobre": "Captain Grumble, a very grumpy astronaut, has taken over the space station. Run, jump and float through it, collect carrots, and get it back. Early version 0.1 with two levels and a boss. All art and sounds are original.",
+    "status": "Test version 0.2",
+    "resumo": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
+    "chamada": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
+    "sobre": "Captain Grumble, a very grumpy astronaut, has taken over the space station. Six levels, each with its own world and song: low gravity, skunks with gas guns, dark tunnels with night goggles, and a street behind the street. Dress up your rabbit, and play Bubble Battle against the computer or friends over Wi-Fi. All art and sounds are original.",
     "blocos": [
      [
       "sec",
@@ -241,7 +245,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.1 runs on a real Vita. Nobody has tried 0.2 on one yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -258,12 +262,16 @@
      [
       "item",
       "Floating uses energy. It comes back on the ground"
+     ],
+     [
+      "item",
+      "Triangle switches the night goggles on, or throws a friend"
      ]
     ],
     "ficha": [
      [
       "Status",
-      "First test version"
+      "Test version 0.2"
      ],
      [
       "Engine",
@@ -271,7 +279,7 @@
      ],
      [
       "Players",
-      "1"
+      "1 to 4 over Wi-Fi"
      ]
     ],
     "links": [
@@ -281,28 +289,29 @@
      ]
     ]
    },
-   "capa": "store/gravity-bunny-blitz/cover-43e7192b.png",
+   "capa": "store/gravity-bunny-blitz/cover-5c26a83c.png",
    "capturas": [
-    "store/gravity-bunny-blitz/shot1-6dfda856.png",
-    "store/gravity-bunny-blitz/shot2-590a1e52.png"
+    "store/gravity-bunny-blitz/shot1-ef4d168f.png",
+    "store/gravity-bunny-blitz/shot2-f1c4ebe6.png",
+    "store/gravity-bunny-blitz/shot3-a53cc9f2.png"
    ],
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Gravity Bunny Blitz 0.1",
-     "url": "https://github.com/Wonka15/Gravity-Bunny-Blitz-/releases/download/v0.1.0/GravityBunnyBlitz.vpk",
-     "versao": "0.10",
+     "nome": "Gravity Bunny Blitz 0.2",
+     "url": "https://github.com/Wonka15/Gravity-Bunny-Blitz-/raw/downloads/GravityBunnyBlitz.vpk",
+     "versao": "0.20",
      "arquivo": "GravityBunnyBlitz.vpk",
      "instrucoes": "https://github.com/Wonka15/Gravity-Bunny-Blitz-#readme",
-     "tamanho": 25741761,
+     "tamanho": 35609899,
      "precisa_dados": false,
      "titleids": [
       "GBBLZ0001"
      ]
     }
    ],
-   "progresso": 30,
-   "novidade": "Release"
+   "progresso": 55,
+   "novidade": "Update"
   },
   {
    "slug": "sonic-cd-vita",
