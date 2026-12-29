@@ -3630,8 +3630,8 @@ static void draw_settings(void) {
     static const int groups[3] = {S_SET_CAT_AUDIO, S_SET_CAT_VISUAL, S_SET_CAT_GENERAL};
     static const int options[SET_COUNT] = {S_SET_SFX, S_SET_MUSIC, S_SET_OST, S_SET_LANG, S_SET_BRIGHT, -1};
     static const char *tracks[2][AUDIO_OST_COUNT] = {
-        {"", "Original", "Morning", "Afternoon", "Night", "Default", "Dawn"},
-        {"", "Original", "Manhã", "Tarde", "Noite", "Padrão", "Madrugada"}};
+        {"", "Arcade", "Morning", "Afternoon", "Night", "WonkWorks", "Dawn"},
+        {"", "Arcade", "Manhã", "Tarde", "Noite", "WonkWorks", "Madrugada"}};
 
     for (int r = 0; r < rows; ++r) {
         float stagger = fmaxf(0.f, fminf(1.f, (float)((e - r * .038) / .20)));

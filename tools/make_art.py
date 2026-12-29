@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """🟢 HOW IT WORKS: draws the store's own pictures and music: the navy wallpaper, glass pieces, text, icons, logo,
-home screen art and five music loops. Run it only to change them:  python3 tools/make_art.py  (needs Pillow and numpy)
+home screen art. The songs are in tools/make_music.py. Run it only to change them:  python3 tools/make_art.py  (needs Pillow and numpy)
 🟣 BEGINNER TIP: change LIGHTS to move or recolor the light behind the glass. ICE is the color of the logo.
 🔴 DEBUG: the corner sizes here must match the numbers in src/glass.c."""
 import math
@@ -279,46 +279,5 @@ def pictures():
 RATE = 24000
 
 
-def loop(name, beats_per_minute, chords, wave, gap):
-    """One calm 8-bar loop: a soft bass, a slow pad and little plucked notes. It ends where it began."""
-    beat = int(RATE * 60 / beats_per_minute)
-    length = beat * 4 * len(chords)
-    out = np.zeros(length)
-
-    def note(start, seconds, midi, volume, sharp):
-        n = int(seconds * RATE)
-        t = np.arange(n) / RATE
-        f = 440 * 2 ** ((midi - 69) / 12)
-        tone = np.sin(math.tau * f * t) + sharp * np.sin(math.tau * f * 2 * t) / 2 + sharp * np.sin(math.tau * f * 3 * t) / 3
-        shape = np.minimum(1, t / .012) * np.exp(-t * 3.2 / seconds)
-        np.add.at(out, (start + np.arange(n)) % length, tone * shape * volume)  # Wraps around, so the loop has no seam.
-
-    for bar, chord in enumerate(chords):
-        at = bar * beat * 4
-        note(at, 2.4, chord[0] - 12, .34, .3)
-        note(at + beat * 2, 1.6, chord[0] - 12, .22, .3)
-        for tone in chord:
-            note(at, 3.2, tone, .08, .1)
-        for step in range(8):
-            if (step + bar) % gap:
-                note(at + step * beat // 2, .8, chord[wave[(step + bar) % len(wave)] % len(chord)] + 12, .12, .5)
-    out *= .55 / np.abs(out).max()
-    (ROOT / "data/music" / f"{name}.pcm").write_bytes((out * 32767).astype("<i2").tobytes())
-
-
-def music():
-    major, minor = (0, 4, 7, 11), (0, 3, 7, 10)
-
-    def chords(*pairs):
-        return [[root + step for step in kind] for root, kind in pairs]
-
-    loop("morning", 84, chords((60, major), (57, minor), (65, major), (67, major)) * 2, (0, 1, 2, 3, 2, 1), 4)
-    loop("afternoon", 92, chords((62, major), (67, major), (59, minor), (69, major)) * 2, (0, 2, 1, 3), 5)
-    loop("night", 66, chords((57, minor), (53, major), (60, major), (55, major)) * 2, (0, 1, 2, 1), 3)
-    loop("dawn", 60, chords((53, major), (60, major), (62, minor), (58, major)) * 2, (0, 2, 3), 2)
-    loop("darkness", 72, chords((52, minor), (60, major), (55, major), (59, minor)) * 2, (0, 2, 1, 2), 3)
-
-
 if __name__ == "__main__":
     pictures()
-    music()

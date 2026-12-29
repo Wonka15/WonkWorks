@@ -38,17 +38,18 @@ static volatile int music_on = 1;
 static volatile int music_screen_ready = 0;
 
 /* ------------------------------------------------------------------
- * background music made by the app itself. A minor, 72 beats a minute, 16 bars (about 53 s): Am F Dm E, Am Bb Dm E,
- * twice. A deep triangle bass, a slow soft arpeggio and a few melody notes. The melody rests at the start of the
- * second round. The position is counted in samples, so the loop has no gap. */
-#define M_STEP (RATE * 60 / 72 / 4)   /* semicolcheia */
+ * "Arcade", the one song the app plays from code, by Wonka15's store: C minor, 126 beats a minute, 16 bars (about 30 s),
+ * Cm Ab Eb Bb, Cm Ab Fm G, twice. A hopping bass, fast broken chords like an old arcade machine, and a tune that rests
+ * at the start of the second round. The position is counted in samples, so the loop has no gap. */
+/* 🟣 BEGINNER TIP: notes are numbers. 60 is the middle C, 61 the next key up. tools/make_music.py has the other songs. */
+#define M_STEP (RATE * 60 / 126 / 4)   /* one sixteenth note */
 #define M_STEPS (16 * 16)
 #define M_VOICES 12
 static Voice mvoices[M_VOICES];
 static unsigned mpos;                 /* sample inside the loop */
 
 typedef struct { short step; signed char note, len, wave; float vol; } MEv;
-static MEv mev[400];
+static MEv mev[480];
 static int nmev;
 
 static float mtof(int m) { return 440.f * powf(2.f, (m - 69) / 12.f); }
@@ -58,34 +59,34 @@ static void mev_add(int step, int note, int len, int wave, float vol) {
 }
 
 static void music_build(void) {
-    /* Am F Dm E | Am Bb Dm E */
-    static const int bass[8] = {33, 29, 38, 40, 33, 34, 38, 40};
-    static const int chord[8][3] = {{57, 60, 64}, {53, 57, 60}, {50, 53, 57}, {52, 56, 59},
-                                    {57, 60, 64}, {53, 58, 62}, {50, 53, 57}, {52, 56, 59}};
-    /* melody: {bar, step, note, length} */
+    /* Cm Ab Eb Bb | Cm Ab Fm G */
+    static const int bass[8] = {36, 32, 39, 34, 36, 32, 41, 43};
+    static const int chord[8][3] = {{60, 63, 67}, {56, 60, 63}, {58, 63, 67}, {58, 62, 65},
+                                    {60, 63, 67}, {56, 60, 63}, {56, 60, 65}, {55, 59, 62}};
+    /* tune: {bar, step, note, length} */
     static const int mel[][4] = {
-        {0, 0, 72, 6}, {0, 6, 71, 2}, {0, 8, 69, 8},
-        {1, 0, 69, 4}, {1, 4, 72, 4}, {1, 8, 77, 8},
-        {2, 0, 76, 6}, {2, 6, 74, 2}, {2, 8, 72, 8},
-        {3, 0, 71, 8}, {3, 8, 68, 8},
-        {4, 0, 69, 12}, {4, 12, 64, 4},
-        {5, 0, 70, 6}, {5, 6, 69, 2}, {5, 8, 65, 8},
-        {6, 0, 65, 4}, {6, 4, 69, 4}, {6, 8, 74, 8},
-        {7, 0, 71, 4}, {7, 4, 72, 4}, {7, 8, 71, 4}, {7, 12, 68, 4},
+        {0, 0, 79, 3}, {0, 3, 75, 3}, {0, 6, 72, 2}, {0, 10, 74, 2}, {0, 12, 75, 4},
+        {1, 0, 80, 3}, {1, 3, 75, 3}, {1, 6, 72, 6},
+        {2, 0, 79, 3}, {2, 3, 77, 3}, {2, 6, 75, 2}, {2, 10, 70, 2}, {2, 12, 75, 4},
+        {3, 0, 77, 6}, {3, 8, 74, 2}, {3, 10, 70, 6},
+        {4, 0, 72, 2}, {4, 2, 75, 2}, {4, 4, 79, 4}, {4, 10, 82, 2}, {4, 12, 79, 4},
+        {5, 0, 80, 4}, {5, 6, 79, 2}, {5, 8, 75, 6},
+        {6, 0, 77, 3}, {6, 3, 80, 3}, {6, 6, 84, 4}, {6, 12, 80, 4},
+        {7, 0, 79, 6}, {7, 8, 74, 2}, {7, 10, 71, 2}, {7, 12, 67, 4},
     };
-    static const int arp[8] = {0, 1, 2, 1, 0, 1, 2, 1};
+    /* Which places of the bar the bass plays, and how many keys higher. */
+    static const int hop[6][2] = {{0, 0}, {3, 0}, {6, 12}, {8, 0}, {11, 7}, {14, 12}};
     nmev = 0;
     for (int rep = 0; rep < 2; rep++)
         for (int b = 0; b < 8; b++) {
             int base = (rep * 8 + b) * 16;
-            mev_add(base, bass[b], 15, W_TRI, .70f);          /* nota longa, o compasso todo */
-            mev_add(base + 12, bass[b] + 12, 3, W_TRI, .22f);  /* the octave again at the end of the bar */
-            for (int s = 0; s < 8; s++) mev_add(base + s * 2, chord[b][arp[s]], 2, W_P12, .07f);
+            for (int h = 0; h < 6; h++) mev_add(base + hop[h][0], bass[b] + 12 + hop[h][1], 2, W_TRI, .72f);
+            for (int s = 0; s < 16; s++) mev_add(base + s, chord[b][s % 3] + (s % 4 == 3 ? 12 : 0), 1, W_P12, .12f);
         }
     for (int rep = 0; rep < 2; rep++)
         for (unsigned i = 0; i < sizeof(mel) / sizeof(mel[0]); i++) {
             if (rep == 1 && mel[i][0] < 4) continue; /* a rest in the second round */
-            mev_add((rep * 8 + mel[i][0]) * 16 + mel[i][1], mel[i][2], mel[i][3], W_TRI, .42f);
+            mev_add((rep * 8 + mel[i][0]) * 16 + mel[i][1], mel[i][2], mel[i][3], W_P25, .40f);
         }
 }
 
@@ -111,7 +112,7 @@ static void music_step(int step) {
 /* Background OST: legacy IDs remain stable for existing preferences.
  * New standard Darkness is default; Automatic selects all four dayparts.
  * PCM is 24 kHz mono s16le, linearly resampled to the Vita 48 kHz port.
- * The original synthesized soundtrack remains unchanged and selectable. */
+ * Track 1 is "Arcade", which the app plays from code. */
 #define OST_AUTO 0
 #define OST_ORIGINAL 1
 #define OST_MORNING 2
