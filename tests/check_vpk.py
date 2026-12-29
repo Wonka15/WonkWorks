@@ -10,7 +10,7 @@ with zipfile.ZipFile(vpk) as z:
     names = set(z.namelist())
     for name in ("eboot.bin", "sce_sys/param.sfo", "sce_sys/icon0.png", "sce_sys/livearea/contents/bg0.png", "sce_sys/livearea/contents/startup.png",
                  "data/catalog.txt", "data/certs/cacert.pem", "data/tex/paw4.wrt", "data/tex/wallpaper.wrt", "data/tex/glass_pane.wrt", "data/tex/icons.wrt",
-                 "data/tex/font_t2.wrt", "data/tex/font_t2.wid", "updater_v2/data/tex/font_title.wrt", "updater_v2/data/tex/font_t4.wid", "data/music/night.pcm", "updater_v2/eboot.bin", "updater_v2/sce_sys/param.sfo"):
+                 "data/tex/font_t2.wrt", "data/tex/font_t2.wid", "updater_v2/data/tex/font_title.wrt", "updater_v2/data/tex/font_t4.wid", "data/music/bossa.pcm", "updater_v2/eboot.bin", "updater_v2/sce_sys/param.sfo"):
         assert name in names, f"{name} is missing"
     assert b"WNKI00001" in z.read("sce_sys/param.sfo") and b"WNKI00002" in z.read("updater_v2/sce_sys/param.sfo")
     for name in names:
