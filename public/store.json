@@ -325,10 +325,10 @@
    "pt": {
     "titulo": "Kickflip Bay",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.2",
+    "status": "Test version 0.3",
     "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
     "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
-    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Two-minute runs, 48 stars, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -336,7 +336,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.2 runs smoothly on a real Vita. 0.3 is new, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -352,17 +352,21 @@
      ],
      [
       "item",
-      "Hold L for a second set of tricks. R after a ramp is a revert"
+      "Hold L for a second set of tricks. R after a ramp is a revert. The menu Tricks shows them all"
      ],
      [
       "item",
       "Up then down quickly is a manual. It keeps a combo alive"
+     ],
+     [
+      "item",
+      "Hold Triangle behind a car to hold on, and let go to shoot past it"
      ]
     ],
     "ficha": [
      [
       "Status",
-      "Test version 0.2"
+      "Test version 0.3"
      ],
      [
       "Engine",
@@ -387,10 +391,10 @@
    "en": {
     "titulo": "Kickflip Bay",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.2",
+    "status": "Test version 0.3",
     "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
     "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
-    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Two-minute runs, 48 stars, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -398,7 +402,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.2 runs smoothly on a real Vita. 0.3 is new, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -414,17 +418,21 @@
      ],
      [
       "item",
-      "Hold L for a second set of tricks. R after a ramp is a revert"
+      "Hold L for a second set of tricks. R after a ramp is a revert. The menu Tricks shows them all"
      ],
      [
       "item",
       "Up then down quickly is a manual. It keeps a combo alive"
+     ],
+     [
+      "item",
+      "Hold Triangle behind a car to hold on, and let go to shoot past it"
      ]
     ],
     "ficha": [
      [
       "Status",
-      "Test version 0.2"
+      "Test version 0.3"
      ],
      [
       "Engine",
@@ -449,18 +457,18 @@
    "capa": "store/kickflip-bay/cover-4e8b1b50.png",
    "capturas": [
     "store/kickflip-bay/shot1-b0b6a6b1.png",
-    "store/kickflip-bay/shot2-bb948913.png",
+    "store/kickflip-bay/shot2-b764d3c9.png",
     "store/kickflip-bay/shot3-8e35b629.png"
    ],
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Kickflip Bay 0.2",
+     "nome": "Kickflip Bay 0.3",
      "url": "https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk",
-     "versao": "0.20",
+     "versao": "0.30",
      "arquivo": "KickflipBay.vpk",
      "instrucoes": "https://github.com/Wonka15/kickflip-bay#readme",
-     "tamanho": 27709885,
+     "tamanho": 31220081,
      "precisa_dados": false,
      "titleids": [
       "KFBY00001"

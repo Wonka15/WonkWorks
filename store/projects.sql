@@ -156,25 +156,26 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('kickflip-bay', 'Kickflip Bay', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.2',
+   'Game · Godot 4 · PS Vita', 'Test version 0.3',
    'Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.',
-   'A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Two-minute runs, 48 stars, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   'A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
    55, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 16);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.2', '0.20',
+  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.3', '0.30',
    'https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk',
-   'KickflipBay.vpk', 27709885, 'KFBY00001', 0,
+   'KickflipBay.vpk', 31220081, 'KFBY00001', 0,
    'https://github.com/Wonka15/kickflip-bay#readme');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay', 1, 'section', 'Before you install'),
-  ('kickflip-bay', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
+  ('kickflip-bay', 2, 'text',    'This is a test version. 0.2 runs smoothly on a real Vita. 0.3 is new, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
   ('kickflip-bay', 3, 'section', 'How to play'),
   ('kickflip-bay', 4, 'bullet',  'Hold Cross to crouch, let go to ollie. You push by yourself'),
   ('kickflip-bay', 5, 'bullet',  'Square flips, Circle grabs, Triangle grinds. The direction picks the trick'),
-  ('kickflip-bay', 6, 'bullet',  'Hold L for a second set of tricks. R after a ramp is a revert'),
-  ('kickflip-bay', 7, 'bullet',  'Up then down quickly is a manual. It keeps a combo alive');
+  ('kickflip-bay', 6, 'bullet',  'Hold L for a second set of tricks. R after a ramp is a revert. The menu Tricks shows them all'),
+  ('kickflip-bay', 7, 'bullet',  'Up then down quickly is a manual. It keeps a combo alive'),
+  ('kickflip-bay', 8, 'bullet',  'Hold Triangle behind a car to hold on, and let go to shoot past it');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('kickflip-bay', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('kickflip-bay', 2, 'Players', '1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita'),
