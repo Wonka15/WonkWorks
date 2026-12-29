@@ -14,9 +14,12 @@ about.en	Red knights against blue knights in a canyon. Play against bots or with
 sec.en	Before you install
 para.en	It needs the kubridge plugin. The help page shows how to add it, step by step.
 sec.en	What is in it
-item.en	Slayer, Capture the Flag, King of the Hill, Free for All and Snipers
+item.en	Slayer, Capture the Flag, King of the Hill, Free for All, Snipers, zombies and Hammerball
 item.en	Bots for both teams, and online play with a friend
-item.en	Forge: build, save and load your own maps
+item.en	Forge: build your own maps, on empty land or on a finished map
+sec.en	New in 0.6.3
+item.en	Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1
+item.en	Buildings no longer disappear, Forge is easier, and the guns sound better
 info.en	Status|Playable
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, or 2 online
@@ -30,9 +33,12 @@ about.pt	Red knights against blue knights in a canyon. Play against bots or with
 sec.pt	Before you install
 para.pt	It needs the kubridge plugin. The help page shows how to add it, step by step.
 sec.pt	What is in it
-item.pt	Slayer, Capture the Flag, King of the Hill, Free for All and Snipers
+item.pt	Slayer, Capture the Flag, King of the Hill, Free for All, Snipers, zombies and Hammerball
 item.pt	Bots for both teams, and online play with a friend
-item.pt	Forge: build, save and load your own maps
+item.pt	Forge: build your own maps, on empty land or on a finished map
+sec.pt	New in 0.6.3
+item.pt	Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1
+item.pt	Buildings no longer disappear, Forge is easier, and the guns sound better
 info.pt	Status|Playable
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, or 2 online

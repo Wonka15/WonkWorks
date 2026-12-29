@@ -56,9 +56,9 @@ VALUES
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('gulch-knights', 1, 'vpk', 'Gulch Knights 0.3.1', '0.31',
+  ('gulch-knights', 1, 'vpk', 'Gulch Knights 0.6.3', '0.63',
    'https://github.com/Wonka15/gultchknights1/raw/downloads/GulchKnights.vpk',
-   'GulchKnights.vpk', 24417236, 'GLCHK0001', 0,
+   'GulchKnights.vpk', 25940780, 'GLCHK0001', 0,
    'https://github.com/Wonka15/gultchknights1/tree/downloads');
 
 -- 🟢 The text on a project's page. section is a heading, text a paragraph, bullet a list item.
@@ -66,9 +66,12 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('gulch-knights', 1, 'section', 'Before you install'),
   ('gulch-knights', 2, 'text',    'It needs the kubridge plugin. The help page shows how to add it, step by step.'),
   ('gulch-knights', 3, 'section', 'What is in it'),
-  ('gulch-knights', 4, 'bullet',  'Slayer, Capture the Flag, King of the Hill, Free for All and Snipers'),
+  ('gulch-knights', 4, 'bullet',  'Slayer, Capture the Flag, King of the Hill, Free for All, Snipers, zombies and Hammerball'),
   ('gulch-knights', 5, 'bullet',  'Bots for both teams, and online play with a friend'),
-  ('gulch-knights', 6, 'bullet',  'Forge: build, save and load your own maps'),
+  ('gulch-knights', 6, 'bullet',  'Forge: build your own maps, on empty land or on a finished map'),
+  ('gulch-knights', 7, 'section', 'New in 0.6.3'),
+  ('gulch-knights', 8, 'bullet',  'Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1'),
+  ('gulch-knights', 9, 'bullet',  'Buildings no longer disappear, Forge is easier, and the guns sound better'),
 
   ('sonic-cd-vita', 1, 'section', 'What you need'),
   ('sonic-cd-vita', 2, 'bullet',  'Data.rsdk from your own copy of Sonic CD. It is never included'),

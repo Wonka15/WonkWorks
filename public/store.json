@@ -31,7 +31,7 @@
      ],
      [
       "item",
-      "Slayer, Capture the Flag, King of the Hill, Free for All and Snipers"
+      "Slayer, Capture the Flag, King of the Hill, Free for All, Snipers, zombies and Hammerball"
      ],
      [
       "item",
@@ -39,7 +39,19 @@
      ],
      [
       "item",
-      "Forge: build, save and load your own maps"
+      "Forge: build your own maps, on empty land or on a finished map"
+     ],
+     [
+      "sec",
+      "New in 0.6.3"
+     ],
+     [
+      "item",
+      "Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1"
+     ],
+     [
+      "item",
+      "Buildings no longer disappear, Forge is easier, and the guns sound better"
      ]
     ],
     "ficha": [
@@ -85,7 +97,7 @@
      ],
      [
       "item",
-      "Slayer, Capture the Flag, King of the Hill, Free for All and Snipers"
+      "Slayer, Capture the Flag, King of the Hill, Free for All, Snipers, zombies and Hammerball"
      ],
      [
       "item",
@@ -93,7 +105,19 @@
      ],
      [
       "item",
-      "Forge: build, save and load your own maps"
+      "Forge: build your own maps, on empty land or on a finished map"
+     ],
+     [
+      "sec",
+      "New in 0.6.3"
+     ],
+     [
+      "item",
+      "Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1"
+     ],
+     [
+      "item",
+      "Buildings no longer disappear, Forge is easier, and the guns sound better"
      ]
     ],
     "ficha": [
@@ -125,12 +149,12 @@
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Gulch Knights 0.3.1",
+     "nome": "Gulch Knights 0.6.3",
      "url": "https://github.com/Wonka15/gultchknights1/raw/downloads/GulchKnights.vpk",
-     "versao": "0.31",
+     "versao": "0.63",
      "arquivo": "GulchKnights.vpk",
      "instrucoes": "https://github.com/Wonka15/gultchknights1/tree/downloads",
-     "tamanho": 24417236,
+     "tamanho": 25940780,
      "precisa_dados": false,
      "titleids": [
       "GLCHK0001"
