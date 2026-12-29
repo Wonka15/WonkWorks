@@ -198,11 +198,11 @@ file(GLOB_RECURSE ws_data RELATIVE ${CMAKE_SOURCE_DIR}
   ${CMAKE_SOURCE_DIR}/data/tex/*
   ${CMAKE_SOURCE_DIR}/data/download-icons/*.png
   ${CMAKE_SOURCE_DIR}/data/catalog.txt
-  ${CMAKE_SOURCE_DIR}/data/music/morning.pcm
-  ${CMAKE_SOURCE_DIR}/data/music/afternoon.pcm
-  ${CMAKE_SOURCE_DIR}/data/music/night.pcm
-  ${CMAKE_SOURCE_DIR}/data/music/darkness.pcm
-  ${CMAKE_SOURCE_DIR}/data/music/dawn.pcm)
+  ${CMAKE_SOURCE_DIR}/data/music/parade.pcm
+  ${CMAKE_SOURCE_DIR}/data/music/garage.pcm
+  ${CMAKE_SOURCE_DIR}/data/music/bossa.pcm
+  ${CMAKE_SOURCE_DIR}/data/music/sunset.pcm
+  ${CMAKE_SOURCE_DIR}/data/music/cloud.pcm)
 set(ws_files)
 if(WS_R2_TEST)
   list(APPEND ws_files "${CMAKE_SOURCE_DIR}/data/certs/r2-ca.pem" data/certs/r2-ca.pem)

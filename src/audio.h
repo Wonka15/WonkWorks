@@ -12,7 +12,6 @@ int audio_enabled(void);
 #define AUDIO_OST_COUNT 7
 void audio_set_ost_mode(int mode);
 int audio_ost_mode(void);
-void audio_ost_refresh_clock(void);
 void audio_set_music(int on);     /* background music (loops) */
 int audio_music(void);
 void sfx(const char *name);

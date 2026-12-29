@@ -4,7 +4,6 @@
 #include "audio.h"
 
 #include <psp2/audioout.h>
-#include <psp2/rtc.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/kernel/threadmgr.h>
 #include <math.h>
@@ -38,18 +37,18 @@ static volatile int music_on = 1;
 static volatile int music_screen_ready = 0;
 
 /* ------------------------------------------------------------------
- * "Arcade", the one song the app plays from code, by Wonka15's store: C minor, 126 beats a minute, 16 bars (about 30 s),
- * Cm Ab Eb Bb, Cm Ab Fm G, twice. A hopping bass, fast broken chords like an old arcade machine, and a tune that rests
- * at the start of the second round. The position is counted in samples, so the loop has no gap. */
+ * "Pixel Cafe", the one song the app plays from code, like an old game machine: a slow chip bossa nova in F, 112 beats a
+ * minute, 16 bars (about 34 s): Fmaj7 F#dim Gm7 C7, Am7 D7 Gm7 C7, twice. The tune rests at the start of the second
+ * round. The position is counted in samples, so the loop has no gap. */
 /* 🟣 BEGINNER TIP: notes are numbers. 60 is the middle C, 61 the next key up. tools/make_music.py has the other songs. */
-#define M_STEP (RATE * 60 / 126 / 4)   /* one sixteenth note */
+#define M_STEP (RATE * 60 / 112 / 4)   /* one sixteenth note */
 #define M_STEPS (16 * 16)
 #define M_VOICES 12
 static Voice mvoices[M_VOICES];
 static unsigned mpos;                 /* sample inside the loop */
 
 typedef struct { short step; signed char note, len, wave; float vol; } MEv;
-static MEv mev[480];
+static MEv mev[640];
 static int nmev;
 
 static float mtof(int m) { return 440.f * powf(2.f, (m - 69) / 12.f); }
@@ -59,34 +58,39 @@ static void mev_add(int step, int note, int len, int wave, float vol) {
 }
 
 static void music_build(void) {
-    /* Cm Ab Eb Bb | Cm Ab Fm G */
-    static const int bass[8] = {36, 32, 39, 34, 36, 32, 41, 43};
-    static const int chord[8][3] = {{60, 63, 67}, {56, 60, 63}, {58, 63, 67}, {58, 62, 65},
-                                    {60, 63, 67}, {56, 60, 63}, {56, 60, 65}, {55, 59, 62}};
+    /* Fmaj7 F#dim Gm7 C7 | Am7 D7 Gm7 C7: the bass plays the first note, then the fifth. */
+    static const int bass[8][2] = {{41, 48}, {42, 48}, {43, 50}, {36, 43}, {45, 40}, {38, 45}, {43, 50}, {36, 43}};
+    static const int chord[8][3] = {{57, 60, 64}, {57, 60, 63}, {58, 62, 65}, {58, 62, 64},
+                                    {55, 60, 64}, {54, 60, 63}, {58, 62, 65}, {58, 62, 64}};
     /* tune: {bar, step, note, length} */
     static const int mel[][4] = {
-        {0, 0, 79, 3}, {0, 3, 75, 3}, {0, 6, 72, 2}, {0, 10, 74, 2}, {0, 12, 75, 4},
-        {1, 0, 80, 3}, {1, 3, 75, 3}, {1, 6, 72, 6},
-        {2, 0, 79, 3}, {2, 3, 77, 3}, {2, 6, 75, 2}, {2, 10, 70, 2}, {2, 12, 75, 4},
-        {3, 0, 77, 6}, {3, 8, 74, 2}, {3, 10, 70, 6},
-        {4, 0, 72, 2}, {4, 2, 75, 2}, {4, 4, 79, 4}, {4, 10, 82, 2}, {4, 12, 79, 4},
-        {5, 0, 80, 4}, {5, 6, 79, 2}, {5, 8, 75, 6},
-        {6, 0, 77, 3}, {6, 3, 80, 3}, {6, 6, 84, 4}, {6, 12, 80, 4},
-        {7, 0, 79, 6}, {7, 8, 74, 2}, {7, 10, 71, 2}, {7, 12, 67, 4},
+        {0, 0, 81, 5}, {0, 6, 79, 2}, {0, 8, 76, 3}, {0, 12, 72, 4},
+        {1, 0, 75, 6}, {1, 8, 72, 2}, {1, 10, 69, 6},
+        {2, 0, 70, 3}, {2, 3, 74, 3}, {2, 6, 77, 4}, {2, 12, 74, 4},
+        {3, 0, 76, 6}, {3, 8, 74, 2}, {3, 10, 70, 5},
+        {4, 0, 72, 3}, {4, 3, 76, 3}, {4, 6, 79, 5}, {4, 12, 76, 4},
+        {5, 0, 78, 6}, {5, 8, 75, 2}, {5, 10, 72, 5},
+        {6, 0, 74, 3}, {6, 3, 77, 3}, {6, 6, 81, 5}, {6, 12, 82, 4},
+        {7, 0, 79, 8}, {7, 10, 76, 2}, {7, 12, 79, 3},
     };
-    /* Which places of the bar the bass plays, and how many keys higher. */
-    static const int hop[6][2] = {{0, 0}, {3, 0}, {6, 12}, {8, 0}, {11, 7}, {14, 12}};
+    /* When the chords are played: the bossa nova pattern. */
+    static const int comp[5][2] = {{0, 2}, {4, 2}, {6, 3}, {10, 2}, {14, 2}};
     nmev = 0;
     for (int rep = 0; rep < 2; rep++)
         for (int b = 0; b < 8; b++) {
             int base = (rep * 8 + b) * 16;
-            for (int h = 0; h < 6; h++) mev_add(base + hop[h][0], bass[b] + 12 + hop[h][1], 2, W_TRI, .72f);
-            for (int s = 0; s < 16; s++) mev_add(base + s, chord[b][s % 3] + (s % 4 == 3 ? 12 : 0), 1, W_P12, .12f);
+            mev_add(base, bass[b][0] + 12, 5, W_TRI, .84f);
+            mev_add(base + 6, bass[b][1] + 12, 2, W_TRI, .68f);
+            mev_add(base + 8, bass[b][1] + 12, 5, W_TRI, .78f);
+            mev_add(base + 14, bass[b][0] + 12, 2, W_TRI, .68f);
+            for (int c = 0; c < 5; c++)
+                for (int k = 0; k < 3; k++) mev_add(base + comp[c][0], chord[b][k] + 12, comp[c][1], W_P25, .095f);
+            for (int s = 2; s < 16; s += 4) mev_add(base + s, 60, 1, W_NOISE, .05f); /* a soft shaker */
         }
     for (int rep = 0; rep < 2; rep++)
         for (unsigned i = 0; i < sizeof(mel) / sizeof(mel[0]); i++) {
             if (rep == 1 && mel[i][0] < 4) continue; /* a rest in the second round */
-            mev_add((rep * 8 + mel[i][0]) * 16 + mel[i][1], mel[i][2], mel[i][3], W_P25, .40f);
+            mev_add((rep * 8 + mel[i][0]) * 16 + mel[i][1], mel[i][2], mel[i][3], W_P50, .30f);
         }
 }
 
@@ -109,18 +113,16 @@ static void music_step(int step) {
     }
 }
 
-/* Background OST: legacy IDs remain stable for existing preferences.
- * New standard Darkness is default; Automatic selects all four dayparts.
- * PCM is 24 kHz mono s16le, linearly resampled to the Vita 48 kHz port.
- * Track 1 is "Arcade", which the app plays from code. */
-#define OST_AUTO 0
-#define OST_ORIGINAL 1
-#define OST_MORNING 2
-#define OST_AFTERNOON 3
-#define OST_NIGHT 4
-#define OST_DARKNESS 5
-#define OST_DAWN 6
-#define OST_LAST OST_DAWN
+/* ------------------------------------------------------------------ songs
+ * 🟢 HOW IT WORKS: song 0 is the jukebox: it plays every song twice, then goes on to the next one. Song 1 is played from
+ * code. The others are files in data/music, made by tools/make_music.py: 24 kHz, one channel.
+ * 🟣 BEGINNER TIP: the names people see are in "tracks" in src/main.c, in the same order as here. */
+enum { OST_JUKEBOX, OST_CHIP, OST_PARADE, OST_GARAGE, OST_BOSSA, OST_SUNSET, OST_CLOUD };
+#define OST_FIRST_FILE OST_PARADE
+#define OST_LAST OST_CLOUD
+static const char *const song_files[AUDIO_OST_COUNT] = {
+    NULL, NULL, "app0:data/music/parade.pcm", "app0:data/music/garage.pcm", "app0:data/music/bossa.pcm",
+    "app0:data/music/sunset.pcm", "app0:data/music/cloud.pcm"};
 #define PCM_BLOCK 4096
 #define PCM_PRELOAD_MAX (4 * 1024 * 1024)
 #define PCM_PRELOAD_BUDGET (10 * 1024 * 1024)
@@ -134,10 +136,10 @@ static unsigned ost_pcm_samples[AUDIO_OST_COUNT];
 static const int16_t *pcm_memory;
 static unsigned pcm_memory_samples, pcm_memory_pos;
 #define OST_FADE_SAMPLES (RATE / 6)
-static volatile int ost_mode = OST_DARKNESS;
-static volatile int ost_desired = OST_DARKNESS;
+static volatile int ost_mode = OST_JUKEBOX;
+static volatile int ost_desired = OST_PARADE;
 static volatile int ost_restart;
-static int ost_hour = -1;
+static int rounds;                  /* how often this song has been played to its end */
 static int active_track = -1;       /* owns PCM state: audio thread only */
 static int missing_track = -1;      /* avoid rapid reopening on failure */
 static int fade_phase = 0;          /* 0=stable, 1=out, 2=in */
@@ -148,14 +150,9 @@ static int pcm_used, pcm_at;
 static int16_t pcm_a, pcm_b;
 static int pcm_half;
 static void ost_preload_pcm(void) {
-    static const char *paths[AUDIO_OST_COUNT] = {
-        NULL, NULL, "app0:data/music/morning.pcm",
-        "app0:data/music/afternoon.pcm", "app0:data/music/night.pcm",
-        "app0:data/music/darkness.pcm", "app0:data/music/dawn.pcm"
-    };
     unsigned preloaded=0;
-    for (int track=OST_MORNING; track<=OST_LAST; track++) {
-        SceUID fd=sceIoOpen(paths[track],SCE_O_RDONLY,0);
+    for (int track=OST_FIRST_FILE; track<=OST_LAST; track++) {
+        SceUID fd=sceIoOpen(song_files[track],SCE_O_RDONLY,0);
         if (fd<0) continue;
         SceOff bytes=sceIoLseek(fd,0,SCE_SEEK_END);
         sceIoLseek(fd,0,SCE_SEEK_SET);
@@ -181,10 +178,17 @@ static void ost_preload_pcm(void) {
 }
 
 
+/* A song has reached its end. The jukebox goes on after two rounds, any other choice plays it again. */
+static void song_ended(void) {
+    if (++rounds < 2 || ost_mode != OST_JUKEBOX || !active_track) return;
+    rounds = 0;
+    ost_desired = active_track == OST_LAST ? OST_CHIP : active_track + 1;
+}
+
 static int pcm_next(void) {
     if (pcm_memory && pcm_memory_samples) {
         /* Exact sample count, no storage access and no gap at loop boundary. */
-        if (pcm_memory_pos>=pcm_memory_samples) pcm_memory_pos=0;
+        if (pcm_memory_pos>=pcm_memory_samples) { pcm_memory_pos=0; song_ended(); }
         return pcm_memory[pcm_memory_pos++];
     }
     if (pcm_fd < 0) return 0;
@@ -192,6 +196,7 @@ static int pcm_next(void) {
         int rd = sceIoRead(pcm_fd, pcm_block, sizeof(pcm_block));
         if (rd <= 0) {
             sceIoLseek(pcm_fd, 0, SCE_SEEK_SET);
+            song_ended();
             rd = sceIoRead(pcm_fd, pcm_block, sizeof(pcm_block));
         }
         if (rd <= 0) return 0;
@@ -219,15 +224,12 @@ static void pcm_close(void) {
     pcm_a = pcm_b = 0;
 }
 static void switch_track(int next) {
-    static const char *paths[AUDIO_OST_COUNT] = {
-        NULL, NULL, "app0:data/music/morning.pcm",
-        "app0:data/music/afternoon.pcm", "app0:data/music/night.pcm",
-        "app0:data/music/darkness.pcm", "app0:data/music/dawn.pcm"};
     pcm_close();
     for (int i = 0; i < M_VOICES; i++) mvoices[i].state = 0;
     mpos = 0;
     active_track = next;
-    if (next >= OST_MORNING && next <= OST_LAST) {
+    rounds = 0;
+    if (next >= OST_FIRST_FILE && next <= OST_LAST) {
         if (ost_pcm[next] && ost_pcm_samples[next]) {
             pcm_memory = ost_pcm[next];
             pcm_memory_samples = ost_pcm_samples[next];
@@ -237,10 +239,10 @@ static void switch_track(int next) {
         } else {
             /* Low-memory fallback: preserve playback using the old streaming
              * reader rather than failing to start music. */
-            pcm_fd = sceIoOpen(paths[next], SCE_O_RDONLY, 0);
+            pcm_fd = sceIoOpen(song_files[next], SCE_O_RDONLY, 0);
             if (pcm_fd < 0) {
                 missing_track = next;
-                active_track = OST_ORIGINAL;
+                active_track = OST_CHIP;
             } else {
                 missing_track = -1;
                 pcm_used = pcm_at = 0;
@@ -251,29 +253,15 @@ static void switch_track(int next) {
 }
 int audio_ost_mode(void) { return ost_mode; }
 void audio_set_ost_mode(int mode) {
-    if (mode < 0 || mode > OST_LAST) mode = OST_DARKNESS;
+    if (mode < 0 || mode > OST_LAST) mode = OST_JUKEBOX;
     ost_mode = mode;
-    int wanted = mode == OST_AUTO
-        ? (ost_hour >= 6 && ost_hour < 12 ? OST_MORNING
-           : ost_hour >= 12 && ost_hour < 18 ? OST_AFTERNOON
-           : ost_hour >= 0 && ost_hour < 6 ? OST_DAWN : OST_NIGHT)
-        : mode;
-    ost_desired = wanted;
+    if (mode != OST_JUKEBOX) ost_desired = mode; /* the jukebox goes on from the song that is playing */
     __sync_synchronize();
-}
-void audio_ost_refresh_clock(void) {
-    SceDateTime t;
-    if (sceRtcGetCurrentClockLocalTime(&t) >= 0) {
-        if (ost_hour != (int)t.hour) {
-            ost_hour = t.hour;
-            if (ost_mode == OST_AUTO) audio_set_ost_mode(OST_AUTO);
-        }
-    }
 }
 static void ost_mix_begin_buffer(void) {
     int wanted = music_on ? ost_desired : 0;
     if (ost_restart) { ost_restart = 0; active_track = -1; music_gain = 0; }
-    if (wanted == missing_track) wanted = OST_ORIGINAL;
+    if (wanted == missing_track) wanted = OST_CHIP;
     if (wanted && active_track != wanted && fade_phase != 1) fade_phase = 1;
 }
 static float ost_gain_step(void) {
@@ -281,7 +269,7 @@ static float ost_gain_step(void) {
         music_gain -= 1.f / OST_FADE_SAMPLES;
         if (music_gain <= 0.f) {
             music_gain = 0.f;
-            switch_track(ost_desired == missing_track ? OST_ORIGINAL : ost_desired);
+            switch_track(ost_desired == missing_track ? OST_CHIP : ost_desired);
             fade_phase = 2;
         }
     } else if (fade_phase == 2) {
@@ -349,9 +337,9 @@ static int audio_thread(SceSize args, void *argp) {
             }
             float music_mix = 0;
             if (music_on && music_screen_ready) {
-                if (active_track == OST_ORIGINAL) {
+                if (active_track == OST_CHIP) {
                     if (mpos % M_STEP == 0) music_step((int)(mpos / M_STEP));
-                    if (++mpos >= (unsigned)(M_STEPS * M_STEP)) mpos = 0;
+                    if (++mpos >= (unsigned)(M_STEPS * M_STEP)) { mpos = 0; song_ended(); }
                 }
                 for (int k = 0; k < M_VOICES; k++) {
                     Voice *v = &mvoices[k];
@@ -359,7 +347,7 @@ static int audio_thread(SceSize args, void *argp) {
                     music_mix += osc(v) * .55f;
                     if (++v->t >= v->len) v->state = 0;
                 }
-                if (active_track >= OST_MORNING && active_track <= OST_LAST)
+                if (active_track >= OST_FIRST_FILE && active_track <= OST_LAST)
                     music_mix += pcm_value() * 2.1f;
                 mix += music_mix * ost_gain_step();
             }
@@ -400,8 +388,7 @@ void audio_start_music_after_first_frame(void) {
 void audio_init(void) {
     music_build();
     ost_preload_pcm(); /* bounded preload, never during unzip/write bursts */
-    audio_ost_refresh_clock();
-    audio_set_ost_mode(OST_DARKNESS);
+    audio_set_ost_mode(OST_JUKEBOX);
     SceUID th = sceKernelCreateThread("ws_audio", audio_thread, 0x10000100 - 10, 0x4000, 0, 0, NULL);
     if (th >= 0) sceKernelStartThread(th, 0, NULL);
 }

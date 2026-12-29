@@ -1,12 +1,15 @@
 # Store music
 
-Five songs made for WonkWorks by `tools/make_music.py`, which holds every note: 24 kHz, one channel, 16-bit. They are
-original and part of this repository (GPLv3). A sixth one, "Arcade", is played from code in `src/audio.c`.
+Six songs made for WonkWorks. `tools/make_music.py` writes these files and holds every note: 24 kHz, one channel, 16-bit.
+They are original and part of this repository (GPLv3). "Pixel Cafe" has no file: the app plays it from `src/audio.c`.
 
-| File | Name in Settings > Audio | Feels like |
+| Song | File | Style |
 | --- | --- | --- |
-| `darkness.pcm` | WonkWorks | The store's theme, the one you hear first |
-| `morning.pcm` | Morning | Bouncy and bright |
-| `afternoon.pcm` | Afternoon | A funky factory |
-| `night.pcm` | Night | A night drive |
-| `dawn.pcm` | Dawn | Slow and sleepy |
+| Daydream Parade | `parade.pcm` | A whimsical music box waltz |
+| Garage Jazz | `garage.pcm` | Smooth jazz with electric piano |
+| Candy Bossa | `bossa.pcm` | Bossa nova with guitar and flute |
+| Sunset Drive | `sunset.pcm` | An 80s evening drive |
+| Cloud Lounge | `cloud.pcm` | Light and airy |
+| Pixel Cafe | none | Chip bossa nova, like an old game machine |
+
+**Jukebox**, the normal setting, plays each one twice and goes on to the next. Pick one song in Settings > Audio.

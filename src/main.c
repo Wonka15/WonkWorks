@@ -121,8 +121,8 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Saved to", "Downloads", "Sync", "installed", "translation installed", "saved to ux0:Downloads", "failed",
         "The app will close and reopen on its own.", "Update", "Translation", "See downloads", "Back",
         "Home", "Sync", "Downloads", "Language: English", "Sound: on", "Sound: off", "projects",
-        "Settings", "Search", "Settings", "Sound effects", "Background music", "Background OST", "Language", "Brightness", "On", "Off",
-        "English", "By time", "Audio", "Visual", "General", "Left/Right: change", "Shortcuts: Triangle sync \xb7 Square downloads \xb7 SELECT search \xb7 START settings",
+        "Settings", "Search", "Settings", "Sound effects", "Background music", "Song", "Language", "Brightness", "On", "Off",
+        "English", "Jukebox", "Audio", "Visual", "General", "Left/Right: change", "Shortcuts: Triangle sync \xb7 Square downloads \xb7 SELECT search \xb7 START settings",
         "Move", "Select", "Search", "Search for", "results", "Nothing found. Try another word.",
         "Search ports, games, apps and news.", "Edit search", "Up to date", "New version: v", "Installed",
         "Installed", "Installed", "Open project", "Queue",
@@ -159,8 +159,8 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Downloads", "Sincronizar", "instalado", "tradução instalada", "salvo em ux0:Downloads", "falhou",
         "O app vai fechar e abrir de novo sozinho.", "Atualizar", "Tradução", "Ver downloads", "Voltar",
         "Início", "Sincronizar", "Downloads", "Idioma: português", "Som: ligado", "Som: desligado", "projetos",
-        "Configurações", "Pesquisar", "Configurações", "Efeitos sonoros", "Música de fundo", "Background OST", "Idioma", "Brilho", "Ligado",
-        "Desligado", "Português (BR)", "Por horário", "Áudio", "Visual", "Geral", "Esquerda/direita: muda",
+        "Configurações", "Pesquisar", "Configurações", "Efeitos sonoros", "Música de fundo", "Canção", "Idioma", "Brilho", "Ligado",
+        "Desligado", "Português (BR)", "Jukebox", "Áudio", "Visual", "Geral", "Esquerda/direita: muda",
         "Atalhos: Triângulo sincroniza \xb7 Quadrado downloads \xb7 SELECT pesquisa \xb7 START configurações",
         "Mover", "Selecionar", "Pesquisa", "Pesquisar", "resultados", "Nada encontrado. Tente outra palavra.",
         "Procure ports, traduções, ferramentas e reviews.", "Editar pesquisa", "Atualizado", "Nova versão: v", "Instalado",
@@ -3172,7 +3172,7 @@ static void settings_save(void) {
     sceIoMkdir(WS_DATA, 0777);
     FILE *f = fopen(WS_DATA "/settings.txt", "w");
     if (!f) return;
-    fprintf(f, "lang=%s\nsound=%d\nmusic=%d\nost=%d\nbright=%d\nbackground=%d\n",
+    fprintf(f, "lang=%s\nsound=%d\nmusic=%d\nsong=%d\nbright=%d\nbackground=%d\n",
             lang == LANG_EN ? "en" : "pt", audio_enabled(), audio_music(), audio_ost_mode(), brightness,
             background_downloads);
     fclose(f);
@@ -3187,8 +3187,8 @@ static void settings_load(void) {
         if (!strncmp(l, "lang=en", 7)) lang = LANG_EN;
         if (!strncmp(l, "sound=0", 7)) audio_set_enabled(0);
         if (!strncmp(l, "music=0", 7)) audio_set_music(0);
-        if (!strncmp(l, "ost=", 4)) {
-            int mode = atoi(l + 4);
+        if (!strncmp(l, "song=", 5)) {
+            int mode = atoi(l + 5);
             if (mode >= 0 && mode < AUDIO_OST_COUNT) audio_set_ost_mode(mode);
         }
         if (!strncmp(l, "bright=", 7)) {
@@ -3600,10 +3600,7 @@ static void settings_change(int dir) {
         break;
     case SET_OST: {
         int mode = audio_ost_mode();
-        static const int order[AUDIO_OST_COUNT]={5,0,1,2,3,4,6};
-        int at=0;while(at<AUDIO_OST_COUNT&&order[at]!=mode)at++;if(at>=AUDIO_OST_COUNT)at=0;
-        mode=order[(at+(dir<0?AUDIO_OST_COUNT-1:1))%AUDIO_OST_COUNT];
-        audio_ost_refresh_clock();
+        mode=(mode+(dir<0?AUDIO_OST_COUNT-1:1))%AUDIO_OST_COUNT;
         audio_set_ost_mode(mode);
         sfx("tick");
         break;
@@ -3658,9 +3655,9 @@ static void draw_settings(void) {
 #endif
     static const int groups[3] = {S_SET_CAT_AUDIO, S_SET_CAT_VISUAL, S_SET_CAT_GENERAL};
     static const int options[SET_COUNT] = {S_SET_SFX, S_SET_MUSIC, S_SET_OST, S_SET_LANG, S_SET_BRIGHT, -1};
-    static const char *tracks[2][AUDIO_OST_COUNT] = {
-        {"", "Arcade", "Morning", "Afternoon", "Night", "WonkWorks", "Dawn"},
-        {"", "Arcade", "Manhã", "Tarde", "Noite", "WonkWorks", "Madrugada"}};
+    /* The songs, in the same order as in src/audio.c. The first one is the jukebox. */
+    static const char *tracks[AUDIO_OST_COUNT] = {
+        "", "Pixel Cafe", "Daydream Parade", "Garage Jazz", "Candy Bossa", "Sunset Drive", "Cloud Lounge"};
 
     for (int r = 0; r < rows; ++r) {
         float stagger = fmaxf(0.f, fminf(1.f, (float)((e - r * .038) / .20)));
@@ -3746,7 +3743,7 @@ static void draw_settings(void) {
         } else {
             const char *value = option == SET_SFX ? TXT(audio_enabled() ? S_ON : S_OFF) :
                                 option == SET_MUSIC ? TXT(audio_music() ? S_ON : S_OFF) :
-                                option == SET_OST ? (audio_ost_mode() == 0 ? TXT(S_AUTO_OST) : keep(tracks[lang][audio_ost_mode()])) :
+                                option == SET_OST ? (audio_ost_mode() == 0 ? TXT(S_AUTO_OST) : tracks[audio_ost_mode()]) :
                                 option == SET_BACKGROUND ? TXT(background_downloads ? S_ON : S_OFF) :
                                 (lang == LANG_EN ? "English" : "Portugu\xeas (BR)");
             char up[48];
@@ -5592,13 +5589,6 @@ int main(void) {
 
     for (;;) {
         now_s = clock_s() - t_start;
-        /* Vita RTC is local: select the daypart automatically and refresh
-         * only occasionally, including when the console clock changes. */
-        static double ost_clock_next = 0;
-        if (now_s >= ost_clock_next) {
-            audio_ost_refresh_clock();
-            ost_clock_next = now_s + 20.0;
-        }
         SceCtrlData pad;
         memset(&pad, 0, sizeof(pad));
         sceCtrlPeekBufferPositive(0, &pad, 1);

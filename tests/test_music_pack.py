@@ -4,7 +4,7 @@ import pathlib
 
 FOLDER = pathlib.Path(__file__).resolve().parents[1] / "data/music"
 total = 0
-for name in ("morning", "afternoon", "night", "dawn", "darkness"):
+for name in ("parade", "garage", "bossa", "sunset", "cloud"):
     raw = (FOLDER / f"{name}.pcm").read_bytes()
     notes = array.array("h", raw)
     total += len(raw)
