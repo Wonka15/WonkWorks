@@ -1,6 +1,7 @@
 # 🟢 HOW IT WORKS: builds WonkWorks.vpk on every change to the app. Download it from the run's page, under Artifacts.
-# 🟣 BEGINNER TIP: to publish a new version, raise WS_FILE_VERSION and WS_SFO_VERSION in CMakeLists.txt, then push a
-# tag with the same number, such as v1.0.1. Every installed store offers that update by itself.
+# 🟣 BEGINNER TIP: to publish a new version, raise WS_FILE_VERSION and WS_SFO_VERSION in CMakeLists.txt. When that build is
+# green, press "Run workflow" on this page. It makes the release, and every installed store offers the update by itself.
+# [add vpk] in a commit message also puts the file on the "downloads" branch, so anyone can get it without an account.
 name: Build the Vita app
 on:
   push:
@@ -8,6 +9,11 @@ on:
     tags: ['v*']
     paths-ignore: ['public/**', 'README.md']
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Put it on the Releases page
+        type: boolean
+        default: true
 permissions:
   contents: read
 env:
@@ -34,15 +40,36 @@ jobs:
           path: artifacts/current/WonkWorks.vpk
           if-no-files-found: error
   publish:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish)
     needs: vpk
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v7
         with:
           name: WonkWorks-vpk
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" WonkWorks.vpk --verify-tag --repo "$GITHUB_REPOSITORY" --title "WonkWorks $GITHUB_REF_NAME" --generate-notes
+        run: |
+          version="v$(sed -n 's/^set(WS_FILE_VERSION "\(.*\)")/\1/p' CMakeLists.txt)"
+          echo "Install it over your old store with VitaShell. You need a Vita or PS TV that runs homebrew." > notes.md
+          gh release create "$version" WonkWorks.vpk --target "$GITHUB_SHA" --title "WonkWorks $version" --notes-file notes.md --latest
+  downloads:
+    if: contains(github.event.head_commit.message, '[add vpk]')
+    needs: vpk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: downloads
+      - uses: actions/download-artifact@v7
+        with:
+          name: WonkWorks-vpk
+      - run: |
+          git add WonkWorks.vpk
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -m "Newest WonkWorks"
+          git push origin HEAD:downloads

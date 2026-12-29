@@ -5471,13 +5471,13 @@ static void draw_update_notes(void) {
     glass_rect(x + 32, y + 111, w - 64, 4, col_alpha(C_LINE, p));
     /* Concise, user-visible update notes MUST change with every release. */
     static const char *pt[] = {
-        "Visual novo: azul-marinho e vidro polido.",
-        "Letras e ícones suaves, mais fáceis de ler.",
-        "O fundo se move um pouco quando você rola a página."};
+        "Visual novo: uma fábrica de doces abre a loja.",
+        "Seis músicas novas e uma jukebox.",
+        "Um novo logo: a pequena fábrica."};
     static const char *en[] = {
-        "New look: navy blue and polished glass.",
-        "Smooth letters and icons that are easier to read.",
-        "The background moves a little when you scroll."};
+        "New look: a candy factory opens the store.",
+        "Six new songs and a jukebox.",
+        "A new logo: the little factory."};
     for (int i = 0; i < 3; i++) {
         utf8_to_latin1(lang == LANG_PT ? pt[i] : en[i], details[i], sizeof(details[i]));
         body_draw(details[i], x + 40, y + 138 + i * 52, col_alpha(C_WHITE, p));

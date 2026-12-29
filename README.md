@@ -15,8 +15,7 @@
 
 ## Get it on your Vita
 
-1. Download `WonkWorks.vpk` from [Releases](../../releases/latest). No release yet? Open the newest green run under
-   [Build the Vita app](../../actions/workflows/vpk.yml) and get it there (you need to be signed in to GitHub).
+1. **[Download WonkWorks.vpk](https://github.com/Wonka15/WonkWorks/raw/downloads/WonkWorks.vpk)** (13 MB, no account needed).
 2. Copy it to your Vita and install it with VitaShell. It asks for extended permissions, because a store installs apps.
 3. Open WonkWorks and press **Triangle** to load the newest projects.
 
