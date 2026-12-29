@@ -314,6 +314,634 @@
    "novidade": "Update"
   },
   {
+   "slug": "kickflip-bay",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-29",
+   "atualizado_em": "2026-12-29",
+   "destaque": false,
+   "autor": "Wonka15 and Claude",
+   "pt": {
+    "titulo": "Kickflip Bay",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.2",
+    "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Two-minute runs, 48 stars, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "Hold Cross to crouch, let go to ollie. You push by yourself"
+     ],
+     [
+      "item",
+      "Square flips, Circle grabs, Triangle grinds. The direction picks the trick"
+     ],
+     [
+      "item",
+      "Hold L for a second set of tricks. R after a ramp is a revert"
+     ],
+     [
+      "item",
+      "Up then down quickly is a manual. It keeps a combo alive"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.2"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/kickflip-bay"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Kickflip Bay",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.2",
+    "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Two-minute runs, 48 stars, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "Hold Cross to crouch, let go to ollie. You push by yourself"
+     ],
+     [
+      "item",
+      "Square flips, Circle grabs, Triangle grinds. The direction picks the trick"
+     ],
+     [
+      "item",
+      "Hold L for a second set of tricks. R after a ramp is a revert"
+     ],
+     [
+      "item",
+      "Up then down quickly is a manual. It keeps a combo alive"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.2"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/kickflip-bay"
+     ]
+    ]
+   },
+   "capa": "store/kickflip-bay/cover-4e8b1b50.png",
+   "capturas": [
+    "store/kickflip-bay/shot1-b0b6a6b1.png",
+    "store/kickflip-bay/shot2-bb948913.png",
+    "store/kickflip-bay/shot3-8e35b629.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Kickflip Bay 0.2",
+     "url": "https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk",
+     "versao": "0.20",
+     "arquivo": "KickflipBay.vpk",
+     "instrucoes": "https://github.com/Wonka15/kickflip-bay#readme",
+     "tamanho": 27709885,
+     "precisa_dados": false,
+     "titleids": [
+      "KFBY00001"
+     ]
+    }
+   ],
+   "progresso": 55,
+   "novidade": "Update"
+  },
+  {
+   "slug": "midnight-claw",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-29",
+   "atualizado_em": "2026-12-29",
+   "destaque": false,
+   "autor": "Wonka15 and Claude",
+   "pt": {
+    "titulo": "Midnight Claw",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "A haunted claw machine, fifteen living toys, and one night to catch them.",
+    "chamada": "A haunted claw machine, fifteen living toys, and one night to catch them.",
+    "sobre": "The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "Move the claw with the left stick or the D-pad"
+     ],
+     [
+      "item",
+      "Cross or R drops the claw, and lets go over the cauldron"
+     ],
+     [
+      "item",
+      "Aim with the ring on the table, and steer softly"
+     ],
+     [
+      "item",
+      "Triangle or L uses the Ghost Grip when it is full"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/midnight-claw"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Midnight Claw",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "A haunted claw machine, fifteen living toys, and one night to catch them.",
+    "chamada": "A haunted claw machine, fifteen living toys, and one night to catch them.",
+    "sobre": "The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "Move the claw with the left stick or the D-pad"
+     ],
+     [
+      "item",
+      "Cross or R drops the claw, and lets go over the cauldron"
+     ],
+     [
+      "item",
+      "Aim with the ring on the table, and steer softly"
+     ],
+     [
+      "item",
+      "Triangle or L uses the Ghost Grip when it is full"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/midnight-claw"
+     ]
+    ]
+   },
+   "capa": "store/midnight-claw/cover-e0f80ee7.png",
+   "capturas": [
+    "store/midnight-claw/shot1-cc47d4e5.png",
+    "store/midnight-claw/shot2-e75f6b14.png",
+    "store/midnight-claw/shot3-d502dce5.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Midnight Claw 0.1",
+     "url": "https://github.com/Wonka15/midnight-claw/raw/downloads/MidnightClaw.vpk",
+     "versao": "0.10",
+     "arquivo": "MidnightClaw.vpk",
+     "instrucoes": "https://github.com/Wonka15/midnight-claw#readme",
+     "tamanho": 26772131,
+     "precisa_dados": false,
+     "titleids": [
+      "MCLW00001"
+     ]
+    }
+   ],
+   "progresso": 50,
+   "novidade": "Update"
+  },
+  {
+   "slug": "scrapshore",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-29",
+   "atualizado_em": "2026-12-29",
+   "destaque": false,
+   "autor": "Wonka15 and Claude",
+   "pt": {
+    "titulo": "Scrapshore",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
+    "chamada": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
+    "sobre": "Every island is different. Gather wood and stone, craft tools, and build with foundations, walls, doors, roofs and stairs. From the second night on, raiders land with rafts and break walls. Repair the old radio tower, and a boat takes you home. Created by Wonka15 and Claude. All models, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "R hits, eats, places and builds. Cross jumps"
+     ],
+     [
+      "item",
+      "Square picks up and opens. Triangle is the bag and crafting"
+     ],
+     [
+      "item",
+      "The line at the top says what to do next"
+     ],
+     [
+      "item",
+      "The game saves every minute"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/scrapshore"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Scrapshore",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
+    "chamada": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
+    "sobre": "Every island is different. Gather wood and stone, craft tools, and build with foundations, walls, doors, roofs and stairs. From the second night on, raiders land with rafts and break walls. Repair the old radio tower, and a boat takes you home. Created by Wonka15 and Claude. All models, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "R hits, eats, places and builds. Cross jumps"
+     ],
+     [
+      "item",
+      "Square picks up and opens. Triangle is the bag and crafting"
+     ],
+     [
+      "item",
+      "The line at the top says what to do next"
+     ],
+     [
+      "item",
+      "The game saves every minute"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/scrapshore"
+     ]
+    ]
+   },
+   "capa": "store/scrapshore/cover-3579d055.png",
+   "capturas": [
+    "store/scrapshore/shot1-2ca76285.png",
+    "store/scrapshore/shot2-17618a7f.png",
+    "store/scrapshore/shot3-ea00fc59.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Scrapshore 0.1",
+     "url": "https://github.com/Wonka15/scrapshore/raw/downloads/Scrapshore.vpk",
+     "versao": "0.10",
+     "arquivo": "Scrapshore.vpk",
+     "instrucoes": "https://github.com/Wonka15/scrapshore#readme",
+     "tamanho": 25507396,
+     "precisa_dados": false,
+     "titleids": [
+      "SCRP00001"
+     ]
+    }
+   ],
+   "progresso": 45,
+   "novidade": "Update"
+  },
+  {
+   "slug": "quest-the-movie",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-29",
+   "atualizado_em": "2026-12-29",
+   "destaque": false,
+   "autor": "Wonka15 and Claude",
+   "pt": {
+    "titulo": "Quest: The Movie",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "A 3D cinema you can walk around in, with classic films from 1930 and before.",
+    "chamada": "A 3D cinema you can walk around in, with classic films from 1930 and before.",
+    "sobre": "Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet. Turn Wi-Fi on for the films. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "Cross uses things and sits down. Circle stands up"
+     ],
+     [
+      "item",
+      "Triangle shows the film on the whole screen"
+     ],
+     [
+      "item",
+      "SELECT pauses the film"
+     ],
+     [
+      "item",
+      "Square throws popcorn"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/quest-the-movie"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Quest: The Movie",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "A 3D cinema you can walk around in, with classic films from 1930 and before.",
+    "chamada": "A 3D cinema you can walk around in, with classic films from 1930 and before.",
+    "sobre": "Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is a test version. Nobody has tried it on a real Vita yet. Turn Wi-Fi on for the films. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "Cross uses things and sits down. Circle stands up"
+     ],
+     [
+      "item",
+      "Triangle shows the film on the whole screen"
+     ],
+     [
+      "item",
+      "SELECT pauses the film"
+     ],
+     [
+      "item",
+      "Square throws popcorn"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/quest-the-movie"
+     ]
+    ]
+   },
+   "capa": "store/quest-the-movie/cover-244d6e01.png",
+   "capturas": [
+    "store/quest-the-movie/shot1-1b140fb4.png",
+    "store/quest-the-movie/shot2-dcf6ff0d.png",
+    "store/quest-the-movie/shot3-cd363ae9.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Quest: The Movie 0.1",
+     "url": "https://github.com/Wonka15/quest-the-movie/raw/downloads/QuestTheMovie.vpk",
+     "versao": "0.10",
+     "arquivo": "QuestTheMovie.vpk",
+     "instrucoes": "https://github.com/Wonka15/quest-the-movie#readme",
+     "tamanho": 29098364,
+     "precisa_dados": false,
+     "titleids": [
+      "QTMV00001"
+     ]
+    }
+   ],
+   "progresso": 45,
+   "novidade": "Update"
+  },
+  {
    "slug": "sonic-cd-vita",
    "cat": "ports",
    "subcategoria": "",

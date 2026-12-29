@@ -150,3 +150,147 @@ INSERT INTO picture (project, position, file_name) VALUES
   ('gravity-bunny-blitz', 1, 'gravity-bunny-blitz-1.png'),
   ('gravity-bunny-blitz', 2, 'gravity-bunny-blitz-2.png'),
   ('gravity-bunny-blitz', 3, 'gravity-bunny-blitz-3.png');
+
+-- #kickflip-bay: a test version. For a new one, change the name, version, url and size_bytes below.
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('kickflip-bay', 'Kickflip Bay', 'games', '', 'doing',
+   'Game · Godot 4 · PS Vita', 'Test version 0.2',
+   'Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.',
+   'A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Two-minute runs, 48 stars, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   55, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 16);
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.2', '0.20',
+   'https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk',
+   'KickflipBay.vpk', 27709885, 'KFBY00001', 0,
+   'https://github.com/Wonka15/kickflip-bay#readme');
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('kickflip-bay', 1, 'section', 'Before you install'),
+  ('kickflip-bay', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
+  ('kickflip-bay', 3, 'section', 'How to play'),
+  ('kickflip-bay', 4, 'bullet',  'Hold Cross to crouch, let go to ollie. You push by yourself'),
+  ('kickflip-bay', 5, 'bullet',  'Square flips, Circle grabs, Triangle grinds. The direction picks the trick'),
+  ('kickflip-bay', 6, 'bullet',  'Hold L for a second set of tricks. R after a ramp is a revert'),
+  ('kickflip-bay', 7, 'bullet',  'Up then down quickly is a manual. It keeps a combo alive');
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('kickflip-bay', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('kickflip-bay', 2, 'Players', '1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita'),
+  ('kickflip-bay', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
+INSERT INTO link (project, position, label, url) VALUES
+  ('kickflip-bay', 1, 'GitHub', 'https://github.com/Wonka15/kickflip-bay');
+INSERT INTO picture (project, position, file_name) VALUES
+  ('kickflip-bay', 0, 'kickflip-bay.png'),
+  ('kickflip-bay', 1, 'kickflip-bay-1.png'),
+  ('kickflip-bay', 2, 'kickflip-bay-2.png'),
+  ('kickflip-bay', 3, 'kickflip-bay-3.png');
+
+-- #midnight-claw: a test version. For a new one, change the name, version, url and size_bytes below.
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('midnight-claw', 'Midnight Claw', 'games', '', 'doing',
+   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'A haunted claw machine, fifteen living toys, and one night to catch them.',
+   'The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.',
+   50, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 17);
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('midnight-claw', 1, 'vpk', 'Midnight Claw 0.1', '0.10',
+   'https://github.com/Wonka15/midnight-claw/raw/downloads/MidnightClaw.vpk',
+   'MidnightClaw.vpk', 26772131, 'MCLW00001', 0,
+   'https://github.com/Wonka15/midnight-claw#readme');
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('midnight-claw', 1, 'section', 'Before you install'),
+  ('midnight-claw', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
+  ('midnight-claw', 3, 'section', 'How to play'),
+  ('midnight-claw', 4, 'bullet',  'Move the claw with the left stick or the D-pad'),
+  ('midnight-claw', 5, 'bullet',  'Cross or R drops the claw, and lets go over the cauldron'),
+  ('midnight-claw', 6, 'bullet',  'Aim with the ring on the table, and steer softly'),
+  ('midnight-claw', 7, 'bullet',  'Triangle or L uses the Ghost Grip when it is full');
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('midnight-claw', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('midnight-claw', 2, 'Players', '1'),
+  ('midnight-claw', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
+INSERT INTO link (project, position, label, url) VALUES
+  ('midnight-claw', 1, 'GitHub', 'https://github.com/Wonka15/midnight-claw');
+INSERT INTO picture (project, position, file_name) VALUES
+  ('midnight-claw', 0, 'midnight-claw.png'),
+  ('midnight-claw', 1, 'midnight-claw-1.png'),
+  ('midnight-claw', 2, 'midnight-claw-2.png'),
+  ('midnight-claw', 3, 'midnight-claw-3.png');
+
+-- #scrapshore: a test version. For a new one, change the name, version, url and size_bytes below.
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('scrapshore', 'Scrapshore', 'games', '', 'doing',
+   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.',
+   'Every island is different. Gather wood and stone, craft tools, and build with foundations, walls, doors, roofs and stairs. From the second night on, raiders land with rafts and break walls. Repair the old radio tower, and a boat takes you home. Created by Wonka15 and Claude. All models, sounds and music are original.',
+   45, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 18);
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('scrapshore', 1, 'vpk', 'Scrapshore 0.1', '0.10',
+   'https://github.com/Wonka15/scrapshore/raw/downloads/Scrapshore.vpk',
+   'Scrapshore.vpk', 25507396, 'SCRP00001', 0,
+   'https://github.com/Wonka15/scrapshore#readme');
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('scrapshore', 1, 'section', 'Before you install'),
+  ('scrapshore', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
+  ('scrapshore', 3, 'section', 'How to play'),
+  ('scrapshore', 4, 'bullet',  'R hits, eats, places and builds. Cross jumps'),
+  ('scrapshore', 5, 'bullet',  'Square picks up and opens. Triangle is the bag and crafting'),
+  ('scrapshore', 6, 'bullet',  'The line at the top says what to do next'),
+  ('scrapshore', 7, 'bullet',  'The game saves every minute');
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('scrapshore', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('scrapshore', 2, 'Players', '1'),
+  ('scrapshore', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
+INSERT INTO link (project, position, label, url) VALUES
+  ('scrapshore', 1, 'GitHub', 'https://github.com/Wonka15/scrapshore');
+INSERT INTO picture (project, position, file_name) VALUES
+  ('scrapshore', 0, 'scrapshore.png'),
+  ('scrapshore', 1, 'scrapshore-1.png'),
+  ('scrapshore', 2, 'scrapshore-2.png'),
+  ('scrapshore', 3, 'scrapshore-3.png');
+
+-- #quest-the-movie: a test version. For a new one, change the name, version, url and size_bytes below.
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('quest-the-movie', 'Quest: The Movie', 'games', '', 'doing',
+   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'A 3D cinema you can walk around in, with classic films from 1930 and before.',
+   'Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.',
+   45, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 19);
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('quest-the-movie', 1, 'vpk', 'Quest: The Movie 0.1', '0.10',
+   'https://github.com/Wonka15/quest-the-movie/raw/downloads/QuestTheMovie.vpk',
+   'QuestTheMovie.vpk', 29098364, 'QTMV00001', 0,
+   'https://github.com/Wonka15/quest-the-movie#readme');
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('quest-the-movie', 1, 'section', 'Before you install'),
+  ('quest-the-movie', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet. Turn Wi-Fi on for the films. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.'),
+  ('quest-the-movie', 3, 'section', 'How to play'),
+  ('quest-the-movie', 4, 'bullet',  'Cross uses things and sits down. Circle stands up'),
+  ('quest-the-movie', 5, 'bullet',  'Triangle shows the film on the whole screen'),
+  ('quest-the-movie', 6, 'bullet',  'SELECT pauses the film'),
+  ('quest-the-movie', 7, 'bullet',  'Square throws popcorn');
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('quest-the-movie', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('quest-the-movie', 2, 'Players', '1'),
+  ('quest-the-movie', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
+INSERT INTO link (project, position, label, url) VALUES
+  ('quest-the-movie', 1, 'GitHub', 'https://github.com/Wonka15/quest-the-movie');
+INSERT INTO picture (project, position, file_name) VALUES
+  ('quest-the-movie', 0, 'quest-the-movie.png'),
+  ('quest-the-movie', 1, 'quest-the-movie-1.png'),
+  ('quest-the-movie', 2, 'quest-the-movie-2.png'),
+  ('quest-the-movie', 3, 'quest-the-movie-3.png');
