@@ -176,7 +176,7 @@
    "pt": {
     "titulo": "Gravity Bunny Blitz",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.2",
+    "status": "Test version 0.2.1",
     "resumo": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
     "chamada": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
     "sobre": "Captain Grumble, a very grumpy astronaut, has taken over the space station. Six levels, each with its own world and song: low gravity, skunks with gas guns, dark tunnels with night goggles, and a street behind the street. Dress up your rabbit, and play Bubble Battle against the computer or friends over Wi-Fi. All art and sounds are original.",
@@ -187,7 +187,7 @@
      ],
      [
       "para",
-      "This is a test version. 0.1 runs on a real Vita. Nobody has tried 0.2 on one yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.2.1: the ledges in The Stink Works are easier to climb, without skunk gas in your face. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -213,7 +213,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.2"
+      "Test version 0.2.1"
      ],
      [
       "Engine",
@@ -234,7 +234,7 @@
    "en": {
     "titulo": "Gravity Bunny Blitz",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.2",
+    "status": "Test version 0.2.1",
     "resumo": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
     "chamada": "A 2D space platformer. You are a bunny with a laser blaster and an antigravity bubble.",
     "sobre": "Captain Grumble, a very grumpy astronaut, has taken over the space station. Six levels, each with its own world and song: low gravity, skunks with gas guns, dark tunnels with night goggles, and a street behind the street. Dress up your rabbit, and play Bubble Battle against the computer or friends over Wi-Fi. All art and sounds are original.",
@@ -245,7 +245,7 @@
      ],
      [
       "para",
-      "This is a test version. 0.1 runs on a real Vita. Nobody has tried 0.2 on one yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.2.1: the ledges in The Stink Works are easier to climb, without skunk gas in your face. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -271,7 +271,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.2"
+      "Test version 0.2.1"
      ],
      [
       "Engine",
@@ -298,12 +298,12 @@
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Gravity Bunny Blitz 0.2",
+     "nome": "Gravity Bunny Blitz 0.2.1",
      "url": "https://github.com/Wonka15/Gravity-Bunny-Blitz-/raw/downloads/GravityBunnyBlitz.vpk",
-     "versao": "0.20",
+     "versao": "0.21",
      "arquivo": "GravityBunnyBlitz.vpk",
      "instrucoes": "https://github.com/Wonka15/Gravity-Bunny-Blitz-#readme",
-     "tamanho": 35610029,
+     "tamanho": 35610114,
      "precisa_dados": false,
      "titleids": [
       "GBBLZ0001"
