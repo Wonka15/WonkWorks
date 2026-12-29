@@ -254,6 +254,7 @@ def bubble(w, h, mark, text="", size=1):
 
 
 def pictures():
+    opening()
     wrt(wallpaper(480, 320), "wallpaper.wrt")
     glass()
     icons()
@@ -276,7 +277,92 @@ def pictures():
     save(bubble(840, 360, 130, "WonkWorks", 52), "docs/banner.png")
 
 
-RATE = 24000
+def opening():
+    """The candy factory of the first screen, and a row of eight little things that fly out of its chimneys."""
+    n = 3  # Drawn three times larger and shrunk, for smooth edges.
+    w, h = 960, 300
+    art = Image.new("RGBA", (w * n, h * n))
+    d = ImageDraw.Draw(art)
+    pink, mint, lemon, sky = (255, 138, 176), (126, 226, 196), (255, 214, 120), (132, 196, 255)
+
+    def box(x, y, x2, y2, color, r=0):
+        d.rounded_rectangle([v * n for v in (x, y, x2, y2)], r * n, fill=color)
+
+    def tower(x, top, wide, color, stripe):
+        """A chimney with candy stripes and a round rim."""
+        box(x, top, x + wide, h, color)
+        for y in range(top + 14, h, 34):
+            d.polygon([(x * n, (y + 14) * n), ((x + wide) * n, y * n), ((x + wide) * n, (y + 14) * n), (x * n, (y + 28) * n)], fill=stripe)
+        box(x - 6, top - 8, x + wide + 6, top + 8, stripe, 8)
+
+    def house(x, top, wide, color, roof, lamps):
+        """A building with a frosting roof that drips, and warm windows."""
+        box(x, top, x + wide, h, color, 10)
+        box(x - 8, top - 10, x + wide + 8, top + 12, roof, 11)
+        for k, drip in enumerate(range(x + 4, x + wide - 14, 24)):
+            box(drip, top, drip + 16, top + 20 + (k * 7) % 17, roof, 8)
+        for row, line in enumerate(lamps):
+            for col, lit in enumerate(line):
+                at = x + 18 + col * 34
+                box(at, top + 50 + row * 44, at + 20, top + 78 + row * 44, lemon if lit == "1" else (30, 52, 108), 9)
+
+    dark, deep, white = (24, 44, 98), (18, 34, 80), (236, 243, 255)
+    tower(58, 56, 38, (58, 78, 140), pink)
+    tower(142, 104, 32, (58, 78, 140), mint)
+    tower(868, 40, 40, (58, 78, 140), sky)
+    tower(790, 112, 32, (58, 78, 140), pink)
+    house(-14, 170, 262, dark, pink, ("1101101", "1011011"))
+    house(724, 178, 262, dark, mint, ("1011011", "1101101"))
+    house(236, 236, 176, deep, white, ("11011",))
+    house(560, 240, 176, deep, white, ("10111",))
+    # A pipe joins both halves, and gumdrop bushes stand in front.
+    box(404, 262, 570, 280, (70, 96, 166), 9)
+    for k, x in enumerate(range(8, 960, 47)):
+        r = 15 + (k * 5) % 9
+        color = (pink, mint, lemon, sky)[k % 4]
+        dim = tuple(int(c * .62 + o * .38) for c, o in zip(color, (20, 38, 90)))
+        d.ellipse([(x - r) * n, (h - r) * n, (x + r) * n, (h + r) * n], fill=dim)
+        d.ellipse([(x - r * .5) * n, (h - r * .78) * n, (x - r * .1) * n, (h - r * .5) * n], fill=tuple(min(255, c + 60) for c in dim))
+    art = art.resize((w, h), Image.LANCZOS)
+    # Windows glow a little.
+    glow = np.asarray(art, float)
+    lit = np.all(np.abs(glow[..., :3] - lemon) < 12, -1) * 255.0
+    halo = np.asarray(Image.fromarray(lit.astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), float)[..., None] / 255
+    mixed = np.concatenate([glow[..., :3] * (1 - halo * .4) + np.array(lemon) * halo * .4, glow[..., 3:]], -1)
+    wrt(Image.fromarray(np.clip(mixed, 0, 255).astype(np.uint8)), "opening.wrt")
+
+    size, big = 64, 64 * 6
+    sheet = Image.new("RGBA", (size * 8, size))
+    for k in range(8):
+        one = Image.new("RGBA", (big, big))
+        d = ImageDraw.Draw(one)
+        c, u = (pink, mint, lemon, sky, pink, mint, white, (178, 200, 240))[k], big / 64
+        if k in (0, 3):  # A lollipop with a swirl.
+            d.line([32 * u, 30 * u, 32 * u, 61 * u], fill=white, width=int(4 * u))
+            d.ellipse([12 * u, 4 * u, 52 * u, 44 * u], fill=c)
+            turn = [(32 * u + a * 1.02 * u * math.cos(a), 24 * u + a * 1.02 * u * math.sin(a)) for a in np.arange(0, 17, .1)]
+            d.line(turn, fill=white, width=int(3.4 * u), joint="curve")
+        elif k in (1, 4):  # A wrapped sweet.
+            for side in (-1, 1):
+                d.polygon([(32 * u + side * 12 * u, 32 * u), (32 * u + side * 29 * u, 20 * u), (32 * u + side * 25 * u, 32 * u), (32 * u + side * 29 * u, 44 * u)], fill=c)
+            d.ellipse([16 * u, 17 * u, 48 * u, 47 * u], fill=c)
+            for x in (24, 32, 40):
+                d.line([x * u + 3 * u, 21 * u, x * u - 3 * u, 43 * u], fill=white, width=int(3 * u))
+        elif k in (2, 5):  # A gumdrop with sugar.
+            d.pieslice([14 * u, 12 * u, 50 * u, 64 * u], 180, 360, fill=c)
+            d.rounded_rectangle([12 * u, 34 * u, 52 * u, 46 * u], 6 * u, fill=c)
+            for x, y in ((24, 26), (34, 20), (40, 31), (29, 37), (20, 38), (44, 40)):
+                d.ellipse([x * u - 1.8 * u, y * u - 1.8 * u, x * u + 1.8 * u, y * u + 1.8 * u], fill=white)
+        elif k == 6:  # A star.
+            d.polygon([((32 + (22 if a % 2 == 0 else 9.5) * math.sin(a * math.pi / 5)) * u, (32 - (22 if a % 2 == 0 else 9.5) * math.cos(a * math.pi / 5)) * u) for a in range(10)], fill=lemon)
+        else:  # A gear.
+            for a in range(8):
+                x, y = math.cos(a * math.pi / 4), math.sin(a * math.pi / 4)
+                d.line([(32 + x * 16) * u, (32 + y * 16) * u, (32 + x * 29) * u, (32 + y * 29) * u], fill=c, width=int(10 * u))
+            d.ellipse([11 * u, 11 * u, 53 * u, 53 * u], fill=c)
+            d.ellipse([23 * u, 23 * u, 41 * u, 41 * u], fill=(24, 44, 98))
+        sheet.paste(one.resize((size, size), Image.LANCZOS), (k * size, 0))
+    wrt(sheet, "candy.wrt")
 
 
 if __name__ == "__main__":

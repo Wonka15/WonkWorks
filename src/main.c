@@ -49,6 +49,7 @@
 #include "catalog.h"
 #include "fsutil.h"
 #include "gfx.h"
+#include "opening.h"
 #include "glass.h"
 #include "install.h"
 #include "jobs.h"
@@ -107,7 +108,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Nothing here yet.", "Back", "Back to home", "All repositories on GitHub", "Screenshots", "Video",
         "Watch on YouTube", "The video opens in the browser.",
         "Details", "Downloads", "Total", "Progress", "Latest in", "See all", "See details", "View on GitHub",
-        "Press start", "or tap the screen", "What is Wonka15 building next...?",
+        "Press start", "or tap the screen", "Step inside, where daydreams become games...",
         "Ports, games and projects by Wonka15.", "Free and open source (GPLv3). Based on Wolff's Store by WolffsRoom.",
         "Open", "Back", "Top", "Language", "Sound", "Scroll", "Close", "Next",
         "Downloads", "Download and install", "Update", "Reinstall", "Install translation", "Reinstall translation",
@@ -143,7 +144,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Nada por aqui ainda.", "Voltar", "Voltar ao início", "Todos os repositórios no GitHub",
         "Capturas de tela", "Vídeo", "Assistir no YouTube", "O vídeo abre no navegador.",
         "Detalhes", "Downloads", "Total", "Progresso", "Últimos em", "Ver todos", "Ver detalhes", "Ver no GitHub",
-        "Pressione start", "ou toque na tela", "O que o Wonka15 está construindo...?",
+        "Pressione start", "ou toque na tela", "Entre, aqui os devaneios viram jogos...",
         "Ports, jogos e projetos do Wonka15.", "Livre e de código aberto (GPLv3). Baseado na Wolff's Store, do WolffsRoom.",
         "Abrir", "Voltar", "Topo", "Idioma", "Som", "Rolar", "Fechar", "Trocar",
         "Downloads", "Baixar e instalar", "Atualizar", "Reinstalar", "Instalar tradução", "Reinstalar tradução",
@@ -2620,7 +2621,7 @@ static void draw_header_label(int act, float cx, float y, int f, float al) {
 #define KICK_LINE 56
 
 static int kicker_layout(char **lines, char *buf, int bufsz) {
-    return wrap_title(TXT(S_KICKER), KICK_SCALE, 880, lines, 6, buf, bufsz);
+    return wrap_title(TXT(S_KICKER), KICK_SCALE, 620, lines, 6, buf, bufsz);
 }
 
 static float kicker_top(int n) { return (SCR_H - n * KICK_LINE) / 2.f - 40; }
@@ -4596,6 +4597,8 @@ static void draw_first_sync(void) {
     const float logo_x = (SCR_W - 393) / 2.f;
     int st = sync_state();
     glass_wallpaper(0, 1);
+    /* The factory fades in while the logo falls. */
+    opening_draw(now_s - first_sync_t0, fminf(1.f, (float)(now_s - first_sync_t0) / .8f));
     int valid = 1;
     for (int i = 0; i < 3; ++i) {
         if (!startup_layers[i]) { valid = 0; break; }
@@ -4619,15 +4622,15 @@ static void draw_first_sync(void) {
     if (elapsed < 0.0) return;
 
     static const char *headings[2] = {
-        "Updating the Store...", "Atualizando a loja..."
+        "Warming up the factory...", "Aquecendo os fornos..."
     };
     static const char *subtitles[2][5] = {
-        {"Dusting off the ports", "Recompiling projects",
-         "Fixing a bug or two", "Organizing the shelves",
-         "Moving things around"},
-        {"Tirando a poeira dos ports", "Recompilando projetos",
-         "Corrigindo alguns bugs aqui e ali", "Organizando as prateleiras",
-         "Movendo as coisas de lugar"}
+        {"Stirring the code", "Wrapping the ports",
+         "Oiling the gears", "Taste-testing the games",
+         "Filling the shelves"},
+        {"Misturando a receita", "Embrulhando os ports",
+         "Lubrificando as engrenagens", "Provando os jogos",
+         "Enchendo as prateleiras"}
     };
     const char *heading = headings[lang == LANG_PT ? 1 : 0];
     const int scale = 2;
@@ -5478,6 +5481,7 @@ int main(void) {
 
     gfx_init();
     startup_load_layers();
+    opening_init(); /* the candy factory */
     poll_box_tex = vita2d_load_PNG_file("app0:data/polls/caixa.png");
     poll_paper_tex = vita2d_load_PNG_file("app0:data/polls/papel.png");
     if (poll_box_tex) vita2d_texture_set_filters(poll_box_tex,
@@ -5857,6 +5861,7 @@ int main(void) {
         if (first_sync) {
             draw_first_sync();
         } else if (!started) {
+            opening_draw(now_s - first_sync_t0, 1);
             draw_title_screen(now_s - title_t0, 0);
         } else {
             double t = now_s - intro_t0;
@@ -5867,6 +5872,7 @@ int main(void) {
             cam = save;
             draw_poll_vote_animation();
             /* the question disappears like a TV turning off (.3 s) */
+            if (t < .3) opening_draw(now_s - first_sync_t0, 1.f - (float)(t / .3));
             if (t < .3) draw_title_screen(now_s - title_t0, ((int)(t / .06) + 1) / 5.f);
             if (viewer >= 0) draw_viewer();
             if (now_s - intro_t0 >= T_DONE) {

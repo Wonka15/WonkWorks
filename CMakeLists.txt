@@ -58,6 +58,7 @@ add_executable(${PROJECT_NAME}
   ${ws_res}
   src/main.c
   src/gfx.c
+  src/opening.c
   src/glass.c
   src/audio.c
   src/catalog.c
