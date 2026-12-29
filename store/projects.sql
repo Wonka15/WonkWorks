@@ -130,7 +130,7 @@ INSERT INTO download
 VALUES
   ('gravity-bunny-blitz', 1, 'vpk', 'Gravity Bunny Blitz 0.2', '0.20',
    'https://github.com/Wonka15/Gravity-Bunny-Blitz-/raw/downloads/GravityBunnyBlitz.vpk',
-   'GravityBunnyBlitz.vpk', 35609899, 'GBBLZ0001', 0,
+   'GravityBunnyBlitz.vpk', 35610029, 'GBBLZ0001', 0,
    'https://github.com/Wonka15/Gravity-Bunny-Blitz-#readme');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('gravity-bunny-blitz', 1, 'section', 'Before you install'),
