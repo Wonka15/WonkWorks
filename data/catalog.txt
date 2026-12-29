@@ -20,7 +20,7 @@ item.en	Forge: build, save and load your own maps
 info.en	Status|Playable
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, or 2 online
-link.en	GitHub|https://github.com/Wonka15/bloodgulchvita
+link.en	GitHub|https://github.com/Wonka15/gultchknights1
 title.pt	Gulch Knights
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Playable
@@ -36,7 +36,7 @@ item.pt	Forge: build, save and load your own maps
 info.pt	Status|Playable
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, or 2 online
-link.pt	GitHub|https://github.com/Wonka15/bloodgulchvita
+link.pt	GitHub|https://github.com/Wonka15/gultchknights1
 shots	0
 end	
 post	sonic-cd-vita

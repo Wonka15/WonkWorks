@@ -57,9 +57,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('gulch-knights', 1, 'vpk', 'Gulch Knights 0.3.1', '0.31',
-   'https://github.com/Wonka15/bloodgulchvita/raw/downloads/GulchKnights.vpk',
+   'https://github.com/Wonka15/gultchknights1/raw/downloads/GulchKnights.vpk',
    'GulchKnights.vpk', 24417236, 'GLCHK0001', 0,
-   'https://github.com/Wonka15/bloodgulchvita/tree/downloads');
+   'https://github.com/Wonka15/gultchknights1/tree/downloads');
 
 -- 🟢 The text on a project's page. section is a heading, text a paragraph, bullet a list item.
 INSERT INTO page_text (project, position, kind, body) VALUES
@@ -92,7 +92,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
 
 -- 🟢 The buttons that open a website.
 INSERT INTO link (project, position, label, url) VALUES
-  ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/bloodgulchvita'),
+  ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/gultchknights1'),
   ('sonic-cd-vita',  1, 'My Vita port', 'https://github.com/Wonka15/SonicCD-Vita'),
   ('big-bang-chess', 1, 'Play',   'https://wonka15.github.io/Big-Bang-Chess-Revival/'),
   ('big-bang-chess', 2, 'GitHub', 'https://github.com/Wonka15/Big-Bang-Chess-Revival'),
