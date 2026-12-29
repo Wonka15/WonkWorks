@@ -23,6 +23,7 @@ Nothing you do here can break the store that is already online: if there is a mi
 | Colors in the Vita app | [src/gfx.h](../src/gfx.h) | `#define C_` |
 | How see-through the glass is | [src/glass.c](../src/glass.c) | `glass_rect` |
 | The words on the first screen | [src/main.c](../src/main.c) | Search for `Step inside` |
+| How the words fly in | [src/main.c](../src/main.c) | Search for `LETTER_FLY` and `candy_letter` |
 | The candy factory | [src/opening.c](../src/opening.c) | `SWEETS` is how many fly, `RISE` how slowly |
 | The music | [tools/make_music.py](../tools/make_music.py) | `SONGS`: speed, chords and notes (needs a computer) |
 | The wallpaper, logo and icons | [tools/make_art.py](../tools/make_art.py) | `LIGHTS`, `def logo`, `def icons` (needs a computer) |

@@ -2626,10 +2626,39 @@ static int kicker_layout(char **lines, char *buf, int bufsz) {
 
 static float kicker_top(int n) { return (SCR_H - n * KICK_LINE) / 2.f - 40; }
 
-/* When letter idx appears (0.3 s + 45 ms for each letter, spaces too) */
-static double kick_char_t(int idx) { return .3 + idx * .045; }
+/* When letter idx leaves its chimney (0.3 s + 55 ms for each letter, spaces too) */
+/* 🟣 BEGINNER TIP: a bigger .055 is slower. LETTER_FLY is how many seconds each letter is in the air. */
+#define LETTER_FLY .6
+static double kick_char_t(int idx) { return .3 + idx * .055; }
 
-/* The first screen, with the question being typed. crt: 0 normal, >0 how far the TV has turned off. */
+/* 🟢 HOW IT WORKS: one letter flies out of the nearest chimney in a curve, grows, bounces once and lands on its place.
+ * It starts in a candy color and turns white. Later a small wave runs through the line again and again.
+ * e is the letter's own time. It changes x and y, and gives back how big the letter is, from 0 to 1. */
+static float candy_letter(double e, int idx, float *x, float *y, unsigned *color) {
+    static const float chimney[4][2] = {{77, 280}, {158, 328}, {806, 336}, {888, 264}};
+    static const unsigned char candy[4][3] = {{255, 138, 176}, {126, 226, 196}, {255, 214, 120}, {132, 196, 255}};
+    const unsigned char *c = candy[idx % 4];
+    float white = fmaxf(0.f, fminf(1.f, (float)(e - LETTER_FLY - .15) / .5f)), size = 1.f;
+    if (e < LETTER_FLY) {
+        const float *from = chimney[(*x < SCR_W / 2.f ? 0 : 2) + idx % 2];
+        float u = (float)(e / LETTER_FLY), k = 1.f - (1.f - u) * (1.f - u);
+        *x = from[0] + (*x - from[0]) * k;
+        *y = from[1] + (*y - from[1]) * k - 110.f * 4.f * u * (1.f - u);
+        size = .35f + .65f * k;
+    } else if (e < LETTER_FLY + .25) {
+        *y -= 12.f * sinf((float)(e - LETTER_FLY) / .25f * 3.14159f);
+    } else {
+        double wave = fmod(e, 4.5) - 3.6; /* every letter has its own start, so this runs from left to right */
+        if (wave > 0 && wave < .4) {
+            *y -= 9.f * sinf((float)wave / .4f * 3.14159f);
+            white = 1.f - .8f * sinf((float)wave / .4f * 3.14159f);
+        }
+    }
+    *color = RGBA8((int)(c[0] + (255 - c[0]) * white), (int)(c[1] + (255 - c[1]) * white), (int)(c[2] + (255 - c[2]) * white), 255);
+    return size;
+}
+
+/* The first screen, with the words flying in. crt: 0 normal, >0 how far the TV has turned off. */
 static void draw_title_screen(double tt, float crt) {
     char *lines[6];
     static char buf[512];
@@ -2648,7 +2677,6 @@ static void draw_title_screen(double tt, float crt) {
     }
     float ccx = SCR_W / 2.f, ccy = ty + bh / 2;
     int idx = 0, typed_all = 1;
-    float caret_x = 0, caret_y = 0;
     for (int l = 0; l < n; l++) {
         int lw = title_width(lines[l], KICK_SCALE);
         float pen = (SCR_W - lw) / 2.f;
@@ -2660,16 +2688,19 @@ static void draw_title_screen(double tt, float crt) {
             }
             char ch[2] = {lines[l][i], 0};
             float gx0 = pen;
-            pen += title_width(ch, KICK_SCALE);
-            caret_x = pen;
-            caret_y = ty + l * KICK_LINE;
+            float wide = title_width(ch, KICK_SCALE);
+            pen += wide;
             if (lines[l][i] == ' ') continue;
-            double e = tt - ct;
-            float dy = e >= .12 ? 0 : -8 * (1 - ((int)(e / .04) + 1) / 3.f); /* wr-chpop */
-            float gx = gx0, gy = ty + l * KICK_LINE + dy;
+            unsigned color;
+            float gx = gx0, gy = ty + l * KICK_LINE;
+            float size = candy_letter(tt - ct, idx, &gx, &gy, &color);
+            /* A small letter stays in the middle of its place while it grows. */
+            gx += wide * (1.f - size) / 2;
+            gy += 36.f * (1.f - size) / 2;
             float fx = ccx + (gx - ccx) * sx, fy = ccy + (gy - ccy) * sy;
-            title_draw_f(ch, fx, fy + 4 * sy, KICK_SCALE * sx, KICK_SCALE * sy, C_SHADOW);
-            title_draw_f(ch, fx, fy, KICK_SCALE * sx, KICK_SCALE * sy, C_WHITE);
+            float wx = KICK_SCALE * sx * size, wy = KICK_SCALE * sy * size;
+            title_draw_f(ch, fx, fy + 4 * sy, wx, wy, C_SHADOW);
+            title_draw_f(ch, fx, fy, wx, wy, color);
         }
         idx++;
     }
@@ -2679,12 +2710,9 @@ done:
         if (crt > .2f) glass_rect(ccx - 440 * sx, ccy - 2, 880 * sx, 4, col_alpha(C_WHITE, .9f));
         return;
     }
-    /* cursor piscando enquanto espera */
-    int vis = fmod(tt, .5) < .25;
-    if (vis && caret_x > 0) glass_rect(caret_x + 5, caret_y + 1, 3, 32, C_GOLD);
     if (!typed_all) return;
-    /* "Press start" appears when the typing is done, and blinks */
-    double since = tt - kick_char_t(idx);
+    /* "Press start" appears when the last letter has landed, and blinks */
+    double since = tt - kick_char_t(idx) - LETTER_FLY;
     if (since < .3) return;
     static char a[96];
     snprintf(a, sizeof(a), "%s", TXT(S_START));
@@ -4536,7 +4564,7 @@ static void cue(double t, int kind, int arg) {
     qsort(cues, ncues, sizeof(Cue), cue_cmp);
 }
 
-/* when the app opens: the boot sound and the typing */
+/* when the app opens: the boot sound, and a little tune while the letters land */
 static void title_cues(void) {
     ncues = cue_next = 0;
     cue(title_t0 + .12, 0, 0);
@@ -4545,7 +4573,7 @@ static void title_cues(void) {
     int n = kicker_layout(lines, buf, sizeof(buf)), idx = 0;
     for (int l = 0; l < n; l++) {
         for (int i = 0; lines[l][i]; i++, idx++)
-            if (lines[l][i] != ' ') cue(title_t0 + kick_char_t(idx), 1, 0);
+            if (lines[l][i] != ' ' && idx % 2 == 0) cue(title_t0 + kick_char_t(idx) + LETTER_FLY, 6, idx / 2);
         idx++;
     }
 }
@@ -5051,7 +5079,7 @@ static void tick_store(void) {
          * typewriter origin, the entire question may render instantly.
          * Sample the monotonic clock AFTER preparing the featured post. */
         apply_sync();
-        ws_log("intro: fresh catalog applied; starting full typewriter");
+        ws_log("intro: fresh catalog applied; starting the flying letters");
         now_s = clock_s() - app_clock_t0;
         first_sync = 0;
         title_t0 = now_s;
@@ -5061,7 +5089,7 @@ static void tick_store(void) {
     if (first_sync && (st == SYNC_OFFLINE || st == SYNC_FAIL) &&
         now_s - first_sync_t0 >= STARTUP_FINISH + STARTUP_NOTICE_MIN) {
         /* The same timeline restart applies to offline cached catalogs. */
-        ws_log("intro: offline catalog ready; starting full typewriter");
+        ws_log("intro: offline catalog ready; starting the flying letters");
         now_s = clock_s() - app_clock_t0;
         first_sync = 0;
         title_t0 = now_s;
