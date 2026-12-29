@@ -236,11 +236,22 @@ def words(text, size, color=WHITE):
 
 
 def save(image, *names):
-    """Home screen pictures must be 8-bit palette PNGs, or the Vita refuses to install the VPK."""
+    """Home screen pictures must be 8-bit palette PNGs, or the Vita refuses to install the VPK. That is 256 colors at
+    most: 192 for the soft sky, and 60 kept for the bright candy colors, which would turn gray otherwise."""
+    image = image.convert("RGB")
+    dots = np.asarray(image).reshape(-1, 3)
+    bright = dots[dots.min(1).astype(int) + dots.max(1) > 300]
+    sky = dots[dots.min(1).astype(int) + dots.max(1) <= 300]
+    colors = [part for color in (WHITE, PINK, MINT, PLUM) for part in color]
+    for some, many in ((sky, 192), (bright, 60)):
+        few = Image.fromarray(some[None]).quantize(many)
+        colors += few.getpalette()[:many * 3]
+    table = Image.new("P", (1, 1))
+    table.putpalette(colors + [0] * (768 - len(colors)))
     for name in names:
         path = ROOT / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        image.convert("RGB").quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.FLOYDSTEINBERG).save(path)
+        image.quantize(palette=table, dither=Image.Dither.FLOYDSTEINBERG).save(path)
 
 
 def night(size):
