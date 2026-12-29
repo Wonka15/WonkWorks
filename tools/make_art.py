@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """🟢 HOW IT WORKS: draws the store's own pictures and music: the navy wallpaper, glass pieces, text, icons, logo,
 home screen art. The songs are in tools/make_music.py. Run it only to change them:  python3 tools/make_art.py  (needs Pillow and numpy)
-🟣 BEGINNER TIP: change LIGHTS to move or recolor the light behind the glass. ICE is the color of the logo.
+🟣 BEGINNER TIP: change LIGHTS to move or recolor the light behind the glass. PINK, MINT, LEMON and PLUM
+color the logo.
 🔴 DEBUG: the corner sizes here must match the numbers in src/glass.c."""
 import math
 import pathlib
@@ -11,7 +12,8 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ICE, WHITE, NAVY, DEEP = (190, 216, 255), (255, 255, 255), (10, 24, 62), (4, 10, 30)
+WHITE, NAVY, DEEP = (255, 255, 255), (10, 24, 62), (4, 10, 30)
+PINK, MINT, LEMON, PLUM = (255, 120, 165), (110, 226, 190), (255, 208, 96), (150, 60, 130)
 BIG = 8  # Shapes are drawn 8 times larger and shrunk, so their edges are smooth.
 #          x    y   size  color              strength
 LIGHTS = ((.88, .04, .52, (52, 112, 235), .74), (.06, .46, .44, (28, 96, 190), .52), (.62, .98, .50, (78, 72, 214), .50),
@@ -200,17 +202,30 @@ def gear(size, teeth, hole):
 
 
 def logo(size):
-    """The W in a gear, in polished ice white."""
-    big = size * 4
-    mask = gear(big, 8, 0)
-    cut = Image.new("L", (big, big))
-    ImageDraw.Draw(cut).text((big / 2, big * .505), "W", font=font(int(big * .5)), fill=255, anchor="mm", stroke_width=big // 90)
-    mask = ImageChops.subtract(mask, cut).resize((size, size), Image.LANCZOS)
-    shade = np.linspace(0, 1, size)[:, None, None]
-    color = np.broadcast_to(np.array(WHITE) * (1 - shade) + np.array(ICE) * shade, (size, size, 3)).astype(np.uint8)
-    image = Image.fromarray(color).convert("RGBA")
-    image.putalpha(mask)
-    return image
+    """The little candy factory, our own logo. Drawn at 1024 dots and shrunk."""
+    full = 1024
+    art = Image.new("RGBA", (full, full))
+    d = ImageDraw.Draw(art)
+    for x, top, color in ((300, 300, PINK), (610, 220, MINT)):  # Two striped chimneys with a round rim.
+        d.rectangle([x, top, x + 120, 700], fill=WHITE)
+        for y in range(top + 16, 700, 92):
+            d.polygon([(x, y + 60), (x + 120, y), (x + 120, y + 46), (x, y + 106)], fill=color)
+        d.rounded_rectangle([x - 22, top - 34, x + 142, top + 30], 32, fill=color)
+    d.rounded_rectangle([196, 580, 828, 900], 40, fill=(255, 196, 214))  # The house.
+    d.rounded_rectangle([166, 540, 858, 640], 50, fill=WHITE)  # Frosting, with drips.
+    for k, x in enumerate(range(190, 800, 104)):
+        d.rounded_rectangle([x, 590, x + 76, 680 + (k * 37) % 60], 38, fill=WHITE)
+    for x in (270, 610):  # Windows, then the door.
+        d.rounded_rectangle([x, 740, x + 100, 850], 40, fill=LEMON)
+    d.rounded_rectangle([440, 740, 584, 899], 72, fill=PLUM)
+    d.rectangle([440, 820, 584, 899], fill=PLUM)
+    far = [88 if a % 2 == 0 else 38 for a in range(10)]
+    d.polygon([(500 + r * math.sin(a * math.pi / 5), 160 - r * math.cos(a * math.pi / 5)) for a, r in enumerate(far)], fill=LEMON)
+    soft = art.getchannel("A").filter(ImageFilter.GaussianBlur(20))
+    out = Image.new("RGBA", (full, full))
+    out.alpha_composite(tint(scaled(soft, .45), (6, 10, 40)), (0, 22))
+    out.alpha_composite(art)
+    return out.resize((size, size), Image.LANCZOS)
 
 
 def words(text, size, color=WHITE):
@@ -225,31 +240,47 @@ def save(image, *names):
     for name in names:
         path = ROOT / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        image.convert("RGB").quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(path)
+        image.convert("RGB").quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.FLOYDSTEINBERG).save(path)
+
+
+def night(size):
+    """The violet evening sky behind the logo in the bubble."""
+    y, x = np.mgrid[0:size, 0:size] / size
+    image = np.array((92, 70, 214)) * (1 - y[..., None]) + np.array((30, 20, 92)) * y[..., None]
+    image += 70 * np.exp(-(((x - .3) ** 2 + (y - .18) ** 2) / .09))[..., None]
+    return Image.fromarray(np.clip(image, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
 def bubble(w, h, mark, text="", size=1):
-    """The logo on a pane of glass, on the wallpaper."""
-    image = wallpaper(w, h).convert("RGBA")
-    pad, gap = mark * .28, size * .55 if text else 0
-    line = words(text, size) if text else None
-    if h == w and text:  # A small square icon has no room for the pane.
-        pad, gap = 0, size * .8
-    top = (h - mark - (gap + size * .8 if text else 0)) / 2
-    box = [w / 2 - mark / 2 - pad, top - pad, w / 2 + mark / 2 + pad, top + mark + pad]
-    if pad and box[1] > 2:
-        pane, radius = Image.new("L", (w * 4, h * 4)), int(mark * .36) * 4
-        ImageDraw.Draw(pane).rounded_rectangle([v * 4 for v in box], radius, fill=255)
-        rim = Image.new("L", (w * 4, h * 4))
-        ImageDraw.Draw(rim).rounded_rectangle([v * 4 for v in box], radius, outline=255, width=max(4, int(mark * .05)))
-        pane, rim = pane.resize((w, h), Image.LANCZOS), rim.resize((w, h), Image.LANCZOS)
-        y, x = np.mgrid[0:h, 0:w]
-        across = ((x - box[0]) + (y - box[1])) / (box[2] - box[0] + box[3] - box[1])
-        image.alpha_composite(tint(scaled(pane, .17)))
-        image.alpha_composite(tint(scaled(rim, np.clip(.2 + np.abs(across - .5) * 1.7, 0, 1))))
+    """The logo, with a word below it. A square picture is the round bubble on the home screen."""
+    image = night(w) if w == h else wallpaper(w, h).convert("RGBA")
+    room = size * 1.05 if text else 0
+    top = (h - mark - room) / 2
     image.alpha_composite(logo(int(mark)), (int((w - mark) / 2), int(top)))
     if text:
-        image.alpha_composite(line, ((w - line.width) // 2, int(top + mark + pad + gap * .6)))
+        line = words(text, size)
+        image.alpha_composite(line, ((w - line.width) // 2, int(top + mark - size * .12)))
+    return image
+
+
+def picture(name):
+    """Opens one of the pictures that opening() made."""
+    raw = (ROOT / "data/tex" / name).read_bytes()
+    return Image.frombytes("RGBA", struct.unpack("<HH", raw[4:8]), raw[8:])
+
+
+def start_page(title):
+    """The page behind the bubble. The Vita puts its start button in the lower middle, so that place stays empty."""
+    image, sheet = wallpaper(840, 500).convert("RGBA"), picture("candy.wrt")
+    image.alpha_composite(picture("opening.wrt").resize((840, 262), Image.LANCZOS), (0, 238))
+    # Which little picture, where it is, how big, how much it is turned.
+    for which, x, y, size, turn in ((0, 62, 160, 50, 20), (4, 150, 226, 44, -18), (6, 128, 96, 38, 12), (2, 30, 60, 36, 30),
+                                    (1, 752, 84, 46, 24), (3, 706, 236, 50, -20), (5, 790, 150, 38, -14), (6, 684, 150, 34, -10)):
+        one = sheet.crop((which * 64, 0, which * 64 + 64, 64)).rotate(turn, Image.BICUBIC).resize((size, size), Image.LANCZOS)
+        image.alpha_composite(one, (x, y))
+    line, left = words(title, 76), (840 - words(title, 76).width) // 2
+    image.alpha_composite(words(title, 76, (6, 12, 44)), (left, 45))
+    image.alpha_composite(line, (left, 40))
     return image
 
 
@@ -261,20 +292,20 @@ def pictures():
     for scale, size in ((1, 11), (2, 18), (4, 36)):
         letters(f"font_t{scale}", size, (size * 5 // 4, 13 * scale), int(10.5 * scale), "SemiBold", 1)
     letters("font_body", 17, (24, 24), 18, "Medium", 1)
-    wrt(logo(68), "paw4.wrt")
+    wrt(logo(82).crop((7, 5, 75, 73)), "paw4.wrt")
     # The three start-up layers fall into place on top of each other: far glow, middle, front.
     for number, color, shift in ((3, (22, 52, 120), 5), (2, (84, 138, 224), 2), (1, WHITE, 0)):
         layer, line = Image.new("RGBA", (393, 54)), words("WonkWorks", 40, color)
         layer.alpha_composite(line, ((393 - line.width) // 2, shift))
         wrt(layer, f"startup_layer{number}.wrt")
-    save(bubble(128, 128, 88), "assets/livearea/icon0.png", "sce_sys/icon0.png")
-    save(bubble(840, 500, 170, "WonkWorks", 64), "assets/livearea/bg0.png", "sce_sys/livearea/contents/bg0.png")
-    save(bubble(280, 158, 64, "Open", 24), "assets/livearea/startup.png", "sce_sys/livearea/contents/startup.png")
-    save(bubble(128, 128, 64, "Update", 15), "assets/livearea_autoupdater/icon0.png")
-    save(bubble(840, 500, 170, "Updater", 64), "assets/livearea_autoupdater/bg0.png")
-    save(bubble(280, 158, 64, "Update", 24), "assets/livearea_autoupdater/startup.png")
-    save(bubble(1024, 576, 200, "Welcome", 72), "store/images/welcome.png")
-    save(bubble(840, 360, 130, "WonkWorks", 52), "docs/banner.png")
+    save(bubble(128, 128, 112), "assets/livearea/icon0.png", "sce_sys/icon0.png")
+    save(start_page("WonkWorks"), "assets/livearea/bg0.png", "sce_sys/livearea/contents/bg0.png")
+    save(bubble(280, 158, 118, "Open", 26), "assets/livearea/startup.png", "sce_sys/livearea/contents/startup.png")
+    save(bubble(128, 128, 88, "Update", 17), "assets/livearea_autoupdater/icon0.png")
+    save(start_page("Updater"), "assets/livearea_autoupdater/bg0.png")
+    save(bubble(280, 158, 118, "Update", 26), "assets/livearea_autoupdater/startup.png")
+    save(bubble(1024, 576, 360, "Welcome", 72), "store/images/welcome.png")
+    save(bubble(840, 360, 230, "WonkWorks", 58), "docs/banner.png")
 
 
 def opening():
