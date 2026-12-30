@@ -22,7 +22,7 @@ GAMES = {
     "gravity-bunny-blitz": ("Gravity-Bunny-Blitz-", "GravityBunnyBlitz.vpk"),
     "rainline": ("rainline", "Rainline.vpk"),
     "kickflip-bay": ("kickflip-bay", "KickflipBay.vpk"),
-    "midnight-claw": ("midnight-claw", "MidnightClaw.vpk"),
+    "midnight-claw": ("midnight-claw", "MidnightBoardwalk.vpk"),
     "scrapshore": ("scrapshore", "Scrapshore.vpk"),
     "quest-the-movie": ("quest-the-movie", "QuestTheMovie.vpk"),
 }

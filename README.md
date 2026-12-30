@@ -12,7 +12,7 @@
 | <img src="store/images/gravity-bunny-blitz.png" width="260" alt="Gravity Bunny Blitz"> | **Gravity Bunny Blitz**<br>A 2D space platformer with a bunny, a neon blaster and an antigravity bubble. First test version, straight from the store. |
 | <img src="store/images/rainline.png" width="260" alt="Rainline"> | **Rainline**<br>Racing with singing V8 engines, Japanese-style street cars, weather that changes the grip, and a calm island to drive around. Test version, straight from the store. |
 | <img src="store/images/kickflip-bay.png" width="260" alt="Kickflip Bay"> | **Kickflip Bay**<br>Open-world skateboarding by the sea: 123 tricks, a board shop, a Forge and friends over Wi-Fi. Test version, straight from the store. |
-| <img src="store/images/midnight-claw.png" width="260" alt="Midnight Claw"> | **Midnight Claw**<br>A haunted claw machine, fifteen living toys, and one night to catch them. Test version, straight from the store. |
+| <img src="store/images/midnight-claw.png" width="260" alt="Midnight Boardwalk"> | **Midnight Boardwalk**<br>A low-poly arcade by the sea where every machine really works: claw machines, ping pong, pinball, laser tag and old cabinets. Test version, straight from the store. |
 | <img src="store/images/scrapshore.png" width="260" alt="Scrapshore"> | **Scrapshore**<br>Low-poly survival: craft, build a base, and hold on when raiders come at night. Test version, straight from the store. |
 | <img src="store/images/quest-the-movie.png" width="260" alt="Quest: The Movie"> | **Quest: The Movie**<br>A 3D cinema you can walk around in, with classic films from 1930 and before. Test version, straight from the store. |
 | <img src="store/images/sonic-cd-vita.png" width="260" alt="Sonic CD for Vita"> | **[Sonic CD for Vita](https://github.com/Wonka15/SonicCD-Vita)**<br>The Sonic CD (2011) engine on the Vita without OpenGL. Waiting for its first test. No game files: you need your own copy. |
@@ -45,7 +45,7 @@ The code is labeled: 🟢 how it works, 🟣 safe for a beginner to change, 🔴
 - **Built on [Wolff's Store](https://github.com/WolffsRoom/WolffsStore) by [WolffsRoom](https://github.com/WolffsRoom)**, who made the
   Vita app this one started from. Thank you! WonkWorks is a separate project, changed since December 2026, and isn't run or
   endorsed by WolffsRoom.
-- **Rainline, Kickflip Bay, Midnight Claw, Scrapshore and Quest: The Movie** were created by [Wonka15](https://github.com/Wonka15) and
+- **Rainline, Kickflip Bay, Midnight Boardwalk, Scrapshore and Quest: The Movie** were created by [Wonka15](https://github.com/Wonka15) and
   Claude, the AI from Anthropic. Want to build on one? Please [contact Wonka15](../../issues) first and give credit.
 - **Same Speed** was created by [Wonka15](https://github.com/Wonka15) and his friend [LexZeon](https://github.com/lexzeon). The Sonic CD engine and decompilation credits are in
   [its own readme](https://github.com/Wonka15/SonicCD-Vita).

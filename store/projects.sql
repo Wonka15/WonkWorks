@@ -72,6 +72,7 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('gulch-knights', 7, 'section', 'New in 0.6.3'),
   ('gulch-knights', 8, 'bullet',  'Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1'),
   ('gulch-knights', 9, 'bullet',  'Buildings no longer disappear, Forge is easier, and the guns sound better'),
+  ('gulch-knights', 10, 'text',    'Free to play. Please don''t copy or sell it.'),
 
   ('sonic-cd-vita', 1, 'section', 'What you need'),
   ('sonic-cd-vita', 2, 'bullet',  'Data.rsdk from your own copy of Sonic CD. It is never included'),
@@ -139,7 +140,8 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('gravity-bunny-blitz', 4, 'bullet',  'Cross jumps. Press it again in the air and hold it to float'),
   ('gravity-bunny-blitz', 5, 'bullet',  'Square shoots. Hold it until it glows for a Blitz shot'),
   ('gravity-bunny-blitz', 6, 'bullet',  'Floating uses energy. It comes back on the ground'),
-  ('gravity-bunny-blitz', 7, 'bullet',  'Triangle switches the night goggles on, or throws a friend');
+  ('gravity-bunny-blitz', 7, 'bullet',  'Triangle switches the night goggles on, or throws a friend'),
+  ('gravity-bunny-blitz', 8, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('gravity-bunny-blitz', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('gravity-bunny-blitz', 2, 'Players', '1 to 4 over Wi-Fi');
@@ -169,13 +171,14 @@ VALUES
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('rainline', 1, 'section', 'Before you install'),
-  ('rainline', 2, 'text',    'This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.'),
+  ('rainline', 2, 'text',    'This is a test version. New in 0.2: new engine sounds, calmer songs for racing (Settings, Race songs), better land and mountains, clouds that stay, and your dot on the small map. Tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.'),
   ('rainline', 3, 'section', 'How to play'),
   ('rainline', 4, 'bullet',  'R is gas, L is the brake. Circle is the handbrake, for sliding'),
   ('rainline', 5, 'bullet',  'Triangle changes the camera. SELECT puts you back on the road'),
   ('rainline', 6, 'bullet',  'In the rain, drive next to the usual line, and go around puddles'),
   ('rainline', 7, 'bullet',  'Wrong tires? Stand still in the white box on the right after the start line'),
-  ('rainline', 8, 'bullet',  'In the open world, D-pad left is the next song and D-pad right takes a photo');
+  ('rainline', 8, 'bullet',  'In the open world, D-pad left is the next song and D-pad right takes a photo'),
+  ('rainline', 9, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('rainline', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('rainline', 2, 'Players', '1, against seven rivals'),
@@ -206,13 +209,14 @@ VALUES
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay', 1, 'section', 'Before you install'),
-  ('kickflip-bay', 2, 'text',    'This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
+  ('kickflip-bay', 2, 'text',    'This is a test version. New in 0.5.1: the arrow of the balance bar can be seen on the Vita now. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
   ('kickflip-bay', 3, 'section', 'How to play'),
   ('kickflip-bay', 4, 'bullet',  'Hold Cross to crouch, let go to ollie. You push by yourself'),
   ('kickflip-bay', 5, 'bullet',  'Square flips, Circle grabs, Triangle grinds. The direction picks the trick'),
   ('kickflip-bay', 6, 'bullet',  'Hold L for a second set of tricks. R after a ramp is a revert, R on flat ground steps off the board. The menu Tricks shows them all'),
   ('kickflip-bay', 7, 'bullet',  'Up then down quickly is a manual. It keeps a combo alive'),
-  ('kickflip-bay', 8, 'bullet',  'Hold Triangle behind a car to hold on, and let go to shoot past it');
+  ('kickflip-bay', 8, 'bullet',  'Hold Triangle behind a car to hold on, and let go to shoot past it'),
+  ('kickflip-bay', 9, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('kickflip-bay', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('kickflip-bay', 2, 'Players', '1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita'),
@@ -229,29 +233,30 @@ INSERT INTO picture (project, position, file_name) VALUES
 INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
-  ('midnight-claw', 'Midnight Claw', 'games', '', 'doing',
+  ('midnight-claw', 'Midnight Boardwalk', 'games', '', 'doing',
    'Game · Godot 4 · PS Vita', 'Test version 0.1',
-   'A haunted claw machine, fifteen living toys, and one night to catch them.',
-   'The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.',
+   'A low-poly arcade by the sea where every machine really works.',
+   'Walk into the arcade and play: five claw machines with 25 toys, ping pong against bots or a friend over Wi-Fi, foosball, pinball, skeeball, basketball, a western shooting gallery with blinking bulbs, foam darts, and laser tag in the dark. Five old cabinets are there too: football, a jump-and-run with eight levels, a space shooter, a brick breaker and a game made of light. Paint them in your own colors. Win tickets and trade them for hats. It grew out of the claw game Midnight Claw, and your toys stay. Created by Wonka15 and Claude. All art, sounds and music are original.',
    50, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 17);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('midnight-claw', 1, 'vpk', 'Midnight Claw 0.1', '0.10',
-   'https://github.com/Wonka15/WonkWorks/raw/files/MidnightClaw.vpk',
-   'MidnightClaw.vpk', 26772131, 'MCLW00001', 0,
+  ('midnight-claw', 1, 'vpk', 'Midnight Boardwalk 0.1', '0.10',
+   'https://github.com/Wonka15/WonkWorks/raw/files/MidnightBoardwalk.vpk',
+   'MidnightBoardwalk.vpk', 26772131, 'MCLW00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('midnight-claw', 1, 'section', 'Before you install'),
-  ('midnight-claw', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
+  ('midnight-claw', 2, 'text',    'This is a test version. A robot played every machine, but nobody has tried it on a real Vita yet, so tell us how it runs. It takes the place of Midnight Claw 0.1. It needs the kubridge plugin, like Gulch Knights.'),
   ('midnight-claw', 3, 'section', 'How to play'),
-  ('midnight-claw', 4, 'bullet',  'Move the claw with the left stick or the D-pad'),
-  ('midnight-claw', 5, 'bullet',  'Cross or R drops the claw, and lets go over the cauldron'),
-  ('midnight-claw', 6, 'bullet',  'Aim with the ring on the table, and steer softly'),
-  ('midnight-claw', 7, 'bullet',  'Triangle or L uses the Ghost Grip when it is full');
+  ('midnight-claw', 4, 'bullet',  'Walk with the left stick and look with the right one. Cross plays the machine in front of you'),
+  ('midnight-claw', 5, 'bullet',  'Every machine shows its buttons when you begin. START or Circle leaves it'),
+  ('midnight-claw', 6, 'bullet',  'Square next to an old cabinet paints it'),
+  ('midnight-claw', 7, 'bullet',  'Ping pong with a friend: same Wi-Fi, one opens a table, the other joins it'),
+  ('midnight-claw', 8, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('midnight-claw', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
-  ('midnight-claw', 2, 'Players', '1'),
+  ('midnight-claw', 2, 'Players', '1, or 2 over Wi-Fi in ping pong'),
   ('midnight-claw', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
 INSERT INTO link (project, position, label, url) VALUES
   ('midnight-claw', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
@@ -284,7 +289,8 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('scrapshore', 4, 'bullet',  'R hits, eats, places and builds. Cross jumps'),
   ('scrapshore', 5, 'bullet',  'Square picks up and opens. Triangle is the bag and crafting'),
   ('scrapshore', 6, 'bullet',  'The line at the top says what to do next'),
-  ('scrapshore', 7, 'bullet',  'The game saves every minute');
+  ('scrapshore', 7, 'bullet',  'The game saves every minute'),
+  ('scrapshore', 8, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('scrapshore', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('scrapshore', 2, 'Players', '1'),
@@ -315,12 +321,13 @@ VALUES
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('quest-the-movie', 1, 'section', 'Before you install'),
-  ('quest-the-movie', 2, 'text',    'This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.'),
+  ('quest-the-movie', 2, 'text',    'This is a test version. New in 0.1.2: five short classics are inside the game, on the shelf Always here. They need no internet. The other films come from the Internet Archive. If they don''t open, tell us the number that the game shows. Nobody has tried this on a real Vita yet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.'),
   ('quest-the-movie', 3, 'section', 'How to play'),
   ('quest-the-movie', 4, 'bullet',  'Cross uses things and sits down. Circle stands up'),
   ('quest-the-movie', 5, 'bullet',  'Triangle shows the film on the whole screen'),
   ('quest-the-movie', 6, 'bullet',  'SELECT pauses the film'),
-  ('quest-the-movie', 7, 'bullet',  'Square throws popcorn');
+  ('quest-the-movie', 7, 'bullet',  'Square throws popcorn'),
+  ('quest-the-movie', 8, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('quest-the-movie', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('quest-the-movie', 2, 'Players', '1'),

@@ -52,6 +52,10 @@
      [
       "item",
       "Buildings no longer disappear, Forge is easier, and the guns sound better"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -118,6 +122,10 @@
      [
       "item",
       "Buildings no longer disappear, Forge is easier, and the guns sound better"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -187,7 +195,7 @@
      ],
      [
       "para",
-      "This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.2: new engine sounds, calmer songs for racing (Settings, Race songs), better land and mountains, clouds that stay, and your dot on the small map. Tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -212,6 +220,10 @@
      [
       "item",
       "In the open world, D-pad left is the next song and D-pad right takes a photo"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -253,7 +265,7 @@
      ],
      [
       "para",
-      "This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.2: new engine sounds, calmer songs for racing (Settings, Race songs), better land and mountains, clouds that stay, and your dot on the small map. Tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -278,6 +290,10 @@
      [
       "item",
       "In the open world, D-pad left is the next song and D-pad right takes a photo"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -373,6 +389,10 @@
      [
       "item",
       "Triangle switches the night goggles on, or throws a friend"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -431,6 +451,10 @@
      [
       "item",
       "Triangle switches the night goggles on, or throws a friend"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -501,7 +525,7 @@
      ],
      [
       "para",
-      "This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.5.1: the arrow of the balance bar can be seen on the Vita now. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -526,6 +550,10 @@
      [
       "item",
       "Hold Triangle behind a car to hold on, and let go to shoot past it"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -567,7 +595,7 @@
      ],
      [
       "para",
-      "This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.5.1: the arrow of the balance bar can be seen on the Vita now. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -592,6 +620,10 @@
      [
       "item",
       "Hold Triangle behind a car to hold on, and let go to shoot past it"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -653,12 +685,12 @@
    "destaque": false,
    "autor": "Wonka15 and Claude",
    "pt": {
-    "titulo": "Midnight Claw",
+    "titulo": "Midnight Boardwalk",
     "tag": "Game · Godot 4 · PS Vita",
     "status": "Test version 0.1",
-    "resumo": "A haunted claw machine, fifteen living toys, and one night to catch them.",
-    "chamada": "A haunted claw machine, fifteen living toys, and one night to catch them.",
-    "sobre": "The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.",
+    "resumo": "A low-poly arcade by the sea where every machine really works.",
+    "chamada": "A low-poly arcade by the sea where every machine really works.",
+    "sobre": "Walk into the arcade and play: five claw machines with 25 toys, ping pong against bots or a friend over Wi-Fi, foosball, pinball, skeeball, basketball, a western shooting gallery with blinking bulbs, foam darts, and laser tag in the dark. Five old cabinets are there too: football, a jump-and-run with eight levels, a space shooter, a brick breaker and a game made of light. Paint them in your own colors. Win tickets and trade them for hats. It grew out of the claw game Midnight Claw, and your toys stay. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -666,7 +698,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. A robot played every machine, but nobody has tried it on a real Vita yet, so tell us how it runs. It takes the place of Midnight Claw 0.1. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -674,19 +706,23 @@
      ],
      [
       "item",
-      "Move the claw with the left stick or the D-pad"
+      "Walk with the left stick and look with the right one. Cross plays the machine in front of you"
      ],
      [
       "item",
-      "Cross or R drops the claw, and lets go over the cauldron"
+      "Every machine shows its buttons when you begin. START or Circle leaves it"
      ],
      [
       "item",
-      "Aim with the ring on the table, and steer softly"
+      "Square next to an old cabinet paints it"
      ],
      [
       "item",
-      "Triangle or L uses the Ghost Grip when it is full"
+      "Ping pong with a friend: same Wi-Fi, one opens a table, the other joins it"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -700,7 +736,7 @@
      ],
      [
       "Players",
-      "1"
+      "1, or 2 over Wi-Fi in ping pong"
      ],
      [
       "Made by",
@@ -715,12 +751,12 @@
     ]
    },
    "en": {
-    "titulo": "Midnight Claw",
+    "titulo": "Midnight Boardwalk",
     "tag": "Game · Godot 4 · PS Vita",
     "status": "Test version 0.1",
-    "resumo": "A haunted claw machine, fifteen living toys, and one night to catch them.",
-    "chamada": "A haunted claw machine, fifteen living toys, and one night to catch them.",
-    "sobre": "The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.",
+    "resumo": "A low-poly arcade by the sea where every machine really works.",
+    "chamada": "A low-poly arcade by the sea where every machine really works.",
+    "sobre": "Walk into the arcade and play: five claw machines with 25 toys, ping pong against bots or a friend over Wi-Fi, foosball, pinball, skeeball, basketball, a western shooting gallery with blinking bulbs, foam darts, and laser tag in the dark. Five old cabinets are there too: football, a jump-and-run with eight levels, a space shooter, a brick breaker and a game made of light. Paint them in your own colors. Win tickets and trade them for hats. It grew out of the claw game Midnight Claw, and your toys stay. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -728,7 +764,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. A robot played every machine, but nobody has tried it on a real Vita yet, so tell us how it runs. It takes the place of Midnight Claw 0.1. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -736,19 +772,23 @@
      ],
      [
       "item",
-      "Move the claw with the left stick or the D-pad"
+      "Walk with the left stick and look with the right one. Cross plays the machine in front of you"
      ],
      [
       "item",
-      "Cross or R drops the claw, and lets go over the cauldron"
+      "Every machine shows its buttons when you begin. START or Circle leaves it"
      ],
      [
       "item",
-      "Aim with the ring on the table, and steer softly"
+      "Square next to an old cabinet paints it"
      ],
      [
       "item",
-      "Triangle or L uses the Ghost Grip when it is full"
+      "Ping pong with a friend: same Wi-Fi, one opens a table, the other joins it"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -762,7 +802,7 @@
      ],
      [
       "Players",
-      "1"
+      "1, or 2 over Wi-Fi in ping pong"
      ],
      [
       "Made by",
@@ -776,19 +816,19 @@
      ]
     ]
    },
-   "capa": "store/midnight-claw/cover-e0f80ee7.png",
+   "capa": "store/midnight-claw/cover-5e1abb75.png",
    "capturas": [
-    "store/midnight-claw/shot1-cc47d4e5.png",
-    "store/midnight-claw/shot2-e75f6b14.png",
-    "store/midnight-claw/shot3-d502dce5.png"
+    "store/midnight-claw/shot1-24493d62.png",
+    "store/midnight-claw/shot2-5ba55874.png",
+    "store/midnight-claw/shot3-6a12273f.png"
    ],
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Midnight Claw 0.1",
-     "url": "https://github.com/Wonka15/WonkWorks/raw/files/MidnightClaw.vpk",
+     "nome": "Midnight Boardwalk 0.1",
+     "url": "https://github.com/Wonka15/WonkWorks/raw/files/MidnightBoardwalk.vpk",
      "versao": "0.10",
-     "arquivo": "MidnightClaw.vpk",
+     "arquivo": "MidnightBoardwalk.vpk",
      "instrucoes": "https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md",
      "tamanho": 26772131,
      "precisa_dados": false,
@@ -844,6 +884,10 @@
      [
       "item",
       "The game saves every minute"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -906,6 +950,10 @@
      [
       "item",
       "The game saves every minute"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -980,7 +1028,7 @@
      ],
      [
       "para",
-      "This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules."
+      "This is a test version. New in 0.1.2: five short classics are inside the game, on the shelf Always here. They need no internet. The other films come from the Internet Archive. If they don't open, tell us the number that the game shows. Nobody has tried this on a real Vita yet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules."
      ],
      [
       "sec",
@@ -1001,6 +1049,10 @@
      [
       "item",
       "Square throws popcorn"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [
@@ -1042,7 +1094,7 @@
      ],
      [
       "para",
-      "This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules."
+      "This is a test version. New in 0.1.2: five short classics are inside the game, on the shelf Always here. They need no internet. The other films come from the Internet Archive. If they don't open, tell us the number that the game shows. Nobody has tried this on a real Vita yet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules."
      ],
      [
       "sec",
@@ -1063,6 +1115,10 @@
      [
       "item",
       "Square throws popcorn"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
      ]
     ],
     "ficha": [

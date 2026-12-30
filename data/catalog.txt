@@ -20,6 +20,7 @@ item.en	Forge: build your own maps, on empty land or on a finished map
 sec.en	New in 0.6.3
 item.en	Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1
 item.en	Buildings no longer disappear, Forge is easier, and the guns sound better
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Playable
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, or 2 online
@@ -39,6 +40,7 @@ item.pt	Forge: build your own maps, on empty land or on a finished map
 sec.pt	New in 0.6.3
 item.pt	Much faster: 59 to 60 frames a second measured on a real Vita with 0.6.1
 item.pt	Buildings no longer disappear, Forge is easier, and the guns sound better
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Playable
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, or 2 online
@@ -58,13 +60,14 @@ desc.en	Racing with singing V8 engines, weather that changes the grip, and a cal
 feature_text.en	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
 about.en	Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.en	Before you install
-para.en	This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.
+para.en	This is a test version. New in 0.2: new engine sounds, calmer songs for racing (Settings, Race songs), better land and mountains, clouds that stay, and your dot on the small map. Tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.
 sec.en	How to play
 item.en	R is gas, L is the brake. Circle is the handbrake, for sliding
 item.en	Triangle changes the camera. SELECT puts you back on the road
 item.en	In the rain, drive next to the usual line, and go around puddles
 item.en	Wrong tires? Stand still in the white box on the right after the start line
 item.en	In the open world, D-pad left is the next song and D-pad right takes a photo
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Test version 0.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, against seven rivals
@@ -77,13 +80,14 @@ desc.pt	Racing with singing V8 engines, weather that changes the grip, and a cal
 feature_text.pt	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
 about.pt	Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.pt	Before you install
-para.pt	This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.
+para.pt	This is a test version. New in 0.2: new engine sounds, calmer songs for racing (Settings, Race songs), better land and mountains, clouds that stay, and your dot on the small map. Tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.
 sec.pt	How to play
 item.pt	R is gas, L is the brake. Circle is the handbrake, for sliding
 item.pt	Triangle changes the camera. SELECT puts you back on the road
 item.pt	In the rain, drive next to the usual line, and go around puddles
 item.pt	Wrong tires? Stand still in the white box on the right after the start line
 item.pt	In the open world, D-pad left is the next song and D-pad right takes a photo
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Test version 0.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, against seven rivals
@@ -110,6 +114,7 @@ item.en	Cross jumps. Press it again in the air and hold it to float
 item.en	Square shoots. Hold it until it glows for a Blitz shot
 item.en	Floating uses energy. It comes back on the ground
 item.en	Triangle switches the night goggles on, or throws a friend
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Test version 0.2.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1 to 4 over Wi-Fi
@@ -127,6 +132,7 @@ item.pt	Cross jumps. Press it again in the air and hold it to float
 item.pt	Square shoots. Hold it until it glows for a Blitz shot
 item.pt	Floating uses energy. It comes back on the ground
 item.pt	Triangle switches the night goggles on, or throws a friend
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Test version 0.2.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1 to 4 over Wi-Fi
@@ -146,13 +152,14 @@ desc.en	Open-world skateboarding by the sea: 123 tricks, long combos, a board sh
 feature_text.en	Open-world skateboarding by the sea: 123 tricks, long combos, a board shop and a Forge to build your own spot.
 about.en	A low-poly skate town with twelve spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 84 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.en	Before you install
-para.en	This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
+para.en	This is a test version. New in 0.5.1: the arrow of the balance bar can be seen on the Vita now. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
 sec.en	How to play
 item.en	Hold Cross to crouch, let go to ollie. You push by yourself
 item.en	Square flips, Circle grabs, Triangle grinds. The direction picks the trick
 item.en	Hold L for a second set of tricks. R after a ramp is a revert, R on flat ground steps off the board. The menu Tricks shows them all
 item.en	Up then down quickly is a manual. It keeps a combo alive
 item.en	Hold Triangle behind a car to hold on, and let go to shoot past it
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Test version 0.5
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita
@@ -165,13 +172,14 @@ desc.pt	Open-world skateboarding by the sea: 123 tricks, long combos, a board sh
 feature_text.pt	Open-world skateboarding by the sea: 123 tricks, long combos, a board shop and a Forge to build your own spot.
 about.pt	A low-poly skate town with twelve spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 84 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.pt	Before you install
-para.pt	This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
+para.pt	This is a test version. New in 0.5.1: the arrow of the balance bar can be seen on the Vita now. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
 sec.pt	How to play
 item.pt	Hold Cross to crouch, let go to ollie. You push by yourself
 item.pt	Square flips, Circle grabs, Triangle grinds. The direction picks the trick
 item.pt	Hold L for a second set of tricks. R after a ramp is a revert, R on flat ground steps off the board. The menu Tricks shows them all
 item.pt	Up then down quickly is a manual. It keeps a combo alive
 item.pt	Hold Triangle behind a car to hold on, and let go to shoot past it
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Test version 0.5
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita
@@ -185,40 +193,42 @@ subcat
 group	0
 date	2026-12-29
 progress	50
-title.en	Midnight Claw
+title.en	Midnight Boardwalk
 tag.en	Game � Godot 4 � PS Vita
 status.en	Test version 0.1
-desc.en	A haunted claw machine, fifteen living toys, and one night to catch them.
-feature_text.en	A haunted claw machine, fifteen living toys, and one night to catch them.
-about.en	The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.
+desc.en	A low-poly arcade by the sea where every machine really works.
+feature_text.en	A low-poly arcade by the sea where every machine really works.
+about.en	Walk into the arcade and play: five claw machines with 25 toys, ping pong against bots or a friend over Wi-Fi, foosball, pinball, skeeball, basketball, a western shooting gallery with blinking bulbs, foam darts, and laser tag in the dark. Five old cabinets are there too: football, a jump-and-run with eight levels, a space shooter, a brick breaker and a game made of light. Paint them in your own colors. Win tickets and trade them for hats. It grew out of the claw game Midnight Claw, and your toys stay. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.en	Before you install
-para.en	This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.
+para.en	This is a test version. A robot played every machine, but nobody has tried it on a real Vita yet, so tell us how it runs. It takes the place of Midnight Claw 0.1. It needs the kubridge plugin, like Gulch Knights.
 sec.en	How to play
-item.en	Move the claw with the left stick or the D-pad
-item.en	Cross or R drops the claw, and lets go over the cauldron
-item.en	Aim with the ring on the table, and steer softly
-item.en	Triangle or L uses the Ghost Grip when it is full
+item.en	Walk with the left stick and look with the right one. Cross plays the machine in front of you
+item.en	Every machine shows its buttons when you begin. START or Circle leaves it
+item.en	Square next to an old cabinet paints it
+item.en	Ping pong with a friend: same Wi-Fi, one opens a table, the other joins it
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Test version 0.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
-info.en	Players|1
+info.en	Players|1, or 2 over Wi-Fi in ping pong
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
 link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
-title.pt	Midnight Claw
+title.pt	Midnight Boardwalk
 tag.pt	Game � Godot 4 � PS Vita
 status.pt	Test version 0.1
-desc.pt	A haunted claw machine, fifteen living toys, and one night to catch them.
-feature_text.pt	A haunted claw machine, fifteen living toys, and one night to catch them.
-about.pt	The belt brings toys toward you, and posters show which ones you want. Grab them, carry them to the cauldron, and let go before sunrise. Three machines: rolling pumpkins and shy ghosts, low gravity, and one where the lights go out. Fill your shelf, then look for the golden toys. Created by Wonka15 and Claude, inspired by The Clawwwwwww, a student prototype by WoshWosh, Mcst, richay.nim and ilyJenalee.
+desc.pt	A low-poly arcade by the sea where every machine really works.
+feature_text.pt	A low-poly arcade by the sea where every machine really works.
+about.pt	Walk into the arcade and play: five claw machines with 25 toys, ping pong against bots or a friend over Wi-Fi, foosball, pinball, skeeball, basketball, a western shooting gallery with blinking bulbs, foam darts, and laser tag in the dark. Five old cabinets are there too: football, a jump-and-run with eight levels, a space shooter, a brick breaker and a game made of light. Paint them in your own colors. Win tickets and trade them for hats. It grew out of the claw game Midnight Claw, and your toys stay. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.pt	Before you install
-para.pt	This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.
+para.pt	This is a test version. A robot played every machine, but nobody has tried it on a real Vita yet, so tell us how it runs. It takes the place of Midnight Claw 0.1. It needs the kubridge plugin, like Gulch Knights.
 sec.pt	How to play
-item.pt	Move the claw with the left stick or the D-pad
-item.pt	Cross or R drops the claw, and lets go over the cauldron
-item.pt	Aim with the ring on the table, and steer softly
-item.pt	Triangle or L uses the Ghost Grip when it is full
+item.pt	Walk with the left stick and look with the right one. Cross plays the machine in front of you
+item.pt	Every machine shows its buttons when you begin. START or Circle leaves it
+item.pt	Square next to an old cabinet paints it
+item.pt	Ping pong with a friend: same Wi-Fi, one opens a table, the other joins it
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Test version 0.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
-info.pt	Players|1
+info.pt	Players|1, or 2 over Wi-Fi in ping pong
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
 link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
@@ -242,6 +252,7 @@ item.en	R hits, eats, places and builds. Cross jumps
 item.en	Square picks up and opens. Triangle is the bag and crafting
 item.en	The line at the top says what to do next
 item.en	The game saves every minute
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Test version 0.1.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1
@@ -260,6 +271,7 @@ item.pt	R hits, eats, places and builds. Cross jumps
 item.pt	Square picks up and opens. Triangle is the bag and crafting
 item.pt	The line at the top says what to do next
 item.pt	The game saves every minute
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Test version 0.1.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1
@@ -280,12 +292,13 @@ desc.en	A 3D cinema you can walk around in, with classic films from 1930 and bef
 feature_text.en	A 3D cinema you can walk around in, with classic films from 1930 and before.
 about.en	Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.
 sec.en	Before you install
-para.en	This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
+para.en	This is a test version. New in 0.1.2: five short classics are inside the game, on the shelf Always here. They need no internet. The other films come from the Internet Archive. If they don't open, tell us the number that the game shows. Nobody has tried this on a real Vita yet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
 sec.en	How to play
 item.en	Cross uses things and sits down. Circle stands up
 item.en	Triangle shows the film on the whole screen
 item.en	SELECT pauses the film
 item.en	Square throws popcorn
+para.en	Free to play. Please don't copy or sell it.
 info.en	Status|Test version 0.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1
@@ -298,12 +311,13 @@ desc.pt	A 3D cinema you can walk around in, with classic films from 1930 and bef
 feature_text.pt	A 3D cinema you can walk around in, with classic films from 1930 and before.
 about.pt	Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.
 sec.pt	Before you install
-para.pt	This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
+para.pt	This is a test version. New in 0.1.2: five short classics are inside the game, on the shelf Always here. They need no internet. The other films come from the Internet Archive. If they don't open, tell us the number that the game shows. Nobody has tried this on a real Vita yet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
 sec.pt	How to play
 item.pt	Cross uses things and sits down. Circle stands up
 item.pt	Triangle shows the film on the whole screen
 item.pt	SELECT pauses the film
 item.pt	Square throws popcorn
+para.pt	Free to play. Please don't copy or sell it.
 info.pt	Status|Test version 0.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1
