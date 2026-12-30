@@ -676,6 +676,163 @@
    "novidade": "Update"
   },
   {
+   "slug": "kickflip-bay-tides",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-30",
+   "atualizado_em": "2026-12-30",
+   "destaque": false,
+   "autor": "Wonka15 and Claude",
+   "pt": {
+    "titulo": "Kickflip Bay Tides",
+    "tag": "Experiment · Godot 4 · PS Vita",
+    "status": "Experiment 0.6.1",
+    "resumo": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
+    "chamada": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
+    "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is an experiment, and nobody has tried it on a real Vita before. It may be slow or stop. The normal Kickflip Bay stays installed next to it. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "The Long Tide: hold Cross on every way down to get faster, and ride into the gate on the sea bed"
+     ],
+     [
+      "item",
+      "Change the camera in the Settings, or in the pause menu of The Long Tide"
+     ],
+     [
+      "item",
+      "Slow? Settings, Cars and people: off. Feeling sick? Settings, Steady camera: on"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Experiment 0.6.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, or up to 6 over Wi-Fi"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "Tell us how it runs",
+      "https://github.com/Wonka15/WonkWorks/issues"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Kickflip Bay Tides",
+    "tag": "Experiment · Godot 4 · PS Vita",
+    "status": "Experiment 0.6.1",
+    "resumo": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
+    "chamada": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
+    "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is an experiment, and nobody has tried it on a real Vita before. It may be slow or stop. The normal Kickflip Bay stays installed next to it. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "The Long Tide: hold Cross on every way down to get faster, and ride into the gate on the sea bed"
+     ],
+     [
+      "item",
+      "Change the camera in the Settings, or in the pause menu of The Long Tide"
+     ],
+     [
+      "item",
+      "Slow? Settings, Cars and people: off. Feeling sick? Settings, Steady camera: on"
+     ],
+     [
+      "para",
+      "Free to play. Please don't copy or sell it."
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Experiment 0.6.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, or up to 6 over Wi-Fi"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "Tell us how it runs",
+      "https://github.com/Wonka15/WonkWorks/issues"
+     ]
+    ]
+   },
+   "capa": "store/kickflip-bay-tides/cover-fcc8a3a0.png",
+   "capturas": [
+    "store/kickflip-bay-tides/shot1-d6cb6689.png",
+    "store/kickflip-bay-tides/shot2-7c1b0a93.png",
+    "store/kickflip-bay-tides/shot3-38fd1e31.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Kickflip Bay Tides 0.6.1",
+     "url": "https://github.com/Wonka15/WonkWorks/raw/files/KickflipBayTides.vpk",
+     "versao": "0.61",
+     "arquivo": "KickflipBayTides.vpk",
+     "instrucoes": "https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md",
+     "tamanho": 43697097,
+     "precisa_dados": false,
+     "titleids": [
+      "KFBT00001"
+     ]
+    }
+   ],
+   "progresso": 25,
+   "novidade": "Update"
+  },
+  {
    "slug": "midnight-claw",
    "cat": "traducoes",
    "subcategoria": "",

@@ -229,6 +229,43 @@ INSERT INTO picture (project, position, file_name) VALUES
   ('kickflip-bay', 2, 'kickflip-bay-2.png'),
   ('kickflip-bay', 3, 'kickflip-bay-3.png');
 
+-- #kickflip-bay-tides: an experiment. To take it out again, delete everything from here to the next line with a hashtag, and its row in
+-- tools/collect_games.py.
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('kickflip-bay-tides', 'Kickflip Bay Tides', 'games', '', 'doing',
+   'Experiment · Godot 4 · PS Vita', 'Experiment 0.6.1',
+   'An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.',
+   'Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   25, 'Wonka15 and Claude', 0, '2026-12-30', '2026-12-30', 17);
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('kickflip-bay-tides', 1, 'vpk', 'Kickflip Bay Tides 0.6.1', '0.61',
+   'https://github.com/Wonka15/WonkWorks/raw/files/KickflipBayTides.vpk',
+   'KickflipBayTides.vpk', 43697097, 'KFBT00001', 0,
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('kickflip-bay-tides', 1, 'section', 'Before you install'),
+  ('kickflip-bay-tides', 2, 'text',    'This is an experiment, and nobody has tried it on a real Vita before. It may be slow or stop. The normal Kickflip Bay stays installed next to it. It needs the kubridge plugin, like Gulch Knights.'),
+  ('kickflip-bay-tides', 3, 'section', 'How to play'),
+  ('kickflip-bay-tides', 4, 'bullet',  'The Long Tide: hold Cross on every way down to get faster, and ride into the gate on the sea bed'),
+  ('kickflip-bay-tides', 5, 'bullet',  'Change the camera in the Settings, or in the pause menu of The Long Tide'),
+  ('kickflip-bay-tides', 6, 'bullet',  'Slow? Settings, Cars and people: off. Feeling sick? Settings, Steady camera: on'),
+  ('kickflip-bay-tides', 7, 'text',    'Free to play. Please don''t copy or sell it.');
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('kickflip-bay-tides', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('kickflip-bay-tides', 2, 'Players', '1, or up to 6 over Wi-Fi'),
+  ('kickflip-bay-tides', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
+INSERT INTO link (project, position, label, url) VALUES
+  ('kickflip-bay-tides', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
+INSERT INTO picture (project, position, file_name) VALUES
+  ('kickflip-bay-tides', 0, 'kickflip-bay-tides.png'),
+  ('kickflip-bay-tides', 1, 'kickflip-bay-tides-1.png'),
+  ('kickflip-bay-tides', 2, 'kickflip-bay-tides-2.png'),
+  ('kickflip-bay-tides', 3, 'kickflip-bay-tides-3.png');
+
 -- #midnight-claw: a test version. For a new one, change the name, version, url and size_bytes below.
 INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)

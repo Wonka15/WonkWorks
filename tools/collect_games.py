@@ -3,7 +3,7 @@
 store/projects.sql. The finished files go into a folder. .github/workflows/collect.yml then puts that folder on the branch "files", and the store
 downloads the games from there. It never copies any code, only the finished .vpk.
 Run:  STORE_KEY=... python3 tools/collect_games.py OUTPUT_FOLDER
-🟣 BEGINNER TIP: a new game is a new row in GAMES. Its repository needs a branch "downloads" with the .vpk in it.
+🟣 BEGINNER TIP: a new game is a new row in GAMES. To take one out, delete its row, and its part in projects.sql. Its repository needs a branch "downloads" with the .vpk in it.
 🔴 DEBUG: "can't be found" means that the key has run out, or that it is not allowed to read that repository. See docs/PRIVATE-GAMES.md."""
 import json
 import os
@@ -16,25 +16,26 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OWNER = "Wonka15"
-# The name in projects.sql, its repository, and its file.
+# The name in projects.sql, its repository, and its file. A third word is the branch, if it is not "downloads".
 GAMES = {
     "gulch-knights": ("gultchknights1", "GulchKnights.vpk"),
     "gravity-bunny-blitz": ("Gravity-Bunny-Blitz-", "GravityBunnyBlitz.vpk"),
     "rainline": ("rainline", "Rainline.vpk"),
     "kickflip-bay": ("kickflip-bay", "KickflipBay.vpk"),
+    "kickflip-bay-tides": ("kickflip-bay", "KickflipBayTides.vpk", "downloads-tides"),
     "midnight-claw": ("midnight-claw", "MidnightBoardwalk.vpk"),
     "scrapshore": ("scrapshore", "Scrapshore.vpk"),
     "quest-the-movie": ("quest-the-movie", "QuestTheMovie.vpk"),
 }
 
 
-def fetch(repository, file):
+def fetch(repository, file, branch="downloads"):
     """Downloads one finished game with the read-only key."""
     headers = {"Accept": "application/vnd.github.raw+json", "User-Agent": "WonkWorks"}
     key = os.environ.get("STORE_KEY", "").strip()
     if key:
         headers["Authorization"] = f"Bearer {key}"
-    request = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{repository}/contents/{file}?ref=downloads", headers=headers)
+    request = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{repository}/contents/{file}?ref={branch}", headers=headers)
     return urllib.request.urlopen(request, timeout=300).read()
 
 
@@ -82,10 +83,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     text = ROOT / "store" / "projects.sql"
     sql, bad = text.read_text(), []
-    for slug, (repository, file) in GAMES.items():
+    for slug, (repository, file, *branch) in GAMES.items():
         try:
             path = out / file
-            path.write_bytes(fetch(repository, file))
+            path.write_bytes(fetch(repository, file, *branch))
             title_id, version = read_label(path)
             sql = update_text(sql, slug, path.stat().st_size, title_id, version)
             print(f"{file}: {nice(version)}, {path.stat().st_size / 1e6:.0f} MB")
