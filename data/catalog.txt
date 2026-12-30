@@ -307,13 +307,15 @@ subcat
 group	0
 date	2026-12-18
 progress	80
+qr	33:fe083bbfc114d6106eaea3abb7542455dbaf78f2ec17d3a507faaaaafe01a57e00be7a78be68367f9b72e7f082d5bbacbdd6f829b4d887ab2b3fbe57399422ea4cc49f1940d8a21b5ebb7cecc926c511c1efebbd5239c54fae4926eae0cb5d0a413bfea2005afa005dfc457f96f3ead05bdcb1dbad090fc5d4bb2a5eebbf2cd104223fdcfe9173d10
+qr_url	https://wonka15.github.io/Big-Bang-Chess-Revival/
 title.en	Big Bang Chess Revival
 tag.en	Game · Browser and Mac
 status.en	Playable in a browser
 desc.en	Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.
 feature_text.en	Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.
 about.en	A chess game where the Sun and the Moon lead the two armies. When the Sun is ahead he throws sparks and it rains on the Moon. When she leads, shooting stars cross the sky. Three levels of computer opponent.
-para.en	Play it in the browser of your phone or computer. The Vita browser is too old for it.
+para.en	Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it.
 info.en	Status|Playable in a browser
 info.en	Made with|Rust and Three.js
 link.en	Play|https://wonka15.github.io/Big-Bang-Chess-Revival/
@@ -324,7 +326,7 @@ status.pt	Playable in a browser
 desc.pt	Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.
 feature_text.pt	Sun against Moon on a low poly 3D chessboard, with a sky that follows the score.
 about.pt	A chess game where the Sun and the Moon lead the two armies. When the Sun is ahead he throws sparks and it rains on the Moon. When she leads, shooting stars cross the sky. Three levels of computer opponent.
-para.pt	Play it in the browser of your phone or computer. The Vita browser is too old for it.
+para.pt	Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it.
 info.pt	Status|Playable in a browser
 info.pt	Made with|Rust and Three.js
 link.pt	Play|https://wonka15.github.io/Big-Bang-Chess-Revival/
@@ -337,13 +339,15 @@ subcat
 group	1
 date	2026-12-22
 progress	100
+qr	29:fe07fbfc127d106e8a9cbb745a65dba3be2ec178c907faaaafe005ad0096e28d0128647252afb65d51bb7162322fa5d2f70c0179da0dfc132f1aefd4d011cd751a6ba499c67345c5382381fa00756c5ff802aa5059751cba59cf9dd4c4ffae94943b047ff52fed44b90
+qr_url	https://wonka15.github.io/same-speed/
 title.en	Same Speed
 tag.en	Game · Browser
 status.en	Playable in a browser
 desc.en	A black and white runner. Your speed never changes. It only looks like it does.
 feature_text.en	A black and white runner. Your speed never changes. It only looks like it does.
 about.en	The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.
-para.en	Play it in the browser of your phone or computer. The Vita browser is too old for it.
+para.en	Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it.
 info.en	Status|Playable in a browser
 info.en	Made with|JavaScript
 link.en	Play|https://wonka15.github.io/same-speed/
@@ -354,7 +358,7 @@ status.pt	Playable in a browser
 desc.pt	A black and white runner. Your speed never changes. It only looks like it does.
 feature_text.pt	A black and white runner. Your speed never changes. It only looks like it does.
 about.pt	The box always moves at the same speed, but every part of the level uses a new camera trick to make you feel faster. Includes a level maker and online races. Created by Wonka15 and his friend LexZeon.
-para.pt	Play it in the browser of your phone or computer. The Vita browser is too old for it.
+para.pt	Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it.
 info.pt	Status|Playable in a browser
 info.pt	Made with|JavaScript
 link.pt	Play|https://wonka15.github.io/same-speed/

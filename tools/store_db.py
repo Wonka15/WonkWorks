@@ -23,6 +23,7 @@ import urllib.request
 
 from PIL import Image
 
+import qr
 import sql_help
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -122,6 +123,10 @@ def app_project(db, p, files):
            "atualizado_em": p["updated_on"] or "", "destaque": bool(p["featured"]), "autor": p["author"], "pt": words, "en": words,
            "capa": picture(slug, pictures[0]["file_name"], "cover", COVER, files),
            "capturas": [picture(slug, r["file_name"], f"shot{r['position']}", SHOT, files) for r in pictures[1:]], "downloads": downloads}
+    # A game with a 'Play' link runs in a browser, so it gets a QR code for phones.
+    play = next((url for label, url in links if label == "Play"), None)
+    if play:
+        out["qr"], out["qr_url"] = qr.short(play), play
     if p["progress"] is not None:
         out["progresso"] = p["progress"]
     if downloads:
@@ -142,6 +147,8 @@ def offline_catalog(projects):
             put("feat", 1)
         if "progresso" in p:
             put("progress", p["progresso"])
+        if "qr" in p:
+            put("qr", p["qr"]), put("qr_url", p["qr_url"])
         for language in ("en", "pt"):
             w = p[language]
             for key, name in (("title", "titulo"), ("tag", "tag"), ("status", "status"), ("desc", "resumo"), ("feature_text", "chamada"), ("about", "sobre")):
@@ -163,6 +170,9 @@ def web_page(db, projects):
         w = p["en"]
         buttons = "".join(f'<a class="get" href="{e(d["url"])}">Get {e(d["nome"])} · {d["tamanho"] / 1e6:.0f} MB</a>' for d in p["downloads"])
         buttons += "".join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in w["links"])
+        if "qr" in p:
+            buttons += (f'<button popovertarget="qr-{e(p["slug"])}">QR code</button><div popover id="qr-{e(p["slug"])}">{qr.svg(p["qr_url"])}'
+                        f'<b>{e(w["titulo"])}</b><span>Scan it with your phone to play.</span></div>')
         cards.append(f'<article><img src="{e(p["capa"])}" alt="" width="512" height="288" loading="lazy"><div><small>{e(w["tag"])} · {e(w["status"])}'
                      f'</small><h2>{e(w["titulo"])}</h2><p>{e(w["resumo"])}</p><nav>{buttons}</nav></div></article>')
     return f"""<!doctype html>
@@ -179,8 +189,10 @@ article{{background:#96b8ff24;border:1px solid #bed8ff3d;border-radius:26px;over
 -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #ffffff1f,0 14px 34px #00041466}}
 article>div{{padding:14px 12px 12px;display:flex;flex-direction:column;flex:1}}img{{width:100%;height:auto;display:block;border-radius:20px 20px 8px 8px}}small{{color:#a9d6ff}}
 h2{{margin:4px 0 6px;font-size:22px;line-height:1.2}}article p{{margin:0 0 16px;color:#d6e3fb}}nav{{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}}
-a{{color:#bfe0ff}}nav a{{padding:10px 16px;border:1px solid #bed8ff5c;border-radius:99px;text-decoration:none;color:#fff;background:#a8c8ff26;box-shadow:inset 0 1px 0 #ffffff4d}}
-nav a.get{{background:#fffffff2;color:#0b1a40;border-color:#fff;font-weight:700}}a:focus-visible{{outline:3px solid #86c8ff;outline-offset:2px}}footer{{color:#b3c6ea;font-size:15px}}
+a{{color:#bfe0ff}}nav a,nav button{{font:inherit;cursor:pointer;padding:10px 16px;border:1px solid #bed8ff5c;border-radius:99px;text-decoration:none;color:#fff;background:#a8c8ff26;box-shadow:inset 0 1px 0 #ffffff4d}}
+nav a.get{{background:#fffffff2;color:#0b1a40;border-color:#fff;font-weight:700}}[popover]{{border:0;border-radius:26px;padding:20px;width:min(88vw,400px);background:#fff;color:#0b1a40;text-align:center}}[popover]::backdrop{{background:#020822cc}}
+[popover] svg{{display:block;width:100%}}[popover] b,[popover] span{{display:block}}
+a:focus-visible,button:focus-visible{{outline:3px solid #86c8ff;outline-offset:2px}}footer{{color:#b3c6ea;font-size:15px}}
 </style></head><body>
 <header><h1>WonkWorks</h1><p>PS Vita ports, games and projects by Wonka15.</p></header>
 <main>{"".join(cards)}</main>

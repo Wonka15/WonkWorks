@@ -35,7 +35,7 @@ jobs:
           for file in store/schema.sql store/projects.sql; do psql -q -v ON_ERROR_STOP=1 -h localhost -U postgres -f "$file"; done
           psql -h localhost -U postgres -c "SELECT * FROM ready_to_install"
       - name: Read it with the app's own code
-        run: python3 tests/test_store_data.py && python3 tests/test_typing_mistakes.py
+        run: python3 tests/test_store_data.py && python3 tests/test_qr.py && python3 tests/test_typing_mistakes.py
       - name: Save public/
         if: github.event_name != 'pull_request'
         run: |

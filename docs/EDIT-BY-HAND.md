@@ -18,6 +18,7 @@ Nothing you do here can break the store that is already online: if there is a mi
 | A project's text, status or progress | [store/projects.sql](../store/projects.sql) | its title |
 | Add or remove a project | [store/projects.sql](../store/projects.sql) | see below |
 | A cover or screenshot | [store/images](../store/images) | upload it, then write its name in `projects.sql` |
+| The QR code of a browser game | [store/projects.sql](../store/projects.sql) | Give the game a link with the label `Play`. The code is made by itself |
 | The website's words and colors | [tools/store_db.py](../tools/store_db.py) | `def web_page` |
 | Words in the Vita app | [src/main.c](../src/main.c) | the words themselves, such as `building next` |
 | Colors in the Vita app | [src/gfx.h](../src/gfx.h) | `#define C_` |

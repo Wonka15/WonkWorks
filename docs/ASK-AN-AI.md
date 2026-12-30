@@ -28,6 +28,7 @@ THE FILES
 - store/schema.sql     the shape of the database and the allowed values
 - store/images/        covers and screenshots
 - tools/store_db.py    makes public/ (catalog and website) from the database. web_page is the website
+- tools/qr.py          makes a QR code for every project with a link called 'Play'. src/qr.c shows it on the Vita
 - src/gfx.h            colors of the Vita app. src/glass.c draws the glass
 - src/main.c           the Vita app, in C. Words are near the top, in English and then Portuguese
 - public/ and data/catalog.txt are made by GitHub. Never edit them

@@ -31,6 +31,7 @@ store/projects.sql  ->  SQLite  ->  public/store.json + pictures  ->  the Vita a
 | --- | --- |
 | `store/` | The database: `schema.sql` tables, `projects.sql` your projects, `images/` covers |
 | `tools/store_db.py` | Turns the database into the store |
+| `tools/qr.py` | Makes the QR codes. A project with a link called `Play` gets one, in the app and on the website |
 | `tools/make_art.py` | Draws the logo, bubble art, start-up letters and the candy factory |
 | `tools/make_music.py` | Writes the store's songs. Every note is in there |
 | `public/` | Made by GitHub. Don't edit it by hand |

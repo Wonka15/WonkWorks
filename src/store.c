@@ -104,6 +104,11 @@ int store_parse(const char *text, Post *out, int max, AppRelease *app) {
                 p->github_downloads_total=(long long)count;
         }
         snprintf(p->slug, sizeof(p->slug), "%s", json_string(json_object_get(o, "slug"), "post"));
+        const char *qr = json_string(json_object_get(o, "qr"), "");
+        if (qr[0]) {
+            p->qr = dup_latin1(qr);
+            p->qr_url = dup_latin1(json_string(json_object_get(o, "qr_url"), ""));
+        }
         const char *category = json_string(json_object_get(o, "cat"), "");
         p->cat = cat_of(category);
         const char *subcategory = json_string(json_object_get(o, "subcategoria"), "");

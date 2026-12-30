@@ -78,8 +78,8 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('sonic-cd-vita', 3, 'section', 'Credits'),
   ('sonic-cd-vita', 4, 'text',    'Engine by Christian Whitehead. Decompilation by Rubberduckycooly and st×tic. Sonic belongs to Sega. This is a free fan project.'),
 
-  ('big-bang-chess', 1, 'text',   'Play it in the browser of your phone or computer. The Vita browser is too old for it.'),
-  ('same-speed',     1, 'text',   'Play it in the browser of your phone or computer. The Vita browser is too old for it.'),
+  ('big-bang-chess', 1, 'text',   'Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it.'),
+  ('same-speed',     1, 'text',   'Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it.'),
 
   ('welcome', 1, 'section', 'Thanks'),
   ('welcome', 2, 'text',    'This store is built on Wolff''s Store by WolffsRoom, which is free software (GPLv3).');

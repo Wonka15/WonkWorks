@@ -61,6 +61,7 @@ typedef struct {
     int trophies;     /* has trophies */
     char *author;     /* who made it (can be empty) */
     int news_kind;    /* 0=none, 1=Release, 2=Update (not an install status) */
+    char *qr, *qr_url; /* the QR code that opens the game on a phone, see qr.h. NULL when there is none */
     char *video_file; /* an .mp4 that plays inside the app (empty: opens YouTube) */
     PostText t[2];
     /* pictures in the memory card's cache. Empty: use the ones in the VPK */

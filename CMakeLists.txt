@@ -17,8 +17,8 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wno-format-truncation")
 # 🟣 BEGINNER TIP: for a new release raise both versions, then push a tag such as v1.0.1. The store updates itself.
 set(WS_TITLEID "WNKI00001")
 set(WS_UPDATER_TITLEID "WNKI00002")
-set(WS_SFO_VERSION "01.20")
-set(WS_FILE_VERSION "1.2.0")
+set(WS_SFO_VERSION "01.21")
+set(WS_FILE_VERSION "1.2.1")
 set(WS_VPK_NAME "WonkWorks.vpk")
 set(WS_DISPLAY_NAME "WonkWorks")
 set(WS_ARTIFACTS_DIR "${CMAKE_SOURCE_DIR}/artifacts/current")
@@ -62,6 +62,7 @@ add_executable(${PROJECT_NAME}
   src/glass.c
   src/audio.c
   src/catalog.c
+  src/qr.c
   src/image_queue.c
   src/store.c
   src/sync.c

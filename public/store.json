@@ -1074,7 +1074,7 @@
     "blocos": [
      [
       "para",
-      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+      "Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it."
      ]
     ],
     "ficha": [
@@ -1108,7 +1108,7 @@
     "blocos": [
      [
       "para",
-      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+      "Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it."
      ]
     ],
     "ficha": [
@@ -1137,6 +1137,8 @@
     "store/big-bang-chess/shot1-e20c2c41.png"
    ],
    "downloads": [],
+   "qr": "33:fe083bbfc114d6106eaea3abb7542455dbaf78f2ec17d3a507faaaaafe01a57e00be7a78be68367f9b72e7f082d5bbacbdd6f829b4d887ab2b3fbe57399422ea4cc49f1940d8a21b5ebb7cecc926c511c1efebbd5239c54fae4926eae0cb5d0a413bfea2005afa005dfc457f96f3ead05bdcb1dbad090fc5d4bb2a5eebbf2cd104223fdcfe9173d10",
+   "qr_url": "https://wonka15.github.io/Big-Bang-Chess-Revival/",
    "progresso": 80
   },
   {
@@ -1158,7 +1160,7 @@
     "blocos": [
      [
       "para",
-      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+      "Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it."
      ]
     ],
     "ficha": [
@@ -1192,7 +1194,7 @@
     "blocos": [
      [
       "para",
-      "Play it in the browser of your phone or computer. The Vita browser is too old for it."
+      "Play it in the browser of your phone or computer. Press Play on your phone and scan the code. The Vita browser is too old for it."
      ]
     ],
     "ficha": [
@@ -1219,6 +1221,8 @@
    "capa": "store/same-speed/cover-f0163f0e.png",
    "capturas": [],
    "downloads": [],
+   "qr": "29:fe07fbfc127d106e8a9cbb745a65dba3be2ec178c907faaaafe005ad0096e28d0128647252afb65d51bb7162322fa5d2f70c0179da0dfc132f1aefd4d011cd751a6ba499c67345c5382381fa00756c5ff802aa5059751cba59cf9dd4c4ffae94943b047ff52fed44b90",
+   "qr_url": "https://wonka15.github.io/same-speed/",
    "progresso": 100
   },
   {

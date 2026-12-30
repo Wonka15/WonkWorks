@@ -15,8 +15,8 @@
 | <img src="store/images/scrapshore.png" width="260" alt="Scrapshore"> | **[Scrapshore](https://github.com/Wonka15/scrapshore)**<br>Low-poly survival: craft, build a base, and hold on when raiders come at night. Test version, straight from the store. |
 | <img src="store/images/quest-the-movie.png" width="260" alt="Quest: The Movie"> | **[Quest: The Movie](https://github.com/Wonka15/quest-the-movie)**<br>A 3D cinema you can walk around in, with classic films from 1930 and before. Test version, straight from the store. |
 | <img src="store/images/sonic-cd-vita.png" width="260" alt="Sonic CD for Vita"> | **[Sonic CD for Vita](https://github.com/Wonka15/SonicCD-Vita)**<br>The Sonic CD (2011) engine on the Vita without OpenGL. Waiting for its first test. No game files: you need your own copy. |
-| <img src="store/images/big-bang-chess.png" width="260" alt="Big Bang Chess Revival"> | **[Big Bang Chess Revival](https://wonka15.github.io/Big-Bang-Chess-Revival/)**<br>Sun against Moon on a low poly 3D board, with a sky that follows the score. Plays in a browser. |
-| <img src="store/images/same-speed.png" width="260" alt="Same Speed"> | **[Same Speed](https://wonka15.github.io/same-speed/)**<br>A black and white runner. Your speed never changes. It only looks like it does. Created by Wonka15 and LexZeon. Plays in a browser. |
+| <img src="store/images/big-bang-chess.png" width="260" alt="Big Bang Chess Revival"> | **[Big Bang Chess Revival](https://wonka15.github.io/Big-Bang-Chess-Revival/)**<br>Sun against Moon on a low poly 3D board, with a sky that follows the score. Plays in a browser: scan its QR code in the store with your phone. |
+| <img src="store/images/same-speed.png" width="260" alt="Same Speed"> | **[Same Speed](https://wonka15.github.io/same-speed/)**<br>A black and white runner. Your speed never changes. It only looks like it does. Created by Wonka15 and LexZeon. Plays in a browser: scan its QR code in the store with your phone. |
 
 ## Get it on your Vita
 

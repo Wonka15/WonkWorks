@@ -110,6 +110,8 @@ int catalog_load(const char *path) {
         else if (!strcmp(k, "pixel")) p->pixel = 1;
         else if (!strcmp(k, "trofeus")) p->trophies = 1;
         else if (!strcmp(k, "video_arquivo")) p->video_file = dup(v);
+        else if (!strcmp(k, "qr")) p->qr = dup(v);
+        else if (!strcmp(k, "qr_url")) p->qr_url = dup(v);
         else if (!strcmp(k, "progress")) p->progress = atoi(v);
         else if (!strcmp(k, "cover")) p->cover = 1;
         else if (!strcmp(k, "shots")) p->shots = atoi(v);

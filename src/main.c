@@ -47,6 +47,7 @@
 
 #include "audio.h"
 #include "catalog.h"
+#include "qr.h"
 #include "fsutil.h"
 #include "gfx.h"
 #include "opening.h"
@@ -98,7 +99,8 @@ enum {
     S_VID_FAIL, S_VID_HINT, S_BARK, S_WATCH_APP, S_VIDEO_NOTE_APP, S_LATEST3, S_TROPHIES, S_OPEN_APP, S_LBL_SYNC, S_LBL_DLS, S_LBL_AUDIO, S_LBL_SETTINGS, S_LBL_SEARCH, S_POST_PUBLISHED, S_POST_UPDATED, S_APP_LIVEAREA,
     S_TRANS_DIALOG_TITLE, S_TRANS_REQUIRE, S_TRANS_DETECTED, S_TRANS_MISSING,
     S_TRANS_CONFIRM, S_TRANS_CANCEL, S_TRANS_INSTALLING, S_RESOLVING_LINK, S_CONNECTING,
-    S_CAP_TITLE, S_CAP_RECOMMEND, S_CAP_CPU, S_CAP_OPTIONAL, S_COUNT
+    S_CAP_TITLE, S_CAP_RECOMMEND, S_CAP_CPU, S_CAP_OPTIONAL,
+    S_QR_BUTTON, S_QR_BOX, S_QR_HOW, S_QR_OR, S_COUNT
 };
 
 static const char *UI_UTF8[2][S_COUNT] = {
@@ -137,6 +139,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Resolving link...", "Connecting...",
         "RECOMMENDED PLUGIN", "Recommended: ", "CapUnlocker enables all four CPU cores.",
         "Optional. The app can be installed without this plugin.",
+        "Play on your phone", "Play", "Point your phone's camera at the code, then tap the link it shows.", "Or type this into its browser:",
     },
     [LANG_PT] = {
         "Ports", "Apps/Mods", "Jogos", "Journal",
@@ -176,6 +179,7 @@ static const char *UI_UTF8[2][S_COUNT] = {
         "Resolvendo link...", "Conectando...",
         "PLUGIN RECOMENDADO", "Recomendado: ", "CapUnlocker libera o uso dos quatro núcleos da CPU.",
         "Opcional. A instalação também funciona sem esse plugin.",
+        "Jogar no celular", "Jogar", "Aponte a câmera do celular para o código e toque no link que aparece.", "Ou digite no navegador:",
     },
 };
 static char UI[2][S_COUNT][128];
@@ -228,6 +232,8 @@ static int trans_confirm_post = -1, trans_confirm_dl = -1;
 static int trans_confirm_mod = 0, trans_confirm_backup = 0, trans_confirm_plugin = 0;
 static int trans_confirm_app = 0, trans_confirm_base_missing = 0;
 static int plugin_advice_post = -1, plugin_advice_dl = -1;
+static int qr_post = -1; /* the project whose QR code is open, or -1 */
+static vita2d_texture *qr_tex = NULL;
 static int data_choice_beta;
 static int data_choice_post = -1, data_choice_dl = -1, data_choice_row = 0, data_choice_touch = -1;
 static double settings_t0 = -10;
@@ -313,7 +319,7 @@ enum { OP_RECT, OP_FRAME, OP_TITLE, OP_BODY, OP_TEX, OP_HALO, OP_BAR, OP_STAGE, 
        OP_BADGE, OP_DLJOB, OP_JOBROW, OP_WARN, OP_HLABEL, OP_ICON, OP_TROPHY, OP_DECK_CARD };
 enum { A_NONE, A_POST, A_PEEK, A_ALL, A_HOME, A_BACK, A_URL, A_SHOT, A_TOP, A_START,
        A_SYNC, A_DLS, A_LANG, A_SOUND, A_DL, A_CANCEL, A_CLEAR, A_SETTINGS, A_SEARCH, A_SEARCHBOX, A_REGUPD, A_VIDEO, A_LAUNCH,
-       A_POLL_CHOOSE, A_POLL_SEND, A_CAT_FILTER, A_DECK_CARD, A_DECK_ARROW, A_BETA_DL, A_BETA_REPORT, A_PAUSE, A_INSTALL_READY, A_NH_PUBLIC };
+       A_POLL_CHOOSE, A_POLL_SEND, A_CAT_FILTER, A_DECK_CARD, A_DECK_ARROW, A_BETA_DL, A_BETA_REPORT, A_PAUSE, A_INSTALL_READY, A_NH_PUBLIC, A_QR };
 
 typedef struct {
     int type, item, scale, bold;
@@ -2033,7 +2039,12 @@ static void build_post(int pi) {
     if (!p->ndls && t->nlinks) {
         int bg = box_begin(rx, ry, rw);
         float yy = ry + in;
-        yy += heading(TXT(S_DOWNLOADS), rx + in, yy, rw - 2 * in, 2, C_WHITE, 0, 0, 1, 24) + 16;
+        yy += heading(TXT(p->qr ? S_QR_BOX : S_DOWNLOADS), rx + in, yy, rw - 2 * in, 2, C_WHITE, 0, 0, 1, 24) + 16;
+        /* A game for the browser: its QR code comes first, because the Vita's own browser is too old. */
+        if (p->qr) {
+            int it = button(TXT(S_QR_BUTTON), rx + in, yy, rw - 2 * in, 1, A_QR, pi, NULL, -1);
+            yy += (it >= 0 ? items[it].h : 48) + 12;
+        }
         int nh_files=0;
         for (int i = 0; i < t->nlinks; i++) {
             int action=A_URL,arg=0;
@@ -2041,7 +2052,7 @@ static void build_post(int pi) {
             int native=nh_public_link_type(p->slug,t->links[i].b);
             if(native>=0){action=A_NH_PUBLIC;arg=native;nh_files|=1<<native;}
 #endif
-            int it = button(t->links[i].a, rx + in, yy, rw - 2 * in, i == 0, action, arg, t->links[i].b, -1);
+            int it = button(t->links[i].a, rx + in, yy, rw - 2 * in, i == 0 && !p->qr, action, arg, t->links[i].b, -1);
             yy += (it >= 0 ? items[it].h : 48) + 12;
         }
 #ifdef WS_BETA_TEST
@@ -3313,6 +3324,27 @@ static void close_update_notes(void) {
     sfx("confirm");
 }
 
+/* Closes the QR code and gives its picture's memory back. */
+static void close_qr(void) {
+    if (qr_post >= 0) sfx("back");
+    qr_post = -1;
+    if (!qr_tex) return;
+    vita2d_wait_rendering_done();
+    vita2d_free_texture(qr_tex);
+    qr_tex = NULL;
+}
+
+/* Opens the QR code of a project. */
+static void open_qr(int pi) {
+    static unsigned char dots[QR_PICTURE * QR_PICTURE * 4];
+    close_qr();
+    int w = qr_picture(g_posts[pi].qr, dots);
+    if (w) qr_tex = tex_from_rgba(dots, w, w, 1);
+    if (!qr_tex) return;
+    qr_post = pi;
+    sfx("open");
+}
+
 static void close_plugin_advice(int install) {
     if (plugin_advice_post < 0) return;
     int pi = plugin_advice_post, di = plugin_advice_dl;
@@ -4408,6 +4440,9 @@ static void activate(int it) {
         sfx("confirm");
         open_url(x->url);
         break;
+    case A_QR:
+        open_qr(x->arg);
+        break;
     case A_SHOT:
         sfx("open");
         select_shot(x->arg);
@@ -5418,6 +5453,41 @@ static void draw_plugin_advice(void) {
     draw_translation_action(x + 400, y + 316, 328, TXT(S_TRANS_CANCEL), 0, 0);
 }
 
+/* The QR code, as big as the screen allows, and what to do with it.
+ * 🔴 DEBUG: a phone can't read it? Every square must be a whole number of dots wide, black on white, with its white border. */
+static void draw_qr(void) {
+    if (qr_post < 0 || !qr_tex) return;
+    const float x = 60, y = 48, w = 840, h = 448, in = 24;
+    glass_dim(1);
+    glass_rect(x, y, w, h, C_PANEL);
+    frame_rect(x, y, w, h, 4, C_BORDER);
+    int dots = vita2d_texture_get_width(qr_tex);
+    float size = (float)((int)(h - 2 * in) / dots * dots);
+    float qx = x + in, qy = y + (h - size) / 2;
+    tex_draw(qr_tex, qx, qy, size, size, C_WHITE);
+
+    char buf[512], *lines[8];
+    float tx = qx + size + 32, ty = qy + 4, tw = x + w - in - tx;
+    int n = wrap_title(g_posts[qr_post].t[lang].title, 3, (int)tw, lines, 3, buf, sizeof(buf));
+    for (int i = 0; i < n; i++, ty += 36) title_draw(lines[i], tx, ty, 3, C_WHITE);
+    ty += 14;
+    n = wrap_body(TXT(S_QR_HOW), (int)tw, lines, 5, buf, sizeof(buf));
+    for (int i = 0; i < n; i++, ty += BODY_LINE) body_draw(lines[i], tx, ty, C_TEXT);
+    ty += 18;
+    body_draw(TXT(S_QR_OR), tx, ty, C_MUTED);
+    ty += BODY_LINE;
+    /* The address in two lines: the website, then the game. */
+    const char *url = g_posts[qr_post].qr_url ? g_posts[qr_post].qr_url : "";
+    if (!strncmp(url, "https://", 8)) url += 8;
+    const char *cut = strchr(url, '/');
+    int first = cut ? (int)(cut - url) + 1 : (int)strlen(url);
+    snprintf(buf, sizeof(buf), "%.*s", first, url);
+    body_draw(buf, tx, ty, C_GOLD);
+    body_draw(url + first, tx, ty + BODY_LINE, C_GOLD);
+    btn_icon(1, tx, qy + size - 26);
+    body_draw(TXT(S_H_CLOSE), tx + 24, qy + size - 31, C_WHITE);
+}
+
 static void draw_data_choice(void) {
     if (data_choice_post < 0) return;
     const float x = 150, y = 118, w = 660, h = 308;
@@ -5473,11 +5543,11 @@ static void draw_update_notes(void) {
     static const char *pt[] = {
         "Visual novo: uma fábrica de doces abre a loja.",
         "Seis músicas novas e uma jukebox.",
-        "Um novo logo: a pequena fábrica."};
+        "Novo: jogue no celular com um código QR."};
     static const char *en[] = {
         "New look: a candy factory opens the store.",
         "Six new songs and a jukebox.",
-        "A new logo: the little factory."};
+        "New: play browser games on your phone with a QR code."};
     for (int i = 0; i < 3; i++) {
         utf8_to_latin1(lang == LANG_PT ? pt[i] : en[i], details[i], sizeof(details[i]));
         body_draw(details[i], x + 40, y + 138 + i * 52, col_alpha(C_WHITE, p));
@@ -5664,6 +5734,8 @@ int main(void) {
             if (down & (SCE_CTRL_RIGHT | SCE_CTRL_DOWN)) { data_choice_row = 1; sfx("hover"); }
             if (down & SCE_CTRL_CROSS) close_data_choice(1);
             else if (down & SCE_CTRL_CIRCLE) close_data_choice(0);
+        } else if (qr_post >= 0) {
+            if (down & (SCE_CTRL_CIRCLE | SCE_CTRL_CROSS)) close_qr();
         } else if (plugin_advice_post >= 0) {
             if (down & SCE_CTRL_CIRCLE) close_plugin_advice(0);
             else if (down & SCE_CTRL_CROSS) close_plugin_advice(1);
@@ -5760,7 +5832,7 @@ int main(void) {
                 dragged = 1;
             }
             /* a finger over the logo: its letters hop and play a note */
-            if (started && !first_sync && !vid_open && !settings_open && !report_open && trans_confirm_post < 0 && plugin_advice_post < 0 && data_choice_post < 0 && !vdb_modal && !vdb_touch_generation) {
+            if (started && !first_sync && !vid_open && !settings_open && !report_open && trans_confirm_post < 0 && qr_post < 0 && plugin_advice_post < 0 && data_choice_post < 0 && !vdb_modal && !vdb_touch_generation) {
                 float wy = ty + cam;
                 float logo_x = LOGO_X, logo_y = 30;
                 int count = (int)strlen(LOGO);
@@ -5773,7 +5845,7 @@ int main(void) {
                     }
                 }
             }
-            if (dragged && viewer < 0 && !vid_open && !settings_open && !report_open && !snd_menu && !update_notes_visible && trans_confirm_post < 0 && plugin_advice_post < 0 && data_choice_post < 0 && !vdb_modal && !vdb_touch_generation) {
+            if (dragged && viewer < 0 && !vid_open && !settings_open && !report_open && !snd_menu && !update_notes_visible && trans_confirm_post < 0 && qr_post < 0 && plugin_advice_post < 0 && data_choice_post < 0 && !vdb_modal && !vdb_touch_generation) {
                 cam_target = t_cam0 - (ty - t_y0);
                 cam_clamp();
                 cam = cam_target;
@@ -5797,6 +5869,7 @@ int main(void) {
 #ifdef WS_BETA_TEST
                 else if(report_open){if(!ime_open)report_touch(t_x0,t_y0);}
 #endif
+                else if (qr_post >= 0) close_qr();
                 else if (plugin_advice_post >= 0) {
                     if (t_y0 >= 380 && t_y0 < 428) {
                         if (t_x0 >= 132 && t_x0 < 460) close_plugin_advice(1);
@@ -5909,6 +5982,7 @@ int main(void) {
         draw_video();
         draw_translation_confirm();
         draw_plugin_advice();
+        draw_qr();
         draw_data_choice();
 #ifdef WS_BETA_TEST
         draw_report();
