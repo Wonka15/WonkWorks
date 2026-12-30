@@ -687,7 +687,7 @@
    "pt": {
     "titulo": "Kickflip Bay Tides",
     "tag": "Experiment · Godot 4 · PS Vita",
-    "status": "Experiment 0.6.1",
+    "status": "Experiment 0.7",
     "resumo": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
     "chamada": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
     "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Five skaters with their own faces and clothes, weather from morning mist to a storm at night, and a board shop you can ride into. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
@@ -728,7 +728,7 @@
     "ficha": [
      [
       "Status",
-      "Experiment 0.6.1"
+      "Experiment 0.7"
      ],
      [
       "Engine",
@@ -753,7 +753,7 @@
    "en": {
     "titulo": "Kickflip Bay Tides",
     "tag": "Experiment · Godot 4 · PS Vita",
-    "status": "Experiment 0.6.1",
+    "status": "Experiment 0.7",
     "resumo": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
     "chamada": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
     "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Five skaters with their own faces and clothes, weather from morning mist to a storm at night, and a board shop you can ride into. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
@@ -794,7 +794,7 @@
     "ficha": [
      [
       "Status",
-      "Experiment 0.6.1"
+      "Experiment 0.7"
      ],
      [
       "Engine",
@@ -825,12 +825,12 @@
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Kickflip Bay Tides 0.6.1",
+     "nome": "Kickflip Bay Tides 0.7",
      "url": "https://github.com/Wonka15/WonkWorks/raw/files/KickflipBayTides.vpk",
-     "versao": "0.61",
+     "versao": "0.70",
      "arquivo": "KickflipBayTides.vpk",
      "instrucoes": "https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md",
-     "tamanho": 43697097,
+     "tamanho": 43816491,
      "precisa_dados": false,
      "titleids": [
       "KFBT00001"

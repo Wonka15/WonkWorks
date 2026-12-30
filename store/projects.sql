@@ -235,16 +235,16 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('kickflip-bay-tides', 'Kickflip Bay Tides', 'games', '', 'doing',
-   'Experiment · Godot 4 · PS Vita', 'Experiment 0.6.1',
+   'Experiment · Godot 4 · PS Vita', 'Experiment 0.7',
    'An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.',
    'Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Five skaters with their own faces and clothes, weather from morning mist to a storm at night, and a board shop you can ride into. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.',
    25, 'Wonka15 and Claude', 0, '2026-12-30', '2026-12-30', 17);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('kickflip-bay-tides', 1, 'vpk', 'Kickflip Bay Tides 0.6.1', '0.61',
+  ('kickflip-bay-tides', 1, 'vpk', 'Kickflip Bay Tides 0.7', '0.70',
    'https://github.com/Wonka15/WonkWorks/raw/files/KickflipBayTides.vpk',
-   'KickflipBayTides.vpk', 43697097, 'KFBT00001', 0,
+   'KickflipBayTides.vpk', 43816491, 'KFBT00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay-tides', 1, 'section', 'Before you install'),
