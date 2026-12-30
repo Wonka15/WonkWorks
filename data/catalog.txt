@@ -96,11 +96,11 @@ progress	55
 title.en	Kickflip Bay
 tag.en	Game · Godot 4 · PS Vita
 status.en	Test version 0.4
-desc.en	Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.
-feature_text.en	Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.
+desc.en	Open-world skateboarding by the sea: 119 tricks, long combos, a board shop and a Forge to build your own spot.
+feature_text.en	Open-world skateboarding by the sea: 119 tricks, long combos, a board shop and a Forge to build your own spot.
 about.en	A low-poly skate town with eleven spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 77 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.en	Before you install
-para.en	This is a test version. New in 0.4: walk and climb, acid drops, spine transfers, darkslides and a bigger map. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
+para.en	This is a test version. New in 0.4.1: backflips (down, down in the air), hold up to fly to the next ramp, and lie down with down and Circle. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
 sec.en	How to play
 item.en	Hold Cross to crouch, let go to ollie. You push by yourself
 item.en	Square flips, Circle grabs, Triangle grinds. The direction picks the trick
@@ -115,11 +115,11 @@ link.en	GitHub|https://github.com/Wonka15/kickflip-bay
 title.pt	Kickflip Bay
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.4
-desc.pt	Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.
-feature_text.pt	Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.
+desc.pt	Open-world skateboarding by the sea: 119 tricks, long combos, a board shop and a Forge to build your own spot.
+feature_text.pt	Open-world skateboarding by the sea: 119 tricks, long combos, a board shop and a Forge to build your own spot.
 about.pt	A low-poly skate town with eleven spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 77 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.
 sec.pt	Before you install
-para.pt	This is a test version. New in 0.4: walk and climb, acid drops, spine transfers, darkslides and a bigger map. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
+para.pt	This is a test version. New in 0.4.1: backflips (down, down in the air), hold up to fly to the next ramp, and lie down with down and Circle. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.
 sec.pt	How to play
 item.pt	Hold Cross to crouch, let go to ollie. You push by yourself
 item.pt	Square flips, Circle grabs, Triangle grinds. The direction picks the trick
@@ -234,7 +234,7 @@ desc.en	A 3D cinema you can walk around in, with classic films from 1930 and bef
 feature_text.en	A 3D cinema you can walk around in, with classic films from 1930 and before.
 about.en	Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.
 sec.en	Before you install
-para.en	This is a test version. Nobody has tried it on a real Vita yet. Turn Wi-Fi on for the films. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
+para.en	This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
 sec.en	How to play
 item.en	Cross uses things and sits down. Circle stands up
 item.en	Triangle shows the film on the whole screen
@@ -252,7 +252,7 @@ desc.pt	A 3D cinema you can walk around in, with classic films from 1930 and bef
 feature_text.pt	A 3D cinema you can walk around in, with classic films from 1930 and before.
 about.pt	Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.
 sec.pt	Before you install
-para.pt	This is a test version. Nobody has tried it on a real Vita yet. Turn Wi-Fi on for the films. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
+para.pt	This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.
 sec.pt	How to play
 item.pt	Cross uses things and sits down. Circle stands up
 item.pt	Triangle shows the film on the whole screen
