@@ -23,7 +23,7 @@ item.en	Buildings no longer disappear, Forge is easier, and the guns sound bette
 info.en	Status|Playable
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, or 2 online
-link.en	GitHub|https://github.com/Wonka15/gultchknights1
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Gulch Knights
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Playable
@@ -42,7 +42,7 @@ item.pt	Buildings no longer disappear, Forge is easier, and the guns sound bette
 info.pt	Status|Playable
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, or 2 online
-link.pt	GitHub|https://github.com/Wonka15/gultchknights1
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	rainline
@@ -69,7 +69,7 @@ info.en	Status|Test version 0.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, against seven rivals
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
-link.en	GitHub|https://github.com/Wonka15/rainline
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Rainline
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.1
@@ -88,7 +88,7 @@ info.pt	Status|Test version 0.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, against seven rivals
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
-link.pt	GitHub|https://github.com/Wonka15/rainline
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	gravity-bunny-blitz
@@ -113,7 +113,7 @@ item.en	Triangle switches the night goggles on, or throws a friend
 info.en	Status|Test version 0.2.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1 to 4 over Wi-Fi
-link.en	GitHub|https://github.com/Wonka15/Gravity-Bunny-Blitz-
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Gravity Bunny Blitz
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.2.1
@@ -130,7 +130,7 @@ item.pt	Triangle switches the night goggles on, or throws a friend
 info.pt	Status|Test version 0.2.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1 to 4 over Wi-Fi
-link.pt	GitHub|https://github.com/Wonka15/Gravity-Bunny-Blitz-
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	kickflip-bay
@@ -157,7 +157,7 @@ info.en	Status|Test version 0.5
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
-link.en	GitHub|https://github.com/Wonka15/kickflip-bay
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Kickflip Bay
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.5
@@ -176,7 +176,7 @@ info.pt	Status|Test version 0.5
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
-link.pt	GitHub|https://github.com/Wonka15/kickflip-bay
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	midnight-claw
@@ -202,7 +202,7 @@ info.en	Status|Test version 0.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
-link.en	GitHub|https://github.com/Wonka15/midnight-claw
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Midnight Claw
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.1
@@ -220,7 +220,7 @@ info.pt	Status|Test version 0.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
-link.pt	GitHub|https://github.com/Wonka15/midnight-claw
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	scrapshore
@@ -246,7 +246,7 @@ info.en	Status|Test version 0.1.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
-link.en	GitHub|https://github.com/Wonka15/scrapshore
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Scrapshore
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.1.1
@@ -264,7 +264,7 @@ info.pt	Status|Test version 0.1.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
-link.pt	GitHub|https://github.com/Wonka15/scrapshore
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	quest-the-movie
@@ -290,7 +290,7 @@ info.en	Status|Test version 0.1
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
-link.en	GitHub|https://github.com/Wonka15/quest-the-movie
+link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Quest: The Movie
 tag.pt	Game · Godot 4 · PS Vita
 status.pt	Test version 0.1
@@ -308,7 +308,7 @@ info.pt	Status|Test version 0.1
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
-link.pt	GitHub|https://github.com/Wonka15/quest-the-movie
+link.pt	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 shots	0
 end	
 post	sonic-cd-vita

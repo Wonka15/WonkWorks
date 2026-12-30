@@ -57,9 +57,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('gulch-knights', 1, 'vpk', 'Gulch Knights 0.6.3', '0.63',
-   'https://github.com/Wonka15/gultchknights1/raw/downloads/GulchKnights.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/GulchKnights.vpk',
    'GulchKnights.vpk', 25940780, 'GLCHK0001', 0,
-   'https://github.com/Wonka15/gultchknights1/tree/downloads');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 
 -- 🟢 The text on a project's page. section is a heading, text a paragraph, bullet a list item.
 INSERT INTO page_text (project, position, kind, body) VALUES
@@ -95,7 +95,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
 
 -- 🟢 The buttons that open a website.
 INSERT INTO link (project, position, label, url) VALUES
-  ('gulch-knights',  1, 'GitHub', 'https://github.com/Wonka15/gultchknights1'),
+  ('gulch-knights',  1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues'),
   ('sonic-cd-vita',  1, 'My Vita port', 'https://github.com/Wonka15/SonicCD-Vita'),
   ('big-bang-chess', 1, 'Play',   'https://wonka15.github.io/Big-Bang-Chess-Revival/'),
   ('big-bang-chess', 2, 'GitHub', 'https://github.com/Wonka15/Big-Bang-Chess-Revival'),
@@ -129,9 +129,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('gravity-bunny-blitz', 1, 'vpk', 'Gravity Bunny Blitz 0.2.1', '0.21',
-   'https://github.com/Wonka15/Gravity-Bunny-Blitz-/raw/downloads/GravityBunnyBlitz.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/GravityBunnyBlitz.vpk',
    'GravityBunnyBlitz.vpk', 35610114, 'GBBLZ0001', 0,
-   'https://github.com/Wonka15/Gravity-Bunny-Blitz-#readme');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('gravity-bunny-blitz', 1, 'section', 'Before you install'),
   ('gravity-bunny-blitz', 2, 'text',    'This is a test version. New in 0.2.1: the ledges in The Stink Works are easier to climb, without skunk gas in your face. It needs the kubridge plugin, like Gulch Knights.'),
@@ -144,7 +144,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('gravity-bunny-blitz', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('gravity-bunny-blitz', 2, 'Players', '1 to 4 over Wi-Fi');
 INSERT INTO link (project, position, label, url) VALUES
-  ('gravity-bunny-blitz', 1, 'GitHub', 'https://github.com/Wonka15/Gravity-Bunny-Blitz-');
+  ('gravity-bunny-blitz', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
 INSERT INTO picture (project, position, file_name) VALUES
   ('gravity-bunny-blitz', 0, 'gravity-bunny-blitz.png'),
   ('gravity-bunny-blitz', 1, 'gravity-bunny-blitz-1.png'),
@@ -164,9 +164,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('rainline', 1, 'vpk', 'Rainline 0.1', '0.10',
-   'https://github.com/Wonka15/rainline/raw/downloads/Rainline.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/Rainline.vpk',
    'Rainline.vpk', 45968365, 'RNLN00001', 0,
-   'https://github.com/Wonka15/rainline#readme');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('rainline', 1, 'section', 'Before you install'),
   ('rainline', 2, 'text',    'This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.'),
@@ -181,7 +181,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('rainline', 2, 'Players', '1, against seven rivals'),
   ('rainline', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
 INSERT INTO link (project, position, label, url) VALUES
-  ('rainline', 1, 'GitHub', 'https://github.com/Wonka15/rainline');
+  ('rainline', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
 INSERT INTO picture (project, position, file_name) VALUES
   ('rainline', 0, 'rainline.png'),
   ('rainline', 1, 'rainline-1.png'),
@@ -201,9 +201,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.5', '0.50',
-   'https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/KickflipBay.vpk',
    'KickflipBay.vpk', 43625187, 'KFBY00001', 0,
-   'https://github.com/Wonka15/kickflip-bay#readme');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay', 1, 'section', 'Before you install'),
   ('kickflip-bay', 2, 'text',    'This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
@@ -218,7 +218,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('kickflip-bay', 2, 'Players', '1, up to 6 over Wi-Fi, or 2 to 4 passing one Vita'),
   ('kickflip-bay', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
 INSERT INTO link (project, position, label, url) VALUES
-  ('kickflip-bay', 1, 'GitHub', 'https://github.com/Wonka15/kickflip-bay');
+  ('kickflip-bay', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
 INSERT INTO picture (project, position, file_name) VALUES
   ('kickflip-bay', 0, 'kickflip-bay.png'),
   ('kickflip-bay', 1, 'kickflip-bay-1.png'),
@@ -238,9 +238,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('midnight-claw', 1, 'vpk', 'Midnight Claw 0.1', '0.10',
-   'https://github.com/Wonka15/midnight-claw/raw/downloads/MidnightClaw.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/MidnightClaw.vpk',
    'MidnightClaw.vpk', 26772131, 'MCLW00001', 0,
-   'https://github.com/Wonka15/midnight-claw#readme');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('midnight-claw', 1, 'section', 'Before you install'),
   ('midnight-claw', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
@@ -254,7 +254,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('midnight-claw', 2, 'Players', '1'),
   ('midnight-claw', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
 INSERT INTO link (project, position, label, url) VALUES
-  ('midnight-claw', 1, 'GitHub', 'https://github.com/Wonka15/midnight-claw');
+  ('midnight-claw', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
 INSERT INTO picture (project, position, file_name) VALUES
   ('midnight-claw', 0, 'midnight-claw.png'),
   ('midnight-claw', 1, 'midnight-claw-1.png'),
@@ -274,9 +274,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('scrapshore', 1, 'vpk', 'Scrapshore 0.1.1', '0.11',
-   'https://github.com/Wonka15/scrapshore/raw/downloads/Scrapshore.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/Scrapshore.vpk',
    'Scrapshore.vpk', 25509055, 'SCRP00001', 0,
-   'https://github.com/Wonka15/scrapshore#readme');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('scrapshore', 1, 'section', 'Before you install'),
   ('scrapshore', 2, 'text',    'This is a test version. 0.1 was very slow on a real Vita. 0.1.1 should be much faster, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
@@ -290,7 +290,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('scrapshore', 2, 'Players', '1'),
   ('scrapshore', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
 INSERT INTO link (project, position, label, url) VALUES
-  ('scrapshore', 1, 'GitHub', 'https://github.com/Wonka15/scrapshore');
+  ('scrapshore', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
 INSERT INTO picture (project, position, file_name) VALUES
   ('scrapshore', 0, 'scrapshore.png'),
   ('scrapshore', 1, 'scrapshore-1.png'),
@@ -310,9 +310,9 @@ INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
   ('quest-the-movie', 1, 'vpk', 'Quest: The Movie 0.1.1', '0.11',
-   'https://github.com/Wonka15/quest-the-movie/raw/downloads/QuestTheMovie.vpk',
+   'https://github.com/Wonka15/WonkWorks/raw/files/QuestTheMovie.vpk',
    'QuestTheMovie.vpk', 29484876, 'QTMV00001', 0,
-   'https://github.com/Wonka15/quest-the-movie#readme');
+   'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('quest-the-movie', 1, 'section', 'Before you install'),
   ('quest-the-movie', 2, 'text',    'This is a test version. New in 0.1.1: the films from the Internet Archive should open now, but nobody has tried it on a real Vita yet. Turn Wi-Fi on, and make sure date and time are right. Try The Little Train first: it is under My films and needs no internet. It needs the kubridge plugin, like Gulch Knights. Films from 1930 and before are free for everyone in the USA. Other countries can have other rules.'),
@@ -326,7 +326,7 @@ INSERT INTO fact (project, position, label, detail) VALUES
   ('quest-the-movie', 2, 'Players', '1'),
   ('quest-the-movie', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
 INSERT INTO link (project, position, label, url) VALUES
-  ('quest-the-movie', 1, 'GitHub', 'https://github.com/Wonka15/quest-the-movie');
+  ('quest-the-movie', 1, 'Tell us how it runs', 'https://github.com/Wonka15/WonkWorks/issues');
 INSERT INTO picture (project, position, file_name) VALUES
   ('quest-the-movie', 0, 'quest-the-movie.png'),
   ('quest-the-movie', 1, 'quest-the-movie-1.png'),

@@ -1,0 +1,47 @@
+# 🟢 HOW IT WORKS: the button that puts new versions of the games into the store. The games' own repositories can be private. This fetches only the finished
+# .vpk files with a read-only key, puts them on the branch "files", and updates sizes and versions in the store.
+#    Actions > Collect the games > Run workflow. It also looks by itself once a day.
+# 🟣 BEGINNER TIP: how to make the key is in docs/PRIVATE-GAMES.md. It is saved as the secret STORE_KEY. Never write it into a file.
+# 🔴 DEBUG: "can't be found"? The key has run out, or a repository is missing on its list.
+name: Collect the games
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: store
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q pillow
+      - name: Fetch and check every game
+        env:
+          STORE_KEY: ${{ secrets.STORE_KEY }}
+        run: python3 tools/collect_games.py "$RUNNER_TEMP/files"
+      - name: Put them on the branch "files", if something is new
+        run: |
+          cd "$RUNNER_TEMP/files"
+          echo "The files the WonkWorks app downloads. Made by the button \"Collect the games\"." > README.md
+          git init -q -b files && git add .
+          new=$(git write-tree)
+          old=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" files | cut -f1)
+          if [ -n "$old" ]; then git fetch -q --depth 1 --filter=blob:none "https://github.com/$GITHUB_REPOSITORY" files; old=$(git rev-parse 'FETCH_HEAD^{tree}'); fi
+          if [ "$new" = "$old" ]; then echo "Nothing new"; exit 0; fi
+          git -c user.name="WonkWorks store" -c user.email="store@users.noreply.github.com" commit -qm "Newest games"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY" files
+      - name: Save the new sizes and versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet store/projects.sql && { echo "Nothing new"; exit 0; }
+          python3 tools/store_db.py
+          python3 tests/test_store_data.py
+          git add store public data/catalog.txt
+          git -c user.name="WonkWorks store" -c user.email="store@users.noreply.github.com" commit -qm "New versions of the games"
+          git push
+          gh workflow run web.yml
