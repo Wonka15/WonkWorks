@@ -156,20 +156,20 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('kickflip-bay', 'Kickflip Bay', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.4',
-   'Open-world skateboarding by the sea: 119 tricks, long combos, a board shop and a Forge to build your own spot.',
-   'A low-poly skate town with eleven spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 77 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   'Game · Godot 4 · PS Vita', 'Test version 0.5',
+   'Open-world skateboarding by the sea: 123 tricks, long combos, a board shop and a Forge to build your own spot.',
+   'A low-poly skate town with twelve spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 84 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
    55, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 16);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.4.1', '0.41',
+  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.5', '0.50',
    'https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk',
-   'KickflipBay.vpk', 43619682, 'KFBY00001', 0,
+   'KickflipBay.vpk', 43625187, 'KFBY00001', 0,
    'https://github.com/Wonka15/kickflip-bay#readme');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay', 1, 'section', 'Before you install'),
-  ('kickflip-bay', 2, 'text',    'This is a test version. New in 0.4.1: backflips (down, down in the air), hold up to fly to the next ramp, and lie down with down and Circle. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
+  ('kickflip-bay', 2, 'text',    'This is a test version. New in 0.5: The Sky Ramp with a loop, pool carving, handplants with Circle, and a balance bar for manuals. Backflips are down, down in the air. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
   ('kickflip-bay', 3, 'section', 'How to play'),
   ('kickflip-bay', 4, 'bullet',  'Hold Cross to crouch, let go to ollie. You push by yourself'),
   ('kickflip-bay', 5, 'bullet',  'Square flips, Circle grabs, Triangle grinds. The direction picks the trick'),
