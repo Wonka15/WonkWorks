@@ -690,7 +690,7 @@
     "status": "Experiment 0.6.1",
     "resumo": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
     "chamada": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
-    "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Five skaters with their own faces and clothes, weather from morning mist to a storm at night, and a board shop you can ride into. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -715,6 +715,10 @@
      [
       "item",
       "Slow? Settings, Cars and people: off. Feeling sick? Settings, Steady camera: on"
+     ],
+     [
+      "item",
+      "The board shop is on the pier. Ride in, and press Triangle at the desk, at the mirror, or next to a skater"
      ],
      [
       "para",
@@ -752,7 +756,7 @@
     "status": "Experiment 0.6.1",
     "resumo": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
     "chamada": "An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.",
-    "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "sobre": "Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Five skaters with their own faces and clothes, weather from morning mist to a storm at night, and a board shop you can ride into. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -777,6 +781,10 @@
      [
       "item",
       "Slow? Settings, Cars and people: off. Feeling sick? Settings, Steady camera: on"
+     ],
+     [
+      "item",
+      "The board shop is on the pier. Ride in, and press Triangle at the desk, at the mirror, or next to a skater"
      ],
      [
       "para",
@@ -812,7 +820,7 @@
    "capturas": [
     "store/kickflip-bay-tides/shot1-d6cb6689.png",
     "store/kickflip-bay-tides/shot2-7c1b0a93.png",
-    "store/kickflip-bay-tides/shot3-38fd1e31.png"
+    "store/kickflip-bay-tides/shot3-2ca26e3b.png"
    ],
    "downloads": [
     {

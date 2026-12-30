@@ -237,7 +237,7 @@ VALUES
   ('kickflip-bay-tides', 'Kickflip Bay Tides', 'games', '', 'doing',
    'Experiment · Godot 4 · PS Vita', 'Experiment 0.6.1',
    'An experiment: the sea goes out, and you skate on the bottom of it. May be slow on the Vita.',
-   'Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   'Kickflip Bay with a sea that comes and goes. At low tide you skate through a wreck, a giant drain and an old pipe. At high tide rafts swim up, and at night the waves freeze and you can ride them. In The Long Tide you race from the mountain down to the sea bed, through a gate, and back to the mountain at full speed, until the water returns. Five skaters with their own faces and clothes, weather from morning mist to a storm at night, and a board shop you can ride into. Three cameras, also through your own eyes. It installs next to the normal Kickflip Bay. Created by Wonka15 and Claude. All art, sounds and music are original.',
    25, 'Wonka15 and Claude', 0, '2026-12-30', '2026-12-30', 17);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
@@ -253,7 +253,8 @@ INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay-tides', 4, 'bullet',  'The Long Tide: hold Cross on every way down to get faster, and ride into the gate on the sea bed'),
   ('kickflip-bay-tides', 5, 'bullet',  'Change the camera in the Settings, or in the pause menu of The Long Tide'),
   ('kickflip-bay-tides', 6, 'bullet',  'Slow? Settings, Cars and people: off. Feeling sick? Settings, Steady camera: on'),
-  ('kickflip-bay-tides', 7, 'text',    'Free to play. Please don''t copy or sell it.');
+  ('kickflip-bay-tides', 7, 'bullet',  'The board shop is on the pier. Ride in, and press Triangle at the desk, at the mirror, or next to a skater'),
+  ('kickflip-bay-tides', 8, 'text',    'Free to play. Please don''t copy or sell it.');
 INSERT INTO fact (project, position, label, detail) VALUES
   ('kickflip-bay-tides', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
   ('kickflip-bay-tides', 2, 'Players', '1, or up to 6 over Wi-Fi'),
