@@ -10,6 +10,7 @@
 | --- | --- |
 | <img src="store/images/gulch-knights.png" width="260" alt="Gulch Knights"> | **[Gulch Knights](https://github.com/Wonka15/gultchknights1)**<br>A red vs blue arena shooter with bots, vehicles, a map maker and online play with a friend. Install it straight from the store. |
 | <img src="store/images/gravity-bunny-blitz.png" width="260" alt="Gravity Bunny Blitz"> | **[Gravity Bunny Blitz](https://github.com/Wonka15/Gravity-Bunny-Blitz-)**<br>A 2D space platformer with a bunny, a neon blaster and an antigravity bubble. First test version, straight from the store. |
+| <img src="store/images/rainline.png" width="260" alt="Rainline"> | **[Rainline](https://github.com/Wonka15/rainline)**<br>Racing with singing V8 engines, Japanese-style street cars, weather that changes the grip, and a calm island to drive around. Test version, straight from the store. |
 | <img src="store/images/kickflip-bay.png" width="260" alt="Kickflip Bay"> | **[Kickflip Bay](https://github.com/Wonka15/kickflip-bay)**<br>Open-world skateboarding by the sea: 123 tricks, a board shop, a Forge and friends over Wi-Fi. Test version, straight from the store. |
 | <img src="store/images/midnight-claw.png" width="260" alt="Midnight Claw"> | **[Midnight Claw](https://github.com/Wonka15/midnight-claw)**<br>A haunted claw machine, fifteen living toys, and one night to catch them. Test version, straight from the store. |
 | <img src="store/images/scrapshore.png" width="260" alt="Scrapshore"> | **[Scrapshore](https://github.com/Wonka15/scrapshore)**<br>Low-poly survival: craft, build a base, and hold on when raiders come at night. Test version, straight from the store. |
@@ -43,7 +44,7 @@ The code is labeled: 🟢 how it works, 🟣 safe for a beginner to change, 🔴
 - **Built on [Wolff's Store](https://github.com/WolffsRoom/WolffsStore) by [WolffsRoom](https://github.com/WolffsRoom)**, who made the
   Vita app this one started from. Thank you! WonkWorks is a separate project, changed since December 2026, and isn't run or
   endorsed by WolffsRoom.
-- **Kickflip Bay, Midnight Claw, Scrapshore and Quest: The Movie** were created by [Wonka15](https://github.com/Wonka15) and
+- **Rainline, Kickflip Bay, Midnight Claw, Scrapshore and Quest: The Movie** were created by [Wonka15](https://github.com/Wonka15) and
   Claude, the AI from Anthropic. Want to build on one? Please contact Wonka15 first and give credit. Each game's readme says how.
 - **Same Speed** was created by [Wonka15](https://github.com/Wonka15) and his friend [LexZeon](https://github.com/lexzeon). The Sonic CD engine and decompilation credits are in
   [its own readme](https://github.com/Wonka15/SonicCD-Vita).

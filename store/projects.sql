@@ -151,6 +151,43 @@ INSERT INTO picture (project, position, file_name) VALUES
   ('gravity-bunny-blitz', 2, 'gravity-bunny-blitz-2.png'),
   ('gravity-bunny-blitz', 3, 'gravity-bunny-blitz-3.png');
 
+-- #rainline: a test version. For a new one, change the name, version, url and size_bytes below.
+INSERT INTO project
+  (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
+VALUES
+  ('rainline', 'Rainline', 'games', '', 'doing',
+   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.',
+   'Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   40, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 14);
+INSERT INTO download
+  (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
+VALUES
+  ('rainline', 1, 'vpk', 'Rainline 0.1', '0.10',
+   'https://github.com/Wonka15/rainline/raw/downloads/Rainline.vpk',
+   'Rainline.vpk', 45968365, 'RNLN00001', 0,
+   'https://github.com/Wonka15/rainline#readme');
+INSERT INTO page_text (project, position, kind, body) VALUES
+  ('rainline', 1, 'section', 'Before you install'),
+  ('rainline', 2, 'text',    'This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.'),
+  ('rainline', 3, 'section', 'How to play'),
+  ('rainline', 4, 'bullet',  'R is gas, L is the brake. Circle is the handbrake, for sliding'),
+  ('rainline', 5, 'bullet',  'Triangle changes the camera. SELECT puts you back on the road'),
+  ('rainline', 6, 'bullet',  'In the rain, drive next to the usual line, and go around puddles'),
+  ('rainline', 7, 'bullet',  'Wrong tires? Stand still in the white box on the right after the start line'),
+  ('rainline', 8, 'bullet',  'In the open world, D-pad left is the next song and D-pad right takes a photo');
+INSERT INTO fact (project, position, label, detail) VALUES
+  ('rainline', 1, 'Engine',  'Godot 4, Vita port by WolffsRoom'),
+  ('rainline', 2, 'Players', '1, against seven rivals'),
+  ('rainline', 3, 'Made by', 'Wonka15 and Claude, the AI from Anthropic');
+INSERT INTO link (project, position, label, url) VALUES
+  ('rainline', 1, 'GitHub', 'https://github.com/Wonka15/rainline');
+INSERT INTO picture (project, position, file_name) VALUES
+  ('rainline', 0, 'rainline.png'),
+  ('rainline', 1, 'rainline-1.png'),
+  ('rainline', 2, 'rainline-2.png'),
+  ('rainline', 3, 'rainline-3.png');
+
 -- #kickflip-bay: a test version. For a new one, change the name, version, url and size_bytes below.
 INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)

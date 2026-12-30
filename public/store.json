@@ -165,6 +165,171 @@
    "novidade": "Update"
   },
   {
+   "slug": "rainline",
+   "cat": "traducoes",
+   "subcategoria": "",
+   "grupo": 0,
+   "data": "2026-12-29",
+   "atualizado_em": "2026-12-29",
+   "destaque": false,
+   "autor": "Wonka15 and Claude",
+   "pt": {
+    "titulo": "Rainline",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
+    "chamada": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
+    "sobre": "Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "R is gas, L is the brake. Circle is the handbrake, for sliding"
+     ],
+     [
+      "item",
+      "Triangle changes the camera. SELECT puts you back on the road"
+     ],
+     [
+      "item",
+      "In the rain, drive next to the usual line, and go around puddles"
+     ],
+     [
+      "item",
+      "Wrong tires? Stand still in the white box on the right after the start line"
+     ],
+     [
+      "item",
+      "In the open world, D-pad left is the next song and D-pad right takes a photo"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, against seven rivals"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/rainline"
+     ]
+    ]
+   },
+   "en": {
+    "titulo": "Rainline",
+    "tag": "Game · Godot 4 · PS Vita",
+    "status": "Test version 0.1",
+    "resumo": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
+    "chamada": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
+    "sobre": "Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "blocos": [
+     [
+      "sec",
+      "Before you install"
+     ],
+     [
+      "para",
+      "This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights."
+     ],
+     [
+      "sec",
+      "How to play"
+     ],
+     [
+      "item",
+      "R is gas, L is the brake. Circle is the handbrake, for sliding"
+     ],
+     [
+      "item",
+      "Triangle changes the camera. SELECT puts you back on the road"
+     ],
+     [
+      "item",
+      "In the rain, drive next to the usual line, and go around puddles"
+     ],
+     [
+      "item",
+      "Wrong tires? Stand still in the white box on the right after the start line"
+     ],
+     [
+      "item",
+      "In the open world, D-pad left is the next song and D-pad right takes a photo"
+     ]
+    ],
+    "ficha": [
+     [
+      "Status",
+      "Test version 0.1"
+     ],
+     [
+      "Engine",
+      "Godot 4, Vita port by WolffsRoom"
+     ],
+     [
+      "Players",
+      "1, against seven rivals"
+     ],
+     [
+      "Made by",
+      "Wonka15 and Claude, the AI from Anthropic"
+     ]
+    ],
+    "links": [
+     [
+      "GitHub",
+      "https://github.com/Wonka15/rainline"
+     ]
+    ]
+   },
+   "capa": "store/rainline/cover-ac89bcf0.png",
+   "capturas": [
+    "store/rainline/shot1-18903cb2.png",
+    "store/rainline/shot2-c21b105b.png",
+    "store/rainline/shot3-538eeb7d.png"
+   ],
+   "downloads": [
+    {
+     "tipo": "vpk",
+     "nome": "Rainline 0.1",
+     "url": "https://github.com/Wonka15/rainline/raw/downloads/Rainline.vpk",
+     "versao": "0.10",
+     "arquivo": "Rainline.vpk",
+     "instrucoes": "https://github.com/Wonka15/rainline#readme",
+     "tamanho": 45968365,
+     "precisa_dados": false,
+     "titleids": [
+      "RNLN00001"
+     ]
+    }
+   ],
+   "progresso": 40,
+   "novidade": "Update"
+  },
+  {
    "slug": "gravity-bunny-blitz",
    "cat": "traducoes",
    "subcategoria": "",

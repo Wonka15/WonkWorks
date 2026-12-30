@@ -45,6 +45,52 @@ info.pt	Players|1, or 2 online
 link.pt	GitHub|https://github.com/Wonka15/gultchknights1
 shots	0
 end	
+post	rainline
+cat	traducoes
+subcat	
+group	0
+date	2026-12-29
+progress	40
+title.en	Rainline
+tag.en	Game · Godot 4 · PS Vita
+status.en	Test version 0.1
+desc.en	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
+feature_text.en	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
+about.en	Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.
+sec.en	Before you install
+para.en	This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.
+sec.en	How to play
+item.en	R is gas, L is the brake. Circle is the handbrake, for sliding
+item.en	Triangle changes the camera. SELECT puts you back on the road
+item.en	In the rain, drive next to the usual line, and go around puddles
+item.en	Wrong tires? Stand still in the white box on the right after the start line
+item.en	In the open world, D-pad left is the next song and D-pad right takes a photo
+info.en	Status|Test version 0.1
+info.en	Engine|Godot 4, Vita port by WolffsRoom
+info.en	Players|1, against seven rivals
+info.en	Made by|Wonka15 and Claude, the AI from Anthropic
+link.en	GitHub|https://github.com/Wonka15/rainline
+title.pt	Rainline
+tag.pt	Game · Godot 4 · PS Vita
+status.pt	Test version 0.1
+desc.pt	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
+feature_text.pt	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
+about.pt	Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.
+sec.pt	Before you install
+para.pt	This is the first test version. Nobody has tried it on a real Vita yet, so please tell us how it runs: Settings, Show FPS. It needs the kubridge plugin, like Gulch Knights.
+sec.pt	How to play
+item.pt	R is gas, L is the brake. Circle is the handbrake, for sliding
+item.pt	Triangle changes the camera. SELECT puts you back on the road
+item.pt	In the rain, drive next to the usual line, and go around puddles
+item.pt	Wrong tires? Stand still in the white box on the right after the start line
+item.pt	In the open world, D-pad left is the next song and D-pad right takes a photo
+info.pt	Status|Test version 0.1
+info.pt	Engine|Godot 4, Vita port by WolffsRoom
+info.pt	Players|1, against seven rivals
+info.pt	Made by|Wonka15 and Claude, the AI from Anthropic
+link.pt	GitHub|https://github.com/Wonka15/rainline
+shots	0
+end	
 post	gravity-bunny-blitz
 cat	traducoes
 subcat	
