@@ -325,7 +325,7 @@
    "pt": {
     "titulo": "Kickflip Bay",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.3",
+    "status": "Test version 0.3.1",
     "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
     "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
     "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
@@ -336,7 +336,7 @@
      ],
      [
       "para",
-      "This is a test version. 0.2 runs smoothly on a real Vita. 0.3 is new, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.3.1 should run smoother than 0.3, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -366,7 +366,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.3"
+      "Test version 0.3.1"
      ],
      [
       "Engine",
@@ -391,7 +391,7 @@
    "en": {
     "titulo": "Kickflip Bay",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.3",
+    "status": "Test version 0.3.1",
     "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
     "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
     "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
@@ -402,7 +402,7 @@
      ],
      [
       "para",
-      "This is a test version. 0.2 runs smoothly on a real Vita. 0.3 is new, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.3.1 should run smoother than 0.3, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -432,7 +432,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.3"
+      "Test version 0.3.1"
      ],
      [
       "Engine",
@@ -463,12 +463,12 @@
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Kickflip Bay 0.3",
+     "nome": "Kickflip Bay 0.3.1",
      "url": "https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk",
-     "versao": "0.30",
+     "versao": "0.31",
      "arquivo": "KickflipBay.vpk",
      "instrucoes": "https://github.com/Wonka15/kickflip-bay#readme",
-     "tamanho": 31220081,
+     "tamanho": 31221171,
      "precisa_dados": false,
      "titleids": [
       "KFBY00001"
