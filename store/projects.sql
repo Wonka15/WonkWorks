@@ -156,24 +156,24 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('kickflip-bay', 'Kickflip Bay', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.3.1',
-   'Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.',
-   'A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
+   'Game · Godot 4 · PS Vita', 'Test version 0.4',
+   'Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.',
+   'A low-poly skate town with eleven spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 77 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
    55, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 16);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.3.1', '0.31',
+  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.4', '0.40',
    'https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk',
-   'KickflipBay.vpk', 31221171, 'KFBY00001', 0,
+   'KickflipBay.vpk', 43618207, 'KFBY00001', 0,
    'https://github.com/Wonka15/kickflip-bay#readme');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay', 1, 'section', 'Before you install'),
-  ('kickflip-bay', 2, 'text',    'This is a test version. 0.3.1 should run smoother than 0.3, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
+  ('kickflip-bay', 2, 'text',    'This is a test version. New in 0.4: walk and climb, acid drops, spine transfers, darkslides and a bigger map. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights.'),
   ('kickflip-bay', 3, 'section', 'How to play'),
   ('kickflip-bay', 4, 'bullet',  'Hold Cross to crouch, let go to ollie. You push by yourself'),
   ('kickflip-bay', 5, 'bullet',  'Square flips, Circle grabs, Triangle grinds. The direction picks the trick'),
-  ('kickflip-bay', 6, 'bullet',  'Hold L for a second set of tricks. R after a ramp is a revert. The menu Tricks shows them all'),
+  ('kickflip-bay', 6, 'bullet',  'Hold L for a second set of tricks. R after a ramp is a revert, R on flat ground steps off the board. The menu Tricks shows them all'),
   ('kickflip-bay', 7, 'bullet',  'Up then down quickly is a manual. It keeps a combo alive'),
   ('kickflip-bay', 8, 'bullet',  'Hold Triangle behind a car to hold on, and let go to shoot past it');
 INSERT INTO fact (project, position, label, detail) VALUES
@@ -229,20 +229,20 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('scrapshore', 'Scrapshore', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'Game · Godot 4 · PS Vita', 'Test version 0.1.1',
    'A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.',
    'Every island is different. Gather wood and stone, craft tools, and build with foundations, walls, doors, roofs and stairs. From the second night on, raiders land with rafts and break walls. Repair the old radio tower, and a boat takes you home. Created by Wonka15 and Claude. All models, sounds and music are original.',
    45, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 18);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('scrapshore', 1, 'vpk', 'Scrapshore 0.1', '0.10',
+  ('scrapshore', 1, 'vpk', 'Scrapshore 0.1.1', '0.11',
    'https://github.com/Wonka15/scrapshore/raw/downloads/Scrapshore.vpk',
-   'Scrapshore.vpk', 25507396, 'SCRP00001', 0,
+   'Scrapshore.vpk', 25509055, 'SCRP00001', 0,
    'https://github.com/Wonka15/scrapshore#readme');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('scrapshore', 1, 'section', 'Before you install'),
-  ('scrapshore', 2, 'text',    'This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
+  ('scrapshore', 2, 'text',    'This is a test version. 0.1 was very slow on a real Vita. 0.1.1 should be much faster, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights.'),
   ('scrapshore', 3, 'section', 'How to play'),
   ('scrapshore', 4, 'bullet',  'R hits, eats, places and builds. Cross jumps'),
   ('scrapshore', 5, 'bullet',  'Square picks up and opens. Triangle is the bag and crafting'),

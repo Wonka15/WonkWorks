@@ -325,10 +325,10 @@
    "pt": {
     "titulo": "Kickflip Bay",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.3.1",
-    "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
-    "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
-    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "status": "Test version 0.4",
+    "resumo": "Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "chamada": "Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "sobre": "A low-poly skate town with eleven spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 77 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -336,7 +336,7 @@
      ],
      [
       "para",
-      "This is a test version. 0.3.1 should run smoother than 0.3, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.4: walk and climb, acid drops, spine transfers, darkslides and a bigger map. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -352,7 +352,7 @@
      ],
      [
       "item",
-      "Hold L for a second set of tricks. R after a ramp is a revert. The menu Tricks shows them all"
+      "Hold L for a second set of tricks. R after a ramp is a revert, R on flat ground steps off the board. The menu Tricks shows them all"
      ],
      [
       "item",
@@ -366,7 +366,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.3.1"
+      "Test version 0.4"
      ],
      [
       "Engine",
@@ -391,10 +391,10 @@
    "en": {
     "titulo": "Kickflip Bay",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.3.1",
-    "resumo": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
-    "chamada": "Open-world skateboarding by the sea: 108 tricks, long combos, a board shop and a Forge to build your own spot.",
-    "sobre": "A low-poly skate town with eight spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 56 stars, eleven songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
+    "status": "Test version 0.4",
+    "resumo": "Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "chamada": "Open-world skateboarding by the sea: 115 tricks, long combos, a board shop and a Forge to build your own spot.",
+    "sobre": "A low-poly skate town with eleven spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 77 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.",
     "blocos": [
      [
       "sec",
@@ -402,7 +402,7 @@
      ],
      [
       "para",
-      "This is a test version. 0.3.1 should run smoother than 0.3, so tell us how it runs. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. New in 0.4: walk and climb, acid drops, spine transfers, darkslides and a bigger map. If it is slow: Settings, Cars and people: off. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -418,7 +418,7 @@
      ],
      [
       "item",
-      "Hold L for a second set of tricks. R after a ramp is a revert. The menu Tricks shows them all"
+      "Hold L for a second set of tricks. R after a ramp is a revert, R on flat ground steps off the board. The menu Tricks shows them all"
      ],
      [
       "item",
@@ -432,7 +432,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.3.1"
+      "Test version 0.4"
      ],
      [
       "Engine",
@@ -458,17 +458,17 @@
    "capturas": [
     "store/kickflip-bay/shot1-b0b6a6b1.png",
     "store/kickflip-bay/shot2-b764d3c9.png",
-    "store/kickflip-bay/shot3-8e35b629.png"
+    "store/kickflip-bay/shot3-368dceb5.png"
    ],
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Kickflip Bay 0.3.1",
+     "nome": "Kickflip Bay 0.4",
      "url": "https://github.com/Wonka15/kickflip-bay/raw/downloads/KickflipBay.vpk",
-     "versao": "0.31",
+     "versao": "0.40",
      "arquivo": "KickflipBay.vpk",
      "instrucoes": "https://github.com/Wonka15/kickflip-bay#readme",
-     "tamanho": 31221171,
+     "tamanho": 43618207,
      "precisa_dados": false,
      "titleids": [
       "KFBY00001"
@@ -647,7 +647,7 @@
    "pt": {
     "titulo": "Scrapshore",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.1",
+    "status": "Test version 0.1.1",
     "resumo": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
     "chamada": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
     "sobre": "Every island is different. Gather wood and stone, craft tools, and build with foundations, walls, doors, roofs and stairs. From the second night on, raiders land with rafts and break walls. Repair the old radio tower, and a boat takes you home. Created by Wonka15 and Claude. All models, sounds and music are original.",
@@ -658,7 +658,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.1 was very slow on a real Vita. 0.1.1 should be much faster, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -684,7 +684,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.1"
+      "Test version 0.1.1"
      ],
      [
       "Engine",
@@ -709,7 +709,7 @@
    "en": {
     "titulo": "Scrapshore",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.1",
+    "status": "Test version 0.1.1",
     "resumo": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
     "chamada": "A low-poly survival game. Wash ashore, craft, build a base, and hold on when raiders come at night.",
     "sobre": "Every island is different. Gather wood and stone, craft tools, and build with foundations, walls, doors, roofs and stairs. From the second night on, raiders land with rafts and break walls. Repair the old radio tower, and a boat takes you home. Created by Wonka15 and Claude. All models, sounds and music are original.",
@@ -720,7 +720,7 @@
      ],
      [
       "para",
-      "This is a test version. Nobody has tried it on a real Vita yet, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
+      "This is a test version. 0.1 was very slow on a real Vita. 0.1.1 should be much faster, so tell us how it runs. It needs the kubridge plugin, like Gulch Knights."
      ],
      [
       "sec",
@@ -746,7 +746,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.1"
+      "Test version 0.1.1"
      ],
      [
       "Engine",
@@ -777,12 +777,12 @@
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Scrapshore 0.1",
+     "nome": "Scrapshore 0.1.1",
      "url": "https://github.com/Wonka15/scrapshore/raw/downloads/Scrapshore.vpk",
-     "versao": "0.10",
+     "versao": "0.11",
      "arquivo": "Scrapshore.vpk",
      "instrucoes": "https://github.com/Wonka15/scrapshore#readme",
-     "tamanho": 25507396,
+     "tamanho": 25509055,
      "precisa_dados": false,
      "titleids": [
       "SCRP00001"
