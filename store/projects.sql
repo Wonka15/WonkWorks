@@ -158,16 +158,16 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('rainline', 'Rainline', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'Game · Godot 4 · PS Vita', 'Test version 0.2',
    'Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.',
    'Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.',
    40, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 14);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('rainline', 1, 'vpk', 'Rainline 0.1', '0.10',
+  ('rainline', 1, 'vpk', 'Rainline 0.2', '0.20',
    'https://github.com/Wonka15/WonkWorks/raw/files/Rainline.vpk',
-   'Rainline.vpk', 45968365, 'RNLN00001', 0,
+   'Rainline.vpk', 54340562, 'RNLN00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('rainline', 1, 'section', 'Before you install'),
@@ -196,16 +196,16 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('kickflip-bay', 'Kickflip Bay', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.5',
+   'Game · Godot 4 · PS Vita', 'Test version 0.5.1',
    'Open-world skateboarding by the sea: 123 tricks, long combos, a board shop and a Forge to build your own spot.',
    'A low-poly skate town with twelve spots, from empty motel pools to a canyon road and a big wooden ramp on the mountain. Classic gives you two minutes to find everything, even a secret CD. Hold on to cars, do reverts, and jump from rail to rail. 84 stars, fifteen songs, and a sky that goes from morning to sunset to night. Paint your own board graphic, build spots in the Forge, and skate with up to six friends over Wi-Fi. Created by Wonka15 and Claude. All art, sounds and music are original.',
    55, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 16);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.5', '0.50',
+  ('kickflip-bay', 1, 'vpk', 'Kickflip Bay 0.5.1', '0.51',
    'https://github.com/Wonka15/WonkWorks/raw/files/KickflipBay.vpk',
-   'KickflipBay.vpk', 43625187, 'KFBY00001', 0,
+   'KickflipBay.vpk', 43625516, 'KFBY00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('kickflip-bay', 1, 'section', 'Before you install'),
@@ -234,16 +234,16 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('midnight-claw', 'Midnight Boardwalk', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'Game · Godot 4 · PS Vita', 'Test version 0.2',
    'A low-poly arcade by the sea where every machine really works.',
    'Walk into the arcade and play: five claw machines with 25 toys, ping pong against bots or a friend over Wi-Fi, foosball, pinball, skeeball, basketball, a western shooting gallery with blinking bulbs, foam darts, and laser tag in the dark. Five old cabinets are there too: football, a jump-and-run with eight levels, a space shooter, a brick breaker and a game made of light. Paint them in your own colors. Win tickets and trade them for hats. It grew out of the claw game Midnight Claw, and your toys stay. Created by Wonka15 and Claude. All art, sounds and music are original.',
    50, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 17);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('midnight-claw', 1, 'vpk', 'Midnight Boardwalk 0.1', '0.10',
+  ('midnight-claw', 1, 'vpk', 'Midnight Boardwalk 0.2', '0.20',
    'https://github.com/Wonka15/WonkWorks/raw/files/MidnightBoardwalk.vpk',
-   'MidnightBoardwalk.vpk', 26772131, 'MCLW00001', 0,
+   'MidnightBoardwalk.vpk', 35469047, 'MCLW00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('midnight-claw', 1, 'section', 'Before you install'),
@@ -308,16 +308,16 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('quest-the-movie', 'Quest: The Movie', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.1',
+   'Game · Godot 4 · PS Vita', 'Test version 0.1.2',
    'A 3D cinema you can walk around in, with classic films from 1930 and before.',
    'Get popcorn, pick a poster, take a seat, and the lights go down. 38 picked classics stream from the Internet Archive, and there are hundreds more to look through. Three theaters: a velvet palace, a drive-in under the stars, and a cinema on the moon. Do small jobs for tickets and decorate your lobby. Created by Wonka15 and Claude.',
    45, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 19);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('quest-the-movie', 1, 'vpk', 'Quest: The Movie 0.1.1', '0.11',
+  ('quest-the-movie', 1, 'vpk', 'Quest: The Movie 0.1.2', '0.12',
    'https://github.com/Wonka15/WonkWorks/raw/files/QuestTheMovie.vpk',
-   'QuestTheMovie.vpk', 29484876, 'QTMV00001', 0,
+   'QuestTheMovie.vpk', 84578515, 'QTMV00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('quest-the-movie', 1, 'section', 'Before you install'),
