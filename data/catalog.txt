@@ -55,7 +55,7 @@ date	2026-12-29
 progress	40
 title.en	Rainline
 tag.en	Game · Godot 4 · PS Vita
-status.en	Test version 0.2
+status.en	Test version 0.3
 desc.en	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
 feature_text.en	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
 about.en	Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.
@@ -68,14 +68,14 @@ item.en	In the rain, drive next to the usual line, and go around puddles
 item.en	Wrong tires? Stand still in the white box on the right after the start line
 item.en	In the open world, D-pad left is the next song and D-pad right takes a photo
 para.en	Free to play. Please don't copy or sell it.
-info.en	Status|Test version 0.2
+info.en	Status|Test version 0.3
 info.en	Engine|Godot 4, Vita port by WolffsRoom
 info.en	Players|1, against seven rivals
 info.en	Made by|Wonka15 and Claude, the AI from Anthropic
 link.en	Tell us how it runs|https://github.com/Wonka15/WonkWorks/issues
 title.pt	Rainline
 tag.pt	Game · Godot 4 · PS Vita
-status.pt	Test version 0.2
+status.pt	Test version 0.3
 desc.pt	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
 feature_text.pt	Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.
 about.pt	Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.
@@ -88,7 +88,7 @@ item.pt	In the rain, drive next to the usual line, and go around puddles
 item.pt	Wrong tires? Stand still in the white box on the right after the start line
 item.pt	In the open world, D-pad left is the next song and D-pad right takes a photo
 para.pt	Free to play. Please don't copy or sell it.
-info.pt	Status|Test version 0.2
+info.pt	Status|Test version 0.3
 info.pt	Engine|Godot 4, Vita port by WolffsRoom
 info.pt	Players|1, against seven rivals
 info.pt	Made by|Wonka15 and Claude, the AI from Anthropic

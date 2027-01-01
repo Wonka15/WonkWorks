@@ -184,7 +184,7 @@
    "pt": {
     "titulo": "Rainline",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.2",
+    "status": "Test version 0.3",
     "resumo": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
     "chamada": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
     "sobre": "Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.",
@@ -229,7 +229,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.2"
+      "Test version 0.3"
      ],
      [
       "Engine",
@@ -254,7 +254,7 @@
    "en": {
     "titulo": "Rainline",
     "tag": "Game · Godot 4 · PS Vita",
-    "status": "Test version 0.2",
+    "status": "Test version 0.3",
     "resumo": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
     "chamada": "Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.",
     "sobre": "Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.",
@@ -299,7 +299,7 @@
     "ficha": [
      [
       "Status",
-      "Test version 0.2"
+      "Test version 0.3"
      ],
      [
       "Engine",
@@ -330,12 +330,12 @@
    "downloads": [
     {
      "tipo": "vpk",
-     "nome": "Rainline 0.2",
+     "nome": "Rainline 0.3",
      "url": "https://github.com/Wonka15/WonkWorks/raw/files/Rainline.vpk",
-     "versao": "0.20",
+     "versao": "0.30",
      "arquivo": "Rainline.vpk",
      "instrucoes": "https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md",
-     "tamanho": 54340562,
+     "tamanho": 59582314,
      "precisa_dados": false,
      "titleids": [
       "RNLN00001"

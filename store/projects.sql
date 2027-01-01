@@ -158,16 +158,16 @@ INSERT INTO project
   (slug, title, category, kind, stage, tagline, status, summary, about, progress, author, featured, published_on, updated_on, sort_order)
 VALUES
   ('rainline', 'Rainline', 'games', '', 'doing',
-   'Game · Godot 4 · PS Vita', 'Test version 0.2',
+   'Game · Godot 4 · PS Vita', 'Test version 0.3',
    'Racing with singing V8 engines, weather that changes the grip, and a calm island to drive around.',
    'Ten cars of our own: open racers in the spirit of the late 1980s and street cars in the spirit of 1990s Japan. Six tracks, from a harbor town to a city at night and a frozen lake. When it rains, the usual line gets slippery, and you have to find the grippy road next to it. Pick the right tires, race a championship, or chase your own ghost. Or forget the clock: the island Costa Lenta has seven roads, a radio and 15 views for a photo. Created by Wonka15 and Claude. All art, sounds and music are original.',
    40, 'Wonka15 and Claude', 0, '2026-12-29', '2026-12-29', 14);
 INSERT INTO download
   (project, position, kind, name, version, url, file_name, size_bytes, title_id, needs_game_files, help_url)
 VALUES
-  ('rainline', 1, 'vpk', 'Rainline 0.2', '0.20',
+  ('rainline', 1, 'vpk', 'Rainline 0.3', '0.30',
    'https://github.com/Wonka15/WonkWorks/raw/files/Rainline.vpk',
-   'Rainline.vpk', 54340562, 'RNLN00001', 0,
+   'Rainline.vpk', 59582314, 'RNLN00001', 0,
    'https://github.com/Wonka15/WonkWorks/blob/main/docs/INSTALL-A-GAME.md');
 INSERT INTO page_text (project, position, kind, body) VALUES
   ('rainline', 1, 'section', 'Before you install'),
